@@ -6521,7 +6521,9 @@ function jsonOut(obj) {
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
-      appId: "2d217313-6f6d-41cd-a3b5-34219322fa8f"
+      appId: "2d217313-6f6d-41cd-a3b5-34219322fa8f",
+      serviceWorkerParam: { scope: "/For-me/" },
+      serviceWorkerPath: "/For-me/OneSignalSDKWorker.js"
     });
 
     await OneSignal.User.addTag("app", "personal_eliyahu");
