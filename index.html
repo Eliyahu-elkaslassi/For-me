@@ -6516,5 +6516,16 @@ function jsonOut(obj) {
       });
     });
   </script>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2d217313-6f6d-41cd-a3b5-34219322fa8f"
+    });
+
+    await OneSignal.User.addTag("app", "personal_eliyahu");
+  });
+</script>
 </body>
 </html>
