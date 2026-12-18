@@ -419,7 +419,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.1</span>
+        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.3</span>
       </div>
     </div>
   </header>
@@ -2127,7 +2127,7 @@
     </div>
   </div>
 
-  <!-- ==================== UNIFIED ADD MODALS (v2.2.1) ==================== -->
+  <!-- ==================== UNIFIED ADD MODALS (v2.2.3) ==================== -->
   <div id="modal-finance-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-indigo-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -2409,7 +2409,7 @@
     </div>
   </div>
 
-  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.1) ==================== -->
+  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.3) ==================== -->
   <div id="app-fabs-layer">
     <button type="button" id="btn-maaser-fab" data-fab-view="maaser" title="הוסף פעולת מעשר" aria-label="הוסף פעולת מעשר" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
     <button type="button" id="btn-debts-fab" data-fab-view="debts" title="הוסף חוב חדש" aria-label="הוסף חוב חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
@@ -2428,7 +2428,7 @@
     <button type="button" id="btn-repairs-fab" data-fab-view="repairs" title="הוסף תיקון חדש" aria-label="הוסף תיקון חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
   </div>
 
-  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.1) ==================== -->
+  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.3) ==================== -->
   <div id="modal-personal-ai" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-indigo-200 overflow-hidden flex flex-col max-h-[88vh]">
       <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-purple-950 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
@@ -3322,10 +3322,11 @@ function jsonOut(obj) {
         try {
           if (oneSignalInitializedFor !== cleanId) {
             try {
+              const _osScope = location.pathname.replace(/[^/]*$/, '') || '/';
               await OneSignal.init({
                 appId: cleanId,
-                serviceWorkerPath: 'OneSignalSDKWorker.js',
-                serviceWorkerParam: { scope: './' },
+                serviceWorkerPath: _osScope.replace(/^\//, '') + 'sw.js',
+                serviceWorkerParam: { scope: _osScope },
                 allowLocalhostAsSecureOrigin: true
               });
             } catch (initErr) {
@@ -3341,7 +3342,17 @@ function jsonOut(obj) {
           }
           if (askPermission && OneSignal.Notifications && OneSignal.Notifications.requestPermission) {
             await OneSignal.Notifications.requestPermission();
-            showToast('OneSignal הופעל!', 'המכשיר נרשם בהצלחה לקבלת התראות פוש.', 'success');
+            try {
+              if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) {
+                await OneSignal.User.PushSubscription.optIn();
+              }
+            } catch (_) {}
+            const isSub = OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn;
+            showToast(
+              isSub ? 'OneSignal הופעל ונרשם!' : 'OneSignal אותחל',
+              isSub ? 'המכשיר רשום בהצלחה לקבלת התראות פוש!' : 'אשר את חלון ההתראות של Chrome כדי להשלים את הרישום.',
+              isSub ? 'success' : 'info'
+            );
           }
         } catch (e) {
           const msg = (e && e.message) ? String(e.message) : '';
@@ -3433,7 +3444,7 @@ function jsonOut(obj) {
     }
 
 
-    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.1) ====================
+    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.3) ====================
     function normalizeHeForAi(s) {
       return String(s || '')
         .toLowerCase()
@@ -4453,7 +4464,7 @@ function jsonOut(obj) {
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.2.1';
+    const APP_VERSION = 'v2.2.3';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -6889,7 +6900,7 @@ function jsonOut(obj) {
         state.oneSignalAppId = DEFAULT_ONESIGNAL_APP_ID;
         saveState();
         initOneSignal(DEFAULT_ONESIGNAL_APP_ID, false);
-        showToast('ה־App ID אופס', 'הוגדר מחדש ה־App ID של רבנות בא"ח כפיר.', 'success');
+        showToast('ה־App ID אופס', 'הוגדר מחדש ה־App ID הייעודי של המערכת האישית (for me).', 'success');
       });
       const sOsTest = document.getElementById('btn-settings-push-test');
       if (sOsTest) sOsTest.addEventListener('click', () => {
@@ -7521,7 +7532,7 @@ function jsonOut(obj) {
       });
 
       // Repairs
-      // Unified Floating Green + FABs (v2.2.1)
+      // Unified Floating Green + FABs (v2.2.3)
       document.getElementById('btn-finance-fab')?.addEventListener('click', () => {
         const fcPanel = document.getElementById('fin-panel-forecast');
         if (fcPanel && !fcPanel.classList.contains('hidden')) {
@@ -7560,7 +7571,7 @@ function jsonOut(obj) {
       document.getElementById('btn-reminders-fab')?.addEventListener('click', () => {
         openModal('modal-reminder');
       });
-      // Personal AI Assistant handlers (v2.2.1)
+      // Personal AI Assistant handlers (v2.2.3)
       document.getElementById('btn-header-ai')?.addEventListener('click', () => {
         openModal('modal-personal-ai');
         setTimeout(() => document.getElementById('ai-chat-input')?.focus(), 100);

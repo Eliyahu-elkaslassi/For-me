@@ -1,4 +1,5 @@
-const CACHE_NAME = 'personal-system-v2.2.1';
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
+const CACHE_NAME = 'personal-system-v2.2.3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
