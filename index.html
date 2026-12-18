@@ -18,7 +18,7 @@
     .tab-active { background: linear-gradient(to left, #1e1b4b, #0f172a, #312e81); color: #ffffff; box-shadow: 0 4px 12px rgba(49, 46, 129, 0.28); transform: translateY(-1px); }
     .toast-enter { animation: slideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes slideIn { from { opacity: 0; transform: translateY(-14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
     @keyframes popIn { 0% { opacity: 0; transform: scale(0.88); } 70% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
     @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
     @keyframes progressShine { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
@@ -26,7 +26,7 @@
       0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
       100% { opacity: 0; transform: translateY(140px) rotate(540deg) scale(0.5); }
     }
-    .anim-fade-up { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-fade-up { animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
     .anim-pop { animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .anim-float { animation: floatSlow 3.2s ease-in-out infinite; }
     .book-card {
@@ -113,16 +113,16 @@
       pointer-events: none;
       background-image: linear-gradient(
         -45deg,
-        rgba(255, 255, 255, 0.065) 25%,
+        rgba(255, 255, 255, 0.11) 25%,
         transparent 25%,
         transparent 50%,
-        rgba(255, 255, 255, 0.065) 50%,
-        rgba(255, 255, 255, 0.065) 75%,
+        rgba(255, 255, 255, 0.11) 50%,
+        rgba(255, 255, 255, 0.11) 75%,
         transparent 75%,
         transparent
       );
       background-size: 40px 40px;
-      animation: bannerStripesMove 10s linear infinite;
+      animation: bannerStripesMove 6.5s linear infinite;
       will-change: transform;
     }
     .banner-stripes-anim > * {
@@ -136,7 +136,183 @@
     @media (prefers-reduced-motion: reduce) {
       .banner-stripes-anim::after { animation: none; }
     }
+
+    #view-settings details {
+      box-shadow: 0 3px 12px -4px rgba(15, 23, 42, 0.08);
+      border-right-width: 5px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    #view-settings details:hover {
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14);
+    }
+    #view-settings details:nth-of-type(1) { border-right-color: #f59e0b; background: linear-gradient(270deg, #fffbeb 0%, #ffffff 45%); border-color: #fde68a; }
+    #view-settings details:nth-of-type(2) { border-right-color: #7c3aed; background: linear-gradient(270deg, #f5f3ff 0%, #ffffff 45%); border-color: #ddd6fe; }
+    #view-settings details:nth-of-type(3) { border-right-color: #2563eb; background: linear-gradient(270deg, #eff6ff 0%, #ffffff 45%); border-color: #bfdbfe; }
+    #view-settings details:nth-of-type(4) { border-right-color: #a855f7; background: linear-gradient(270deg, #faf5ff 0%, #ffffff 45%); border-color: #e9d5ff; }
+    #view-settings details:nth-of-type(5) { border-right-color: #0d9488; background: linear-gradient(270deg, #f0fdfa 0%, #ffffff 45%); border-color: #99f6e4; }
+    #view-settings details:nth-of-type(6) { border-right-color: #10b981; background: linear-gradient(270deg, #ecfdf5 0%, #ffffff 45%); border-color: #a7f3d0; }
+    #view-settings details:nth-of-type(7) { border-right-color: #0284c7; background: linear-gradient(270deg, #f0f9ff 0%, #ffffff 45%); border-color: #bae6fd; }
+    #view-settings details:nth-of-type(8) { border-right-color: #4f46e5; background: linear-gradient(270deg, #eef2ff 0%, #ffffff 45%); border-color: #c7d2fe; }
+    #view-settings details:nth-of-type(9) { border-right-color: #e11d48; background: linear-gradient(270deg, #fff1f2 0%, #ffffff 45%); border-color: #fecdd3; }
+    #view-settings details:nth-of-type(10) { border-right-color: #475569; background: linear-gradient(270deg, #f8fafc 0%, #ffffff 45%); border-color: #cbd5e1; }
+    #friday-progress-bar {
+      background-image: linear-gradient(90deg, #059669, #10b981, #34d399, #0d9488);
+      background-size: 200% 100%;
+      animation: checklistBarFlow 3.5s ease infinite;
+    }
+    @keyframes checklistBarFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* === RABANUT BAH 900 STYLE: DIAGONAL SWEEPING SHIMMER SHEEN ON WHITE/LIGHT CARDS === */
+    #home-cards-grid > button,
+    #view-finance-hub button[data-open-module],
+    #view-locations-hub button[data-open-module],
+    #view-personal-hub button[data-open-module],
+    button[data-select-torah],
+    #view-settings details,
+    #kivrei-list > div,
+    #debts-list > div,
+    #mortgage-tracks-list > div,
+    #repairs-list > div,
+    #friday-checklist-list > div {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    #home-cards-grid > button::after,
+    #view-finance-hub button[data-open-module]::after,
+    #view-locations-hub button[data-open-module]::after,
+    #view-personal-hub button[data-open-module]::after,
+    button[data-select-torah]::after,
+    #view-settings details > summary::after,
+    #kivrei-list > div::after,
+    #debts-list > div::after,
+    #mortgage-tracks-list > div::after,
+    #repairs-list > div::after,
+    #friday-checklist-list > div::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.0) 30%,
+        rgba(56, 189, 248, 0.14) 44%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(56, 189, 248, 0.14) 56%,
+        rgba(255, 255, 255, 0.0) 70%,
+        transparent 82%
+      );
+      transform: translate3d(130%, 0, 0);
+      animation: rabanutCardSheen 4.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    #view-settings details > summary {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+    }
+    #home-cards-grid > button:nth-child(2n)::after,
+    #view-finance-hub button[data-open-module]:nth-child(2n)::after,
+    #view-locations-hub button[data-open-module]:nth-child(2n)::after,
+    #view-personal-hub button[data-open-module]:nth-child(2n)::after,
+    button[data-select-torah]:nth-child(2)::after,
+    #view-settings details:nth-of-type(2n) > summary::after,
+    #kivrei-list > div:nth-child(2n)::after,
+    #debts-list > div:nth-child(2n)::after,
+    #mortgage-tracks-list > div:nth-child(2n)::after,
+    #repairs-list > div:nth-child(2n)::after,
+    #friday-checklist-list > div:nth-child(2n)::after {
+      animation-delay: 1.1s;
+    }
+    #home-cards-grid > button:nth-child(3n)::after,
+    #view-finance-hub button[data-open-module]:nth-child(3n)::after,
+    button[data-select-torah]:nth-child(3)::after,
+    #view-settings details:nth-of-type(3n) > summary::after,
+    #kivrei-list > div:nth-child(3n)::after {
+      animation-delay: 2.2s;
+    }
+    @keyframes rabanutCardSheen {
+      0%   { transform: translate3d(130%, 0, 0); }
+      45%  { transform: translate3d(-130%, 0, 0); }
+      100% { transform: translate3d(-130%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #home-cards-grid > button::after,
+      #view-finance-hub button[data-open-module]::after,
+      #view-locations-hub button[data-open-module]::after,
+      #view-personal-hub button[data-open-module]::after,
+      button[data-select-torah]::after,
+      #view-settings details > summary::after,
+      #kivrei-list > div::after,
+      #debts-list > div::after,
+      #mortgage-tracks-list > div::after,
+      #repairs-list > div::after,
+      #friday-checklist-list > div::after {
+        animation: none;
+        display: none;
+      }
+    }
+
+    /* === RABANUT BAH 900 STYLE: ANIMATED TRIPLE CHEVRONS === */
+    .triple-chevrons {
+      display: inline-flex;
+      align-items: center;
+      direction: rtl;
+      flex-shrink: 0;
+      color: #f59e0b;
+    }
+    .triple-chevrons svg {
+      width: 15px;
+      height: 15px;
+      margin-inline: -4px;
+      opacity: 0.2;
+      animation: rabanutChevronWave 1.25s ease-in-out infinite;
+      will-change: opacity, transform;
+    }
+    .triple-chevrons svg:nth-child(1) { animation-delay: 0s; }
+    .triple-chevrons svg:nth-child(2) { animation-delay: 0.18s; }
+    .triple-chevrons svg:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes rabanutChevronWave {
+      0%, 100% { opacity: 0.2; transform: translateX(0); }
+      35% { opacity: 1; transform: translateX(-2px); }
+      65% { opacity: 0.4; transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .triple-chevrons svg { animation: none; opacity: 0.85; }
+    }
   </style>
+  <style>
+    html.bio-locked-boot,
+    html.bio-locked-boot body {
+      background: #0f172a !important;
+      overflow: hidden !important;
+    }
+    html.bio-locked-boot #biometric-lock-overlay {
+      display: flex !important;
+    }
+    html.bio-locked-boot header,
+    html.bio-locked-boot main,
+    html.bio-locked-boot #bottom-updates-ticker {
+      visibility: hidden !important;
+    }
+  </style>
+  <script>
+    (function(){
+      try {
+        var raw = localStorage.getItem('personal_life_bio_lock_v1');
+        if (raw) {
+          var cfg = JSON.parse(raw);
+          if (cfg && cfg.enabled) document.documentElement.classList.add('bio-locked-boot');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -201,7 +377,7 @@
   </div>
 
   <!-- Header -->
-  <header id="main-app-header" class="bg-gradient-to-l from-indigo-950 via-slate-900 to-indigo-900 text-white shadow-md">
+  <header id="main-app-header" class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-indigo-900 text-white shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5">
         <button type="button" id="btn-go-home-logo" class="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 hover:bg-amber-500/30 transition" title="חלון ראשי">
@@ -226,6 +402,10 @@
           <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
           <span id="header-sync-label" class="hidden sm:inline">גיליון ענן</span>
         </button>
+        <button id="btn-header-ai" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gradient-to-l from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold transition shadow-md whitespace-nowrap shrink-0" title="עוזר AI אישי">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">AI אישי</span>
+        </button>
         <button id="btn-header-settings" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-700/80 hover:bg-slate-600 text-white text-xs font-medium transition shadow-sm" title="הגדרות">
           <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-300"></i>
           <span class="hidden sm:inline">הגדרות</span>
@@ -239,7 +419,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.0.9</span>
+        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.0</span>
       </div>
     </div>
   </header>
@@ -413,7 +593,7 @@
     <section id="view-finance-hub" class="main-view hidden space-y-5">
       <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-purple-950 text-white rounded-3xl p-5 shadow-md">
         <h2 class="font-serif-he text-2xl font-bold text-amber-50">פיננסים, אשראי וקניות</h2>
-        <p class="text-xs text-indigo-200 mt-1">הוצאות והכנסות, כרטיסי אשראי, קניות וציוד, מעשר כספים וקופונים</p>
+        <p class="text-xs text-indigo-200 mt-1">הוצאות והכנסות, אשראי, קניות, מעשר כספים, קופונים, חובות ומשכנתא</p>
       </div>
       <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
         <button type="button" data-open-module="finance" class="group bg-gradient-to-br from-indigo-50 via-white to-indigo-50/40 border border-indigo-200 hover:border-indigo-400 rounded-3xl p-4 shadow-sm hover:shadow-lg transition flex flex-col items-center text-center justify-between min-h-[160px]">
@@ -440,6 +620,16 @@
           <span id="hub-badge-coupons" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-200">0 פעילים</span>
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-700 text-white flex items-center justify-center shadow-md"><i data-lucide="ticket" class="w-6 h-6"></i></div>
           <div><div class="font-bold text-sm text-slate-800">קופונים ושוברים</div><div class="text-[11px] text-slate-500 mt-0.5">קודים, סכומים ותוקף</div></div>
+        </button>
+        <button type="button" data-open-module="debts" class="group bg-gradient-to-br from-amber-50 via-white to-orange-50/40 border border-amber-200 hover:border-amber-400 rounded-3xl p-4 shadow-sm hover:shadow-lg transition flex flex-col items-center text-center justify-between min-h-[160px]">
+          <span id="hub-badge-debts" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">₪0 פתוח</span>
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 text-white flex items-center justify-center shadow-md"><i data-lucide="hand-coins" class="w-6 h-6"></i></div>
+          <div><div class="font-bold text-sm text-slate-800">חובות</div><div class="text-[11px] text-slate-500 mt-0.5">למי חייב, סכום ודרך סגירה</div></div>
+        </button>
+        <button type="button" data-open-module="mortgage" class="group bg-gradient-to-br from-sky-50 via-white to-indigo-50/40 border border-sky-200 hover:border-sky-400 rounded-3xl p-4 shadow-sm hover:shadow-lg transition flex flex-col items-center text-center justify-between min-h-[160px]">
+          <span id="hub-badge-mortgage" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">0 מסלולים</span>
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-600 to-indigo-800 text-white flex items-center justify-center shadow-md"><i data-lucide="home" class="w-6 h-6"></i></div>
+          <div><div class="font-bold text-sm text-slate-800">משכנתא</div><div class="text-[11px] text-slate-500 mt-0.5">פס התקדמות ושעון ספירה לאחור</div></div>
         </button>
       </div>
     </section>
@@ -1035,7 +1225,7 @@
 
         <details id="settings-notifications-card" class="group bg-gradient-to-br from-rose-50/70 to-white border border-rose-200 rounded-2xl p-4">
           <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-sm text-rose-950">
-            <span class="flex items-center gap-2"><i data-lucide="bell-ring" class="w-4 h-4 text-rose-600"></i><span>התראות פוש ו־OneSignal</span></span>
+            <span class="flex items-center gap-2"><i data-lucide="bell-ring" class="w-4 h-4 text-rose-600"></i><span>התראות חיות, OneSignal ומיקום (GPS)</span></span>
             <div class="flex items-center gap-2">
               <span id="settings-onesignal-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-slate-600 whitespace-nowrap">בודק...</span>
               <i data-lucide="chevron-down" class="w-4 h-4 text-rose-500 transition-transform group-open:rotate-180"></i>
@@ -1067,8 +1257,18 @@
                 <button type="button" id="btn-settings-onesignal-connect" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shrink-0">חבר / הפעל בטלפון</button>
               </div>
               <div class="flex flex-wrap gap-2 pt-1">
-                <button type="button" id="btn-settings-onesignal-reset" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-800 text-[11px] font-medium transition">אפס ל־App ID מרבנות בא"ח כפיר</button>
+                <button type="button" id="btn-settings-onesignal-reset" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-800 text-[11px] font-medium transition">אפס ל־App ID הייעודי של האפליקציה האישית (for me)</button>
                 <button type="button" id="btn-settings-push-test" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-slate-700 text-[11px] font-medium transition">שלח התראת בדיקה</button>
+              </div>
+            </div>
+                        <div class="pt-2 border-t border-rose-100/80 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 text-xs font-bold text-emerald-950"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i><span>הרשאת מיקום (GPS) — חניה וקברי צדיקים</span></span>
+                <span id="settings-geo-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-slate-600 whitespace-nowrap">בודק...</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-settings-geo-request" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">אשר / בדוק מיקום (GPS)</button>
+                <button type="button" id="btn-settings-perm-reprompt" class="px-3 py-1.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-semibold transition">בקש הרשאת התראות מהמכשיר</button>
               </div>
             </div>
             <p class="text-[11px] text-slate-500 leading-relaxed">תגית מכשיר אישית: <span class="font-mono font-semibold text-slate-700" dir="ltr">app = personal_eliyahu</span>. לכיבוי התראות דפדפן ברמת המערכת, אפשר גם לשנות בהגדרות ההרשאות של Chrome בטלפון.</p>
@@ -1101,7 +1301,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="font-bold text-sm text-rose-950">חיבור OneSignal (התראות פוש אמיתיות ברקע)</h3>
-            <p class="text-xs text-slate-600 mt-0.5">מחובר אוטומטית עם ה־<strong>App ID</strong> של OneSignal מרבנות בא"ח כפיר (מתויג אישית כ־<span dir="ltr">personal_eliyahu</span>). לחץ פעם אחת על <strong>חבר והפעל OneSignal</strong> לאישור קבלת התראות בטלפון.</p>
+            <p class="text-xs text-slate-600 mt-0.5">מחובר אוטומטית עם ה־<strong>App ID</strong> של OneSignal הייעודי של האפליקציה האישית (for me) (מתויג אישית כ־<span dir="ltr">personal_eliyahu</span>). לחץ פעם אחת על <strong>חבר והפעל OneSignal</strong> לאישור קבלת התראות בטלפון.</p>
           </div>
           <span id="onesignal-status-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-slate-600">ממתין ל-App ID</span>
         </div>
@@ -1143,13 +1343,21 @@
         <div class="bg-white border border-rose-200/80 rounded-2xl p-3.5"><div class="text-[11px] text-rose-700">ניכויים (פנסיה/מזונות/הוצאות)</div><div id="maaser-total-deductions" class="text-lg sm:text-xl font-bold text-rose-700 mt-0.5">₪0</div></div>
         <div class="bg-white border border-indigo-200/80 rounded-2xl p-3.5"><div class="text-[11px] text-indigo-800">חייב במעשר</div><div id="maaser-taxable-income" class="text-lg sm:text-xl font-bold text-indigo-800 mt-0.5">₪0</div></div>
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5"><div class="text-[11px] text-slate-500">צדקה שניתנה</div><div id="maaser-total-given" class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">₪0</div></div>
-        <div class="col-span-2 sm:col-span-1 bg-amber-50/60 border border-amber-200 rounded-2xl p-3.5"><div class="text-[11px] text-amber-800">יתרה להפרשה</div><div id="maaser-balance" class="text-lg sm:text-xl font-bold text-amber-800 mt-0.5">₪0</div></div>
+        <div id="maaser-balance-card" class="col-span-2 sm:col-span-1 bg-amber-50/60 border border-amber-200 rounded-2xl p-3.5 transition-all duration-300"><div class="text-[11px] text-amber-800">יתרה להפרשה</div><div id="maaser-balance" class="text-lg sm:text-xl font-bold text-amber-800 mt-0.5">₪0</div></div>
+      </div>
+      <div class="bg-gradient-to-l from-emerald-50 via-white to-teal-50/60 border border-emerald-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <i data-lucide="calculator" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+          <input type="number" min="0" step="0.01" id="maaser-quick-calc-input" placeholder="מחשבון מהיר: הקלד סכום (למשל 100)..." class="w-full sm:w-56 px-3 py-1.5 rounded-xl border border-emerald-300 bg-white text-sm font-semibold" />
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900">מעשר 10%: <span id="maaser-qc-10">₪0</span></span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900">חומש 20%: <span id="maaser-qc-20">₪0</span></span>
+          <button type="button" id="btn-maaser-qc-add" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition whitespace-nowrap">+ רשום כהכנסה</button>
+        </div>
       </div>
 
       <!-- Floating WhatsApp-style Add Button (only visible on Maaser screen) -->
-      <button type="button" id="btn-maaser-fab" title="הוסף פעולת מעשר" aria-label="הוסף פעולת מעשר" class="fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-[0_8px_24px_rgba(5,150,105,0.45)] flex items-center justify-center transition">
-        <i data-lucide="plus" class="w-7 h-7 stroke-[2.5]"></i>
-      </button>
 
       <!-- גרף מעשרות חודשי ושנתי -->
       <div class="bg-white border border-stone-200 rounded-3xl p-4 sm:p-5 space-y-3 shadow-xs chart-card-anim">
@@ -1242,60 +1450,11 @@
 
       <!-- Sub-Panel 1: Actual Transactions -->
       <div id="fin-panel-actual" class="space-y-3">
-        <form id="form-finance" class="bg-white border border-stone-200 rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-5 gap-2 items-end">
-          <div>
-            <label class="block text-[11px] font-medium text-slate-600 mb-0.5">סוג</label>
-            <select id="fin-type" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm bg-white">
-              <option value="expense">הוצאה (-)</option>
-              <option value="income">הכנסה (+)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-medium text-slate-600 mb-0.5">קטגוריה</label>
-            <input type="text" id="fin-cat" placeholder="קניות / דלק" value="כללי" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-medium text-slate-600 mb-0.5">תיאור</label>
-            <input type="text" id="fin-desc" required placeholder="למשל: סופרמרקט" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-medium text-slate-600 mb-0.5">סכום (₪)</label>
-            <input type="number" step="0.01" min="0.1" id="fin-amount" required placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <button type="submit" class="col-span-2 sm:col-span-1 px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium">+ רשום</button>
-        </form>
         <div id="finance-list" class="space-y-2"></div>
       </div>
 
       <!-- Sub-Panel 2: Future Forecast -->
       <div id="fin-panel-forecast" class="hidden space-y-3">
-        <form id="form-fin-forecast" class="bg-white border border-indigo-200 rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-5 gap-2 items-end">
-          <div>
-            <label class="block text-[11px] font-medium text-slate-600 mb-0.5">חודש</label>
-            <select id="fc-month" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm bg-white">
-              <option value="ינואר">ינואר</option><option value="פברואר">פברואר</option><option value="מרץ">מרץ</option>
-              <option value="אפריל">אפריל</option><option value="מאי">מאי</option><option value="יוני">יוני</option>
-              <option value="יולי">יולי</option><option value="אוגוסט">אוגוסט</option><option value="ספטמבר">ספטמבר</option>
-              <option value="אוקטובר">אוקטובר</option><option value="נובמבר">נובמבר</option><option value="דצמבר">דצמבר</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-medium text-slate-600 mb-0.5">סוג צפי</label>
-            <select id="fc-type" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm bg-white">
-              <option value="income">הכנסה (+)</option>
-              <option value="expense">הוצאה (-)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-medium text-slate-600 mb-0.5">סכום (₪)</label>
-            <input type="number" step="0.01" min="1" id="fc-amount" required placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-medium text-slate-600 mb-0.5">סיבה / פירוט</label>
-            <input type="text" id="fc-reason" required placeholder="משכורת / ביטוח" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <button type="submit" class="col-span-2 sm:col-span-1 px-4 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white text-sm font-bold">+ הוסף</button>
-        </form>
         <div id="forecast-monthly-summary" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
       </div>
     </section>
@@ -1306,25 +1465,6 @@
         <h2 class="font-serif-he text-2xl font-bold text-slate-800">ניהול קופונים ושוברים</h2>
         <p class="text-sm text-slate-500">שמור שוברים, תווי קנייה וקודי הנחה שלא יתפספסו</p>
       </div>
-      <form id="form-coupon" class="bg-white border border-stone-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-5 gap-2.5 items-end">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">רשת / חנות</label>
-          <input type="text" id="coupon-store" required placeholder="למשל: שופרסל / גיפטקארד" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">קוד שובר</label>
-          <input type="text" id="coupon-code" placeholder="למשל: 4589-1122" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">סכום / שווי</label>
-          <input type="text" id="coupon-value" required placeholder="למשל: 250 ₪ / 20%" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">תוקף</label>
-          <input type="date" id="coupon-expiry" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-sm font-medium">+ הוסף שובר</button>
-      </form>
       <div id="coupons-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
@@ -1334,37 +1474,6 @@
         <h2 class="font-serif-he text-2xl font-bold text-slate-800">ניהול כרטיסי אשראי</h2>
         <p class="text-sm text-slate-500">מעקב 4 ספרות אחרונות, מועדי חיוב, מסגרת והטבות (ללא שמירת מספרים מלאים או CVV)</p>
       </div>
-      <form id="form-card" class="bg-white border border-stone-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">שם כרטיס / בנק</label>
-          <input type="text" id="card-name" required placeholder="למשל: מקס / כאל / ישראכרט" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">4 ספרות אחרונות</label>
-          <input type="text" maxlength="4" id="card-last4" required placeholder="1234" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">קוד (כספומט / קניות)</label>
-          <input type="text" maxlength="8" id="card-pin" placeholder="למשל: 4589" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm font-mono" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">גובה מסגרת (₪)</label>
-          <input type="number" min="0" step="100" id="card-limit" placeholder="למשל: 15000" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">יום חיוב בחודש</label>
-          <input type="number" min="1" max="31" id="card-billing" value="10" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">עמלת המרת מט"ח</label>
-          <input type="text" id="card-fx-fee" placeholder="למשל: 2.5% / 0%" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">הערה / הטבות</label>
-          <input type="text" id="card-note" placeholder="למשל: מועדון / קאשבק" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 text-white text-sm font-medium">+ הוסף כרטיס</button>
-      </form>
       <div id="cards-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
@@ -1377,21 +1486,6 @@
         </div>
         <input type="search" id="items-search" placeholder="חפש חפץ או מיקום..." class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm w-full sm:w-64" />
       </div>
-      <form id="form-item-loc" class="bg-white border border-stone-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">שם החפץ</label>
-          <input type="text" id="item-name" required placeholder="למשל: דרכון / מפתח רזרבי" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">איפה נמצא</label>
-          <input type="text" id="item-where" required placeholder="למשל: ארון עליון מגירה ימנית" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">אזור / קטגוריה</label>
-          <input type="text" id="item-room" placeholder="בית / רכב / משרד" value="בית" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-sm font-medium">+ שמור מיקום</button>
-      </form>
       <div id="items-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
@@ -1401,86 +1495,24 @@
         <h2 class="font-serif-he text-2xl font-bold text-slate-800">מיקומים חשובים</h2>
         <p class="text-sm text-slate-500">בית כנסת, מקווה, חניה, תחנת רכבת, בסיס — כולל שמירת מיקום GPS כמו בוואטסאפ</p>
       </div>
-      <form id="form-place" class="bg-white border border-stone-200 rounded-2xl p-4 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">סוג מיקום</label>
-            <select id="place-type" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white">
-              <option value="בית כנסת">בית כנסת</option>
-              <option value="מקווה">מקווה</option>
-              <option value="חניה">חניה</option>
-              <option value="תחנת רכבת">תחנת רכבת</option>
-              <option value="בסיס">בסיס</option>
-              <option value="אחר">אחר</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">שם המיקום</label>
-            <input type="text" id="place-name" required placeholder="למשל: בית הכנסת המרכזי / מקווה" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-medium text-slate-600 mb-1">פירוט / כתובת / קומה</label>
-            <input type="text" id="place-details" placeholder="למשל: רחוב הרצל 10 / קומה -2 עמוד B14" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-get-gps" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs sm:text-sm font-medium transition">
-              <i data-lucide="locate-fixed" class="w-4 h-4"></i>
-              <span>דקור מיקום GPS נוכחי</span>
-            </button>
-            <input type="text" id="place-gps" placeholder="קואורדינטות GPS (אופציונלי)" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-mono bg-stone-50 w-48" />
-          </div>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-orange-700 hover:bg-orange-600 text-white text-sm font-medium">+ שמור מיקום</button>
-        </div>
-      </form>
       <div id="places-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
     <!-- ==================== MODULE 9: KIVREI TZADIKIM (קברי צדיקים) ==================== -->
-    <section id="view-kivrei" class="main-view hidden space-y-5">
-      <div>
-        <h2 class="font-serif-he text-2xl font-bold text-slate-800">קברי צדיקים</h2>
-        <p class="text-sm text-slate-500">שמירת שם הקבר, מיקום GPS לניווט, תמונה והאם הביקור ביום ההילולה</p>
+    <section id="view-kivrei" class="main-view hidden space-y-4">
+      <div class="banner-stripes-anim bg-gradient-to-l from-amber-900 via-orange-950 to-slate-900 text-white rounded-3xl p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-he text-2xl font-bold text-amber-50">קברי צדיקים</h2>
+          <p class="text-xs text-amber-100/90 mt-0.5">רשימת קברים שהייתי וקברים שאני רוצה להגיע אליהם (מדינה, מיקום וניווט)</p>
+        </div>
+        <span id="kivrei-header-stats" class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 text-amber-200 whitespace-nowrap">0 קברים</span>
       </div>
-      <form id="form-kever" class="bg-white border border-stone-200 rounded-2xl p-4 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">שם הקבר / הצדיק</label>
-            <input type="text" id="kever-name" required placeholder="למשל: רבי שמעון בר יוחאי" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">תאריך הילולה / הערה</label>
-            <input type="text" id="kever-note" placeholder='למשל: מירון / ל"ג בעומר' class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <div class="flex items-end pb-1">
-            <label class="w-full inline-flex items-center justify-center gap-2 cursor-pointer select-none px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-medium transition">
-              <input type="checkbox" id="kever-hilula" class="w-4 h-4 accent-amber-700 rounded" />
-              <span>האם ביום ההילולה</span>
-            </label>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-kever-gps" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs sm:text-sm font-medium transition">
-              <i data-lucide="locate-fixed" class="w-4 h-4"></i>
-              <span>דקור מיקום GPS נוכחי</span>
-            </button>
-            <input type="text" id="kever-gps" placeholder="קואורדינטות GPS (אופציונלי)" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-mono bg-stone-50 w-44 sm:w-48" />
-            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs sm:text-sm font-medium cursor-pointer transition">
-              <i data-lucide="camera" class="w-4 h-4 text-amber-700"></i>
-              <span>הוסף תמונה</span>
-              <input type="file" id="kever-photo-input" accept="image/*" class="hidden" />
-            </label>
-            <div id="kever-photo-preview-wrap" class="hidden items-center gap-1.5">
-              <img id="kever-photo-preview" src="" alt="תצוגה" class="w-9 h-9 object-cover rounded-lg border border-stone-300" />
-              <button type="button" id="btn-kever-remove-photo" class="text-xs text-rose-600 font-medium">הסר</button>
-            </div>
-          </div>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-sm font-medium">+ שמור קבר צדיק</button>
-        </div>
-      </form>
-      <div id="kivrei-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <div class="flex items-center gap-1.5 flex-wrap" id="kivrei-filter-tabs">
+        <button type="button" data-kever-filter="all" class="kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-700 text-white whitespace-nowrap">הכל</button>
+        <button type="button" data-kever-filter="visited" class="kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">הייתי ✓</button>
+        <button type="button" data-kever-filter="wishlist" class="kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 whitespace-nowrap">רוצה להיות</button>
+      </div>
+      <div id="kivrei-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pb-16"></div>
     </section>
 
     <!-- ==================== MODULE 10: PERSONAL FITNESS (כושר אישי) ==================== -->
@@ -1502,26 +1534,6 @@
         </div>
       </div>
 
-      <form id="form-fitness" class="bg-white border border-indigo-200/70 rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-end shadow-xs">
-        <div>
-          <label class="block text-[11px] font-medium text-slate-600 mb-0.5">תרגיל</label>
-          <input type="text" id="fit-exercise" value="מתח" required class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-medium text-slate-600 mb-0.5">כמות חזרות היום</label>
-          <input type="number" min="0" id="fit-reps" required placeholder="למשל: 15" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm font-bold" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-medium text-slate-600 mb-0.5">תאריך</label>
-          <input type="date" id="fit-date" required class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-medium text-slate-600 mb-0.5">הערה (אופציונלי)</label>
-          <input type="text" id="fit-note" placeholder="סטים / תחושה" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <button type="submit" class="col-span-2 sm:col-span-1 px-4 py-1.5 rounded-lg bg-gradient-to-l from-indigo-950 via-slate-900 to-indigo-900 hover:opacity-95 text-white text-sm font-bold shadow-xs transition">+ שמור אימון</button>
-      </form>
-
       <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs space-y-2">
         <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5"><i data-lucide="trending-up" class="w-4 h-4 text-indigo-700"></i>גרף התקדמות / ירידה במתח</h3>
         <div class="h-56"><canvas id="fitness-chart"></canvas></div>
@@ -1536,17 +1548,6 @@
         <h2 class="font-serif-he text-xl sm:text-2xl font-bold text-indigo-50">תזכורות אישיות</h2>
         <p class="text-xs text-indigo-200/80 mt-0.5">משימות אישיות, סידורים ודברים שחשוב לזכור</p>
       </div>
-      <form id="form-personal" class="bg-white border border-stone-200 rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-medium text-slate-600 mb-1">מה לזכור?</label>
-          <input type="text" id="personal-title" required placeholder="למשל: לחדש רישיון / להתקשר למוסך" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">מתי / הערה (אופציונלי)</label>
-          <input type="text" id="personal-when" placeholder="למשל: יום ראשון 10:00" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-        </div>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-gradient-to-l from-indigo-950 via-slate-900 to-indigo-900 text-white text-sm font-bold">+ הוסף תזכורת</button>
-      </form>
       <div id="personal-list" class="space-y-2"></div>
     </section>
 
@@ -1556,9 +1557,6 @@
         <h2 class="font-serif-he text-xl sm:text-2xl font-bold text-indigo-50">רשימת קניות וציוד</h2>
         <p class="text-xs text-indigo-200/80 mt-0.5">פריטים חשובים לקנייה (לא סופר/מכולת) כמו אופניים, מחשב וציוד — כולל דחוף / לא דחוף</p>
       </div>
-      <button type="button" id="btn-shopping-fab" title="הוסף פריט לקנייה" aria-label="הוסף פריט לקנייה" class="fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-[0_8px_24px_rgba(5,150,105,0.45)] flex items-center justify-center transition">
-        <i data-lucide="plus" class="w-7 h-7 stroke-[2.5]"></i>
-      </button>
       <div id="shopping-list" class="space-y-2"></div>
     </section>
 
@@ -1566,8 +1564,8 @@
     <section id="view-checklist" class="main-view hidden space-y-4 anim-fade-up">
       <div class="banner-stripes-anim bg-gradient-to-l from-emerald-950 via-teal-900 to-emerald-900 text-white rounded-3xl p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="font-serif-he text-2xl font-bold text-amber-50">צ'ק ליסט הכנות יום שישי בבית</h2>
-          <p class="text-xs text-emerald-200 mt-0.5">סמן את כל ההכנות לשבת, הוסף משימות משלך ועקוב בגרף השבועי</p>
+          <h2 class="font-serif-he text-2xl font-bold text-amber-50">צ'ק ליסט הכנות יום שישי וערב חג</h2>
+          <p class="text-xs text-emerald-200 mt-0.5">מתעדכן ומתאפס אוטומטית כל יום שישי וערב חג (עם שמירה בגרף)</p>
         </div>
         <div class="flex items-center gap-2">
           <span id="friday-progress-badge" class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold text-amber-200 whitespace-nowrap shrink-0">0/0 • 0%</span>
@@ -1590,9 +1588,6 @@
         <button type="button" data-f-filter="open" class="friday-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-slate-600">ממתין</button>
         <button type="button" data-f-filter="done" class="friday-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-slate-600">בוצע ✓</button>
       </div>
-      <button type="button" id="btn-checklist-fab" title="הוסף משימה ליום שישי" aria-label="הוסף משימה ליום שישי" class="fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-[0_8px_24px_rgba(5,150,105,0.45)] flex items-center justify-center transition">
-        <i data-lucide="plus" class="w-7 h-7 stroke-[2.5]"></i>
-      </button>
 
       <div id="friday-checklist-list" class="space-y-2"></div>
 
@@ -1624,17 +1619,102 @@
         <button type="button" data-r-filter="urgent" class="repair-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-slate-600">מתקרבים / באיחור</button>
         <button type="button" data-r-filter="done" class="repair-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-slate-600">הושלמו</button>
       </div>
-      <button type="button" id="btn-repairs-fab" title="הוסף תיקון חדש" aria-label="הוסף תיקון חדש" class="fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-[0_8px_24px_rgba(5,150,105,0.45)] flex items-center justify-center transition">
-        <i data-lucide="plus" class="w-7 h-7 stroke-[2.5]"></i>
-      </button>
 
       <div id="repairs-list" class="space-y-2.5"></div>
     </section>
 
+
+    <!-- ==================== MODULE: DEBTS (חובות) ==================== -->
+    <section id="view-debts" class="main-view hidden space-y-5">
+      <div class="banner-stripes-anim bg-gradient-to-l from-amber-900 via-orange-900 to-slate-900 text-white rounded-3xl p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-he text-2xl font-bold text-amber-50">חובות והתחייבויות</h2>
+          <p class="text-xs text-amber-100/90 mt-1">למי חייב, סכום, תאריך יעד לסגירה ואיך סוגרים (משכורת, הטבה, מענק וכו')</p>
+        </div>
+        <span id="debts-header-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 text-amber-200">0 פתוחים</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-white border border-amber-200 rounded-2xl p-3.5 text-center">
+          <div class="text-[11px] text-slate-500">יתרה פתוחה</div>
+          <div id="debts-total-open" class="text-lg sm:text-xl font-bold text-amber-900 mt-0.5">₪0</div>
+        </div>
+        <div class="bg-white border border-emerald-200 rounded-2xl p-3.5 text-center">
+          <div class="text-[11px] text-slate-500">סולקו / שולמו</div>
+          <div id="debts-total-paid" class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">₪0</div>
+        </div>
+        <div class="bg-white border border-rose-200 rounded-2xl p-3.5 text-center">
+          <div class="text-[11px] text-slate-500">מתקרב / באיחור</div>
+          <div id="debts-total-urgent" class="text-lg sm:text-xl font-bold text-rose-700 mt-0.5">0</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap" id="debts-filter-tabs">
+        <button type="button" data-debt-filter="all" class="debt-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-700 text-white">הכל</button>
+        <button type="button" data-debt-filter="open" class="debt-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-slate-600">פתוחים</button>
+        <button type="button" data-debt-filter="paid" class="debt-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-slate-600">סולקו ✓</button>
+      </div>
+      <div id="debts-list" class="space-y-3 pb-16"></div>
+    </section>
+
+    <!-- ==================== MODULE: MORTGAGE (משכנתא) ==================== -->
+    <section id="view-mortgage" class="main-view hidden space-y-5">
+      <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-sky-950 to-slate-900 text-white rounded-3xl p-5 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-he text-2xl font-bold text-amber-50">משכנתא — ספירה לאחור</h2>
+            <p class="text-xs text-sky-200 mt-0.5">פס התקדמות ושעון חי עד לסיום כל מסלולי המשכנתא</p>
+          </div>
+          <span id="mortgage-header-pct" class="text-sm font-bold px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">0% שולם</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center" dir="ltr">
+          <div class="bg-white/10 backdrop-blur-xs rounded-2xl py-2.5 px-1 border border-white/15">
+            <div id="mtg-cd-days" class="text-2xl sm:text-3xl font-black font-mono text-amber-300">0</div>
+            <div class="text-[10px] text-sky-100 mt-0.5">ימים</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-xs rounded-2xl py-2.5 px-1 border border-white/15">
+            <div id="mtg-cd-hours" class="text-2xl sm:text-3xl font-black font-mono text-white">00</div>
+            <div class="text-[10px] text-sky-100 mt-0.5">שעות</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-xs rounded-2xl py-2.5 px-1 border border-white/15">
+            <div id="mtg-cd-mins" class="text-2xl sm:text-3xl font-black font-mono text-white">00</div>
+            <div class="text-[10px] text-sky-100 mt-0.5">דקות</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-xs rounded-2xl py-2.5 px-1 border border-white/15">
+            <div id="mtg-cd-secs" class="text-2xl sm:text-3xl font-black font-mono text-emerald-300">00</div>
+            <div class="text-[10px] text-sky-100 mt-0.5">שניות</div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-sky-100">
+            <span id="mtg-progress-label">0 מתוך 0 תשלומים שולמו</span>
+            <span id="mtg-end-date-label">אין תאריך סיום</span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-white/15 overflow-hidden border border-white/15">
+            <div id="mtg-progress-bar" class="h-full rounded-full bg-gradient-to-l from-emerald-400 via-teal-400 to-sky-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-white border border-sky-200 rounded-2xl p-3.5 text-center">
+          <div class="text-[11px] text-slate-500">תשלום חודשי כולל</div>
+          <div id="mtg-total-monthly" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">₪0</div>
+        </div>
+        <div class="bg-white border border-indigo-200 rounded-2xl p-3.5 text-center">
+          <div class="text-[11px] text-slate-500">תשלומים שנותרו</div>
+          <div id="mtg-total-remaining-months" class="text-lg sm:text-xl font-bold text-indigo-800 mt-0.5">0</div>
+        </div>
+        <div class="bg-white border border-emerald-200 rounded-2xl p-3.5 text-center">
+          <div class="text-[11px] text-slate-500">יתרה משוערת</div>
+          <div id="mtg-total-remaining-money" class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">₪0</div>
+        </div>
+      </div>
+
+      <div id="mortgage-tracks-list" class="space-y-3 pb-16"></div>
+    </section>
   </main>
 
   <!-- Bottom Live Updates Ticker (סגנון רבנות בא"ח כפיר) -->
-  <div id="bottom-updates-ticker" class="fixed bottom-0 left-0 right-0 z-30 bg-gradient-to-l from-indigo-950 via-blue-950 to-indigo-900 text-amber-300 border-t border-indigo-800/80 shadow-[0_-4px_20px_rgba(15,23,42,0.22)] px-3 py-2">
+  <div id="bottom-updates-ticker" class="banner-stripes-anim fixed bottom-0 left-0 right-0 z-30 bg-gradient-to-l from-indigo-950 via-blue-950 to-indigo-900 text-amber-300 border-t border-indigo-800/80 shadow-[0_-4px_20px_rgba(15,23,42,0.22)] px-3 py-2">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2 shrink-0">
         <span class="relative flex h-2.5 w-2.5">
@@ -1833,6 +1913,173 @@
     </div>
   </div>
 
+  <div id="modal-kivrei-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 border border-stone-200 anim-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center"><i data-lucide="flame" class="w-5 h-5"></i></div>
+          <h3 class="font-serif-he text-xl font-bold text-slate-900">הוספת קבר צדיק</h3>
+        </div>
+        <button type="button" data-close-modal="modal-kivrei-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-kever" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">סטטוס ביקור</label>
+          <select id="kever-status" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+            <option value="visited">הייתי כבר ✓</option>
+            <option value="wishlist">רוצה להיות ★</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">שם הקבר / הצדיק</label>
+          <input type="text" id="kever-name" required placeholder="למשל: רבי שמעון בר יוחאי / רבי נחמן" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">מדינה</label>
+            <input type="text" id="kever-country" list="kever-countries-list" placeholder="ישראל / אוקראינה..." class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            <datalist id="kever-countries-list">
+              <option value="ישראל"></option>
+              <option value="אוקראינה"></option>
+              <option value="פולין"></option>
+              <option value="מרוקו"></option>
+              <option value="תוניסיה"></option>
+              <option value="ארה״ב"></option>
+              <option value="עיראק"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">מיקום / עיר</label>
+            <input type="text" id="kever-location" placeholder="מירון / אומן / צפת..." class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">תאריך הילולה / הערה</label>
+          <input type="text" id="kever-note" placeholder='למשל: ל"ג בעומר / י״ח באייר' class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <label class="w-full inline-flex items-center justify-center gap-2 cursor-pointer select-none px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-medium transition">
+          <input type="checkbox" id="kever-hilula" class="w-4 h-4 accent-amber-700 rounded" />
+          <span>האם ביום ההילולה</span>
+        </label>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-kever-gps" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-semibold transition">
+            <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+            <span>דקור מיקום GPS נוכחי</span>
+          </button>
+          <input type="text" id="kever-gps" placeholder="קואורדינטות GPS" class="flex-1 min-w-[130px] px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-mono bg-stone-50" dir="ltr" />
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs font-medium cursor-pointer transition">
+            <i data-lucide="camera" class="w-4 h-4 text-amber-700"></i>
+            <span>הוסף תמונה</span>
+            <input type="file" id="kever-photo-input" accept="image/*" class="hidden" />
+          </label>
+          <div id="kever-photo-preview-wrap" class="hidden items-center gap-1.5">
+            <img id="kever-photo-preview" src="" alt="תצוגה" class="w-9 h-9 object-cover rounded-lg border border-stone-300" />
+            <button type="button" id="btn-kever-remove-photo" class="text-xs text-rose-600 font-medium">הסר</button>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-kivrei-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-medium text-slate-700">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ שמור קבר צדיק</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-debts-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 border border-stone-200 anim-pop">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center"><i data-lucide="hand-coins" class="w-5 h-5"></i></div>
+          <h3 id="modal-debts-title" class="font-serif-he text-xl font-bold text-slate-900">הוספת חוב</h3>
+        </div>
+        <button type="button" data-close-modal="modal-debts-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-debts" class="space-y-3">
+        <input type="hidden" id="debt-edit-id" value="" />
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">למי חייב</label>
+          <input type="text" id="debt-creditor" required placeholder="למשל: דוד כהן / בנק / הלוואה" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">סכום (₪)</label>
+            <input type="number" step="0.01" min="1" id="debt-amount" required placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">תאריך יעד לסגירה</label>
+            <input type="date" id="debt-due-date" required class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">איך סוגרים? (מקור תשלום)</label>
+          <select id="debt-source" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+            <option value="משכורת">משכורת</option>
+            <option value="הטבה">הטבה</option>
+            <option value="מענק">מענק</option>
+            <option value="חסכונות">חסכונות</option>
+            <option value="החזר מס">החזר מס</option>
+            <option value="תשלומים חודשיים">תשלומים חודשיים</option>
+            <option value="אחר">אחר</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">הערות נוספות (רשות)</label>
+          <input type="text" id="debt-notes" placeholder="למשל: ממשכורת מרץ או הטבת חג" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-debts-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-medium text-slate-700">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">שמור חוב</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-mortgage-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 border border-stone-200 anim-pop">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center"><i data-lucide="home" class="w-5 h-5"></i></div>
+          <h3 id="modal-mortgage-title" class="font-serif-he text-xl font-bold text-slate-900">הוספת מסלול / תשלום משכנתא</h3>
+        </div>
+        <button type="button" data-close-modal="modal-mortgage-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-mortgage" class="space-y-3">
+        <input type="hidden" id="mtg-edit-id" value="" />
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">שם המסלול / התשלום</label>
+          <input type="text" id="mtg-name" required placeholder='למשל: פריים / קל"צ / משתנה' class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">תשלום חודשי (₪)</label>
+            <input type="number" step="0.01" min="1" id="mtg-monthly" required placeholder="2500" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">תאריך סיום</label>
+            <input type="date" id="mtg-end-date" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">סה"כ תשלומים (חודשים)</label>
+            <input type="number" min="1" max="600" id="mtg-total-months" required placeholder="240" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">כמה כבר שולמו</label>
+            <input type="number" min="0" max="600" id="mtg-paid-months" value="0" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500">אם תשאיר את תאריך הסיום ריק, המערכת תחשב אותו אוטומטית לפי מספר התשלומים שנותרו.</p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-mortgage-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-medium text-slate-700">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold shadow-xs transition">שמור מסלול</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="modal-maaser-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 border border-stone-200 anim-pop">
       <div class="flex items-center justify-between gap-2">
@@ -1871,10 +2118,362 @@
             <input type="date" id="maaser-date" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
           </div>
         </div>
+        <div id="maaser-live-preview" class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-semibold text-emerald-900 hidden"></div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" data-close-modal="modal-maaser-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-medium text-slate-700">ביטול</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ הוסף</button>
         </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== UNIFIED ADD MODALS (v2.2.0) ==================== -->
+  <div id="modal-finance-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-indigo-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-he text-xl font-bold text-slate-900">רישום תנועה פיננסית</h3>
+        <button type="button" data-close-modal="modal-finance-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-finance" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">סוג</label>
+            <select id="fin-type" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <option value="expense">הוצאה (-)</option>
+              <option value="income">הכנסה (+)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">סכום (₪)</label>
+            <input type="number" step="0.01" min="0.1" id="fin-amount" required placeholder="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">קטגוריה</label>
+          <input type="text" id="fin-cat" placeholder="קניות / דלק" value="כללי" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">תיאור</label>
+          <input type="text" id="fin-desc" required placeholder="למשל: סופרמרקט" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-finance-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ רשום</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-fin-forecast-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-indigo-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-he text-xl font-bold text-indigo-950">הוספת צפי / תחזית עתידית</h3>
+        <button type="button" data-close-modal="modal-fin-forecast-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-fin-forecast" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">חודש</label>
+            <select id="fc-month" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <option value="ינואר">ינואר</option><option value="פברואר">פברואר</option><option value="מרץ">מרץ</option>
+              <option value="אפריל">אפריל</option><option value="מאי">מאי</option><option value="יוני">יוני</option>
+              <option value="יולי">יולי</option><option value="אוגוסט">אוגוסט</option><option value="ספטמבר">ספטמבר</option>
+              <option value="אוקטובר">אוקטובר</option><option value="נובמבר">נובמבר</option><option value="דצמבר">דצמבר</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">סוג צפי</label>
+            <select id="fc-type" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <option value="income">הכנסה (+)</option>
+              <option value="expense">הוצאה (-)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">סכום (₪)</label>
+          <input type="number" step="0.01" min="1" id="fc-amount" required placeholder="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">סיבה / פירוט</label>
+          <input type="text" id="fc-reason" required placeholder="משכורת / ביטוח" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-fin-forecast-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-sm font-bold shadow-xs transition">+ הוסף תחזית</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-coupons-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-rose-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-he text-xl font-bold text-rose-950">הוספת קופון / שובר</h3>
+        <button type="button" data-close-modal="modal-coupons-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-coupon" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">רשת / חנות</label>
+          <input type="text" id="coupon-store" required placeholder="למשל: שופרסל / גיפטקארד" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">קוד שובר</label>
+            <input type="text" id="coupon-code" placeholder="4589-1122" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">סכום / שווי</label>
+            <input type="text" id="coupon-value" required placeholder="250 ₪ / 20%" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">תוקף</label>
+          <input type="date" id="coupon-expiry" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-coupons-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ הוסף שובר</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-cards-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-purple-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-he text-xl font-bold text-purple-950">הוספת כרטיס אשראי</h3>
+        <button type="button" data-close-modal="modal-cards-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-card" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">שם כרטיס / בנק</label>
+          <input type="text" id="card-name" required placeholder="למשל: מקס / כאל / ישראכרט" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">4 ספרות אחרונות</label>
+            <input type="text" maxlength="4" id="card-last4" required placeholder="1234" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">קוד (כספומט / קניות)</label>
+            <input type="text" maxlength="8" id="card-pin" placeholder="4589" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">גובה מסגרת (₪)</label>
+            <input type="number" min="0" step="100" id="card-limit" placeholder="15000" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">יום חיוב בחודש</label>
+            <input type="number" min="1" max="31" id="card-billing" value="10" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">עמלת המרת מט"ח</label>
+          <input type="text" id="card-fx-fee" placeholder="למשל: 2.5% / 0%" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">הערה / הטבות</label>
+          <input type="text" id="card-note" placeholder="למשל: מועדון / קאשבק" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-cards-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ הוסף כרטיס</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-items-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-teal-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-he text-xl font-bold text-teal-950">שמירת מיקום של חפץ</h3>
+        <button type="button" data-close-modal="modal-items-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-item-loc" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">שם החפץ</label>
+          <input type="text" id="item-name" required placeholder="למשל: דרכון / מפתח רזרבי" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">איפה נמצא</label>
+          <input type="text" id="item-where" required placeholder="למשל: ארון עליון מגירה ימנית" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">אזור / קטגוריה</label>
+          <input type="text" id="item-room" placeholder="בית / רכב / משרד" value="בית" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-items-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ שמור מיקום</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-places-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-orange-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-he text-xl font-bold text-orange-950">הוספת מיקום חשוב</h3>
+        <button type="button" data-close-modal="modal-places-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-place" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">סוג מיקום</label>
+          <select id="place-type" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+            <option value="בית כנסת">בית כנסת</option>
+            <option value="מקווה">מקווה</option>
+            <option value="חניה">חניה</option>
+            <option value="תחנת רכבת">תחנת רכבת</option>
+            <option value="בסיס">בסיס</option>
+            <option value="אחר">אחר</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">שם המיקום</label>
+          <input type="text" id="place-name" required placeholder="למשל: בית הכנסת המרכזי / מקווה" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">פירוט / כתובת / קומה</label>
+          <input type="text" id="place-details" placeholder="למשל: רחוב הרצל 10 / קומה -2 עמוד B14" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="space-y-2 pt-1">
+          <button type="button" id="btn-get-gps" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-sm font-medium transition">
+            <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+            <span>דקור מיקום GPS נוכחי</span>
+          </button>
+          <input type="text" id="place-gps" placeholder="קואורדינטות GPS (אופציונלי)" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-mono bg-stone-50" dir="ltr" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-places-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ שמור מיקום</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-fitness-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-indigo-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-he text-xl font-bold text-indigo-950">תיעוד אימון יומי</h3>
+        <button type="button" data-close-modal="modal-fitness-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-fitness" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">תרגיל</label>
+            <input type="text" id="fit-exercise" value="מתח" required class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">כמות חזרות היום</label>
+            <input type="number" min="0" id="fit-reps" required placeholder="למשל: 15" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">תאריך</label>
+          <input type="date" id="fit-date" required class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">הערה (אופציונלי)</label>
+          <input type="text" id="fit-note" placeholder="סטים / תחושה" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-fitness-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ שמור אימון</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-personal-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-sky-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-he text-xl font-bold text-slate-900">הוספת תזכורת אישית</h3>
+        <button type="button" data-close-modal="modal-personal-add" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-personal" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">מה לזכור?</label>
+          <input type="text" id="personal-title" required placeholder="למשל: לחדש רישיון / להתקשר למוסך" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">מתי / הערה (אופציונלי)</label>
+          <input type="text" id="personal-when" placeholder="למשל: יום ראשון 10:00" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-personal-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ הוסף תזכורת</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.0) ==================== -->
+  <div id="app-fabs-layer">
+    <button type="button" id="btn-maaser-fab" data-fab-view="maaser" title="הוסף פעולת מעשר" aria-label="הוסף פעולת מעשר" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-debts-fab" data-fab-view="debts" title="הוסף חוב חדש" aria-label="הוסף חוב חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-mortgage-fab" data-fab-view="mortgage" title="הוסף מסלול משכנתא" aria-label="הוסף מסלול משכנתא" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-finance-fab" data-fab-view="finance" title="הוסף תנועה / תחזית" aria-label="הוסף תנועה או תחזית" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-coupons-fab" data-fab-view="coupons" title="הוסף קופון או שובר" aria-label="הוסף קופון או שובר" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-cards-fab" data-fab-view="cards" title="הוסף כרטיס אשראי" aria-label="הוסף כרטיס אשראי" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-places-fab" data-fab-view="places" title="הוסף מיקום חשוב" aria-label="הוסף מיקום חשוב" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-items-fab" data-fab-view="items" title="הוסף מיקום של חפץ" aria-label="הוסף מיקום של חפץ" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-kivrei-fab" data-fab-view="kivrei" title="הוסף קבר צדיק" aria-label="הוסף קבר צדיק" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-reminders-fab" data-fab-view="reminders" title="הוסף תזכורת פוש" aria-label="הוסף תזכורת פוש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-personal-fab" data-fab-view="personal" title="הוסף תזכורת אישית" aria-label="הוסף תזכורת אישית" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-fitness-fab" data-fab-view="fitness" title="תעד אימון חדש" aria-label="תעד אימון חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-shopping-fab" data-fab-view="shopping" title="הוסף פריט לקנייה" aria-label="הוסף פריט לקנייה" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-checklist-fab" data-fab-view="checklist" title="הוסף משימה ליום שישי" aria-label="הוסף משימה ליום שישי" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+    <button type="button" id="btn-repairs-fab" data-fab-view="repairs" title="הוסף תיקון חדש" aria-label="הוסף תיקון חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
+  </div>
+
+  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.0) ==================== -->
+  <div id="modal-personal-ai" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-indigo-200 overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-purple-950 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif-he text-lg font-bold leading-tight">עוזר AI אישי</h3>
+            <p class="text-[11px] text-indigo-200/90">שולף בזמן אמת מהספרים, המעשר, החובות והרשימות שלך</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-ai-clear" title="נקה שיחה" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-indigo-100 text-xs transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <button type="button" data-close-modal="modal-personal-ai" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-stone-50 border-b border-stone-200 flex gap-1.5 overflow-x-auto shrink-0 no-scrollbar">
+        <button type="button" data-ai-chip="איפה אני אוחז במשנה ברורה?" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">📖 משנה ברורה?</button>
+        <button type="button" data-ai-chip="סיכום כל הספרים" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-indigo-200 text-indigo-900 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">📚 כל הספרים</button>
+        <button type="button" data-ai-chip="כמה מעשר אני חייב?" class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">💚 מעשר</button>
+        <button type="button" data-ai-chip="מה החובות שלי?" class="px-2.5 py-1 rounded-full bg-white hover:bg-orange-50 border border-orange-200 text-orange-900 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">💸 חובות</button>
+        <button type="button" data-ai-chip="כמה נשאר למשכנתא?" class="px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 border border-sky-200 text-sky-900 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">🏠 משכנתא</button>
+        <button type="button" data-ai-chip="תיקונים פתוחים" class="px-2.5 py-1 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-rose-900 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">🔧 תיקונים</button>
+        <button type="button" data-ai-chip="מה המצב היום?" class="px-2.5 py-1 rounded-full bg-white hover:bg-purple-50 border border-purple-200 text-purple-900 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">✨ סיכום יומי</button>
+      </div>
+
+      <!-- Chat Stream -->
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-gradient-to-b from-stone-50 to-white min-h-[260px]">
+        <div class="flex justify-start">
+          <div class="max-w-[88%] rounded-2xl rounded-tr-sm bg-indigo-50 border border-indigo-100 px-3.5 py-2.5 text-sm text-slate-800 space-y-1 shadow-2xs">
+            <div class="font-bold text-xs text-indigo-900 flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i><span>שלום אליהו!</span></div>
+            <p class="text-[13px] leading-relaxed">שאל אותי כל שאלה על הנתונים שלך — למשל: <strong>״איפה אני אוחז במשנה ברורה?״</strong>, <strong>״כמה מעשר אני חייב?״</strong>, <strong>״איפה שמתי את הדרכון?״</strong> או <strong>״מה החובות שלי?״</strong> — ואני אשלוף לך תשובה מיידית!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <form id="form-personal-ai" class="p-3 border-t border-stone-200 bg-white flex items-center gap-2 shrink-0">
+        <input type="text" id="ai-chat-input" autocomplete="off" placeholder="שאל למשל: איפה אני אוחז במשנה ברורה?" class="flex-1 px-3.5 py-2.5 rounded-2xl border border-stone-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm bg-stone-50" />
+        <button type="submit" class="w-11 h-11 rounded-2xl bg-gradient-to-l from-indigo-950 via-slate-900 to-indigo-800 hover:opacity-95 text-amber-300 flex items-center justify-center shrink-0 shadow-md transition active:scale-95" title="שלח">
+          <i data-lucide="send" class="w-4 h-4 rotate-180"></i>
+        </button>
       </form>
     </div>
   </div>
@@ -2187,7 +2786,7 @@
       weeklyWhatsappPhone: '0547000897',
       weeklyWhatsappDay: '5',
       weeklyWhatsappApiKey: '',
-      oneSignalAppId: '244af3f4-0396-4936-8155-64eaf976a6d9',
+      oneSignalAppId: '2d217313-6f6d-41cd-a3b5-34219322fa8f',
       customTickerMessages: [],
       customTickerOnly: false,
       lastWeeklyWhatsappSent: '',
@@ -2205,6 +2804,8 @@
       reminders: [],
       maaserRate: 0.1,
       maaserEntries: [],
+      debts: [],
+      mortgageTracks: [],
       financeEntries: [],
       financeForecasts: [],
       coupons: [],
@@ -2224,6 +2825,7 @@
         { id: 'f_4', title: 'בדיקת הדלקת נרות ושעון שבת', done: false }
       ],
       fridayHistory: [],
+      lastChecklistAutoResetDate: '',
       repairs: [],
       logs: []
     };
@@ -2281,6 +2883,8 @@
             labels: { ...DEFAULT_STATE.labels, ...(parsed.labels || {}) },
             completions: parsed.completions || [],
             maaserEntries: parsed.maaserEntries || [],
+            debts: parsed.debts || [],
+            mortgageTracks: parsed.mortgageTracks || [],
             financeEntries: parsed.financeEntries || [],
             financeForecasts: parsed.financeForecasts || [],
             coupons: parsed.coupons || [],
@@ -2295,6 +2899,7 @@
             shoppingItems: parsed.shoppingItems || [],
             fridayChecklist: Array.isArray(parsed.fridayChecklist) ? parsed.fridayChecklist : DEFAULT_STATE.fridayChecklist,
             fridayHistory: Array.isArray(parsed.fridayHistory) ? parsed.fridayHistory : [],
+            lastChecklistAutoResetDate: parsed.lastChecklistAutoResetDate || '',
             repairs: Array.isArray(parsed.repairs) ? parsed.repairs : [],
             sederHistory: parsed.sederHistory || {},
             customTickerMessages: Array.isArray(parsed.customTickerMessages) ? parsed.customTickerMessages : [],
@@ -2661,10 +3266,17 @@ function jsonOut(obj) {
       if (bEl) bEl.textContent = body || '';
       openModal('modal-push-popup');
       if (window.lucide) lucide.createIcons();
-      try { if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body, dir: 'rtl', lang: 'he' }); } catch (e) {}
+      try {
+        const capN = getCapPlugin('LocalNotifications');
+        if (capN && capN.schedule) {
+          capN.schedule({ notifications: [{ id: Math.floor(Date.now() % 2147483000), title: title || 'תזכורת', body: body || '', schedule: { at: new Date(Date.now() + 250) } }] }).catch(() => {});
+        } else if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body, dir: 'rtl', lang: 'he' });
+        }
+      } catch (e) {}
     }
 
-    const DEFAULT_ONESIGNAL_APP_ID = '244af3f4-0396-4936-8155-64eaf976a6d9';
+    const DEFAULT_ONESIGNAL_APP_ID = '2d217313-6f6d-41cd-a3b5-34219322fa8f';
     let oneSignalInitializedFor = '';
     function updateOneSignalStatusBadge() {
       const badges = [
@@ -2706,7 +3318,7 @@ function jsonOut(obj) {
           if (oneSignalInitializedFor !== cleanId) {
             await OneSignal.init({
               appId: cleanId,
-              serviceWorkerPath: './OneSignalSDKWorker.js',
+              serviceWorkerPath: 'OneSignalSDKWorker.js',
               serviceWorkerParam: { scope: './' },
               allowLocalhostAsSecureOrigin: true
             });
@@ -2722,7 +3334,14 @@ function jsonOut(obj) {
             showToast('OneSignal הופעל!', 'המכשיר נרשם בהצלחה לקבלת התראות פוש.', 'success');
           }
         } catch (e) {
-          if (askPermission) showToast('שגיאת חיבור', 'ודא שה-App ID תקין והאתר רץ מכתובת HTTPS (GitHub Pages).', 'warn');
+          const msg = (e && e.message) ? String(e.message) : '';
+          if (askPermission) {
+            const isPreview = location.protocol !== 'https:' && location.hostname !== 'localhost';
+            const detail = isPreview
+              ? 'התצוגה הנוכחית אינה HTTPS. פתח ישירות מ־GitHub Pages כדי לחבר OneSignal.'
+              : (msg ? `פרטי שגיאה: ${msg}` : 'ודא ש־Site URL ב־OneSignal תואם ל־https://eliyahu-elkaslassi.github.io');
+            showToast('שגיאת חיבור', detail, 'warn');
+          }
         }
         updateOneSignalStatusBadge();
       });
@@ -2803,6 +3422,287 @@ function jsonOut(obj) {
       }
     }
 
+
+    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.0) ====================
+    function normalizeHeForAi(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[\u0591-\u05C7]/g, '') // strip nikud
+        .replace(/["'״׳\-–—_.,!?()\[\]]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function formatBookAiCard(b) {
+      const hist = Array.isArray(b.history) ? b.history : [];
+      const latest = hist[0] || null;
+      const lastUp = b.lastUpdate || {};
+      const page = latest?.pageText || lastUp.page || '';
+      const reached = latest?.reachedText || lastUp.section || '';
+      const dibur = latest?.diburText || lastUp.dibur || '';
+      const next = latest?.nextText || lastUp.next || '';
+      const msg = latest?.message || lastUp.text || '';
+      const when = latest?.date || latest?.timestamp || lastUp.date || '';
+
+      const lines = [];
+      lines.push(`📖 <strong>${escapeHtml(b.title)}</strong>${b.category ? ` <span class="text-[11px] text-slate-500">(${escapeHtml(b.category)})</span>` : ''}`);
+      if (page) lines.push(`📄 <strong>עמוד / דף:</strong> <span class="font-bold text-indigo-900">${escapeHtml(page)}</span>`);
+      if (reached) lines.push(`📍 <strong>הגעת עד:</strong> ${escapeHtml(reached)}`);
+      if (dibur) lines.push(`🔖 <strong>דיבור המתחיל:</strong> ${escapeHtml(dibur)}`);
+      if (next) lines.push(`⏭️ <strong>להתחיל בפעם הבאה:</strong> ${escapeHtml(next)}`);
+      if (!page && !reached && !dibur && !next && msg) lines.push(`📝 <strong>עדכון אחרון:</strong> ${escapeHtml(msg)}`);
+      if (!page && !reached && !dibur && !next && !msg) {
+        lines.push(`עדיין לא נרשמה נקודת עצירה בספר הזה.`);
+      }
+      lines.push(`📊 התקדמות היום: <strong>${b.completedToday || 0}/${b.dailyGoal || 0}</strong>${b.totalCompleted ? ` • סה״כ: ${b.totalCompleted}` : ''}${when ? ` • <span class="text-[11px] text-slate-500">${escapeHtml(when)}</span>` : ''}`);
+
+      return {
+        html: lines.join('<br>'),
+        actions: [{ label: `פתח את ${b.title}`, type: 'book', bookId: String(b.id) }]
+      };
+    }
+
+    function answerPersonalAiQuery(rawQuery) {
+      const q = normalizeHeForAi(rawQuery);
+      if (!q) return { html: 'כתוב שאלה קצרה, למשל: <strong>״איפה אני אוחז במשנה ברורה?״</strong>', actions: [] };
+
+      const books = Array.isArray(state.books) ? state.books : [];
+
+      // 1. Direct match against a specific book title (or alias/perush/words in book title)
+      const qWords = q.split(' ').filter(w => w.length >= 2 && !['איפה', 'אני', 'אוחז', 'עצרתי', 'הגעתי', 'בספר', 'מה', 'של', 'על', 'יש', 'לי', 'את', 'איזה', 'כמה', 'תראה', 'שלוף', 'ב'].includes(w));
+      const matchedBooks = books.filter(b => {
+        const bt = normalizeHeForAi(b.title);
+        const bp = normalizeHeForAi(b.perush || '');
+        const bc = normalizeHeForAi(b.category || '');
+        if (!bt) return false;
+        if (q.includes(bt)) return true;
+        if (qWords.some(w => w.length >= 2 && (bt.includes(w) || (w.startsWith('ב') && bt.includes(w.slice(1)))))) return true;
+        if (bp && qWords.some(w => w.length >= 3 && (bp.includes(w) || (w.startsWith('ב') && bp.includes(w.slice(1)))))) return true;
+        if (qWords.some(w => w.length >= 3 && bc.includes(w) && (q.includes('אוחז') || q.includes('ספר') || q.includes('עצרתי')))) return true;
+        return false;
+      });
+
+      if (matchedBooks.length > 0 && (q.includes('אוחז') || q.includes('עצרתי') || q.includes('הגעתי') || q.includes('עמוד') || q.includes('דף') || q.includes('איפה') || q.includes('ספר') || matchedBooks.length === 1)) {
+        const cards = matchedBooks.slice(0, 4).map(formatBookAiCard);
+        return {
+          html: cards.map(c => c.html).join('<div class="my-2 border-t border-indigo-100"></div>'),
+          actions: cards.flatMap(c => c.actions)
+        };
+      }
+
+      // 2. All books summary
+      if (q.includes('כל הספרים') || q.includes('סיכום ספרים') || q.includes('רשימת ספרים') || (q.includes('איפה') && q.includes('אוחז') && !matchedBooks.length)) {
+        if (!books.length) return { html: 'עדיין לא הוספת ספרים. תוכל להוסיף ספר דרך <strong>סדר יום ותורה ← ספרי לימוד</strong>.', actions: [{ label: 'פתח סדר יום ותורה', type: 'view', view: 'torah' }] };
+        const cards = books.slice(0, 8).map(b => {
+          const hist = Array.isArray(b.history) ? b.history : [];
+          const latest = hist[0] || {};
+          const pg = latest.pageText || b.lastUpdate?.page || '';
+          const sec = latest.reachedText || b.lastUpdate?.section || '';
+          const loc = [pg, sec].filter(Boolean).join(' • ') || 'ללא סימניה עדיין';
+          return `• <strong>${escapeHtml(b.title)}</strong>: ${escapeHtml(loc)}`;
+        });
+        return {
+          html: `<strong>מצב הספרים שלך (${books.length}):</strong><br>${cards.join('<br>')}`,
+          actions: [{ label: 'פתח ספרי לימוד', type: 'torah-books' }]
+        };
+      }
+
+      // 3. Maaser
+      if (q.includes('מעשר') || q.includes('צדקה') || q.includes('חומש')) {
+        const mt = computeMaaserTotals(state.maaserEntries, state.maaserRate || 0.1);
+        const pct = Math.round((state.maaserRate || 0.1) * 100);
+        const status = mt.due > 0 ? `חובה לתת: <strong class="text-emerald-700">₪${mt.due.toLocaleString('he-IL')}</strong>` : mt.due < 0 ? `יש לך זכות עודפת של <strong>₪${Math.abs(mt.due).toLocaleString('he-IL')}</strong>` : `אתה מאוזן על <strong>₪0</strong>!`;
+        return {
+          html: `💚 <strong>מצב מעשר (${pct}%):</strong><br>${status}<br>סה״כ התחייבות: ₪${(mt.owed || 0).toLocaleString('he-IL')} • סה״כ שולם: ₪${(mt.given || 0).toLocaleString('he-IL')}`,
+          actions: [{ label: 'פתח חלון מעשר', type: 'view', view: 'maaser' }]
+        };
+      }
+
+      // 4. Debts
+      if (q.includes('חוב') || q.includes('חובות') || q.includes('חייב') && !q.includes('מעשר')) {
+        const open = (state.debts || []).filter(d => !d.paid);
+        if (!open.length) return { html: '🎉 אין לך חובות פתוחים רשומים כרגע!', actions: [{ label: 'פתח חלון חובות', type: 'view', view: 'debts' }] };
+        const total = open.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+        const list = open.slice(0, 6).map(d => `• <strong>${escapeHtml(d.creditor)}</strong>: ₪${(Number(d.amount) || 0).toLocaleString('he-IL')}${d.dueDate ? ` (יעד: ${escapeHtml(d.dueDate)})` : ''}${d.source ? ` • ${escapeHtml(d.source)}` : ''}`).join('<br>');
+        return {
+          html: `💸 <strong>חובות פתוחים (${open.length}) — סה״כ ₪${total.toLocaleString('he-IL')}:</strong><br>${list}`,
+          actions: [{ label: 'פתח חלון חובות', type: 'view', view: 'debts' }]
+        };
+      }
+
+      // 5. Mortgage
+      if (q.includes('משכנתא') || q.includes('מסלול')) {
+        const tracks = state.mortgageTracks || [];
+        if (!tracks.length) return { html: 'עדיין לא הוגדרו מסלולי משכנתא.', actions: [{ label: 'פתח משכנתא', type: 'view', view: 'mortgage' }] };
+        const lines = tracks.map(t => {
+          const rem = Math.max(0, (Number(t.totalMonths) || 0) - (Number(t.paidMonths) || 0));
+          return `• <strong>${escapeHtml(t.name)}</strong>: שולמו ${t.paidMonths || 0}/${t.totalMonths || 0} חודשים (נותרו ${rem})${t.monthlyPayment ? ` • ₪${Number(t.monthlyPayment).toLocaleString('he-IL')}/חודש` : ''}`;
+        });
+        return {
+          html: `🏠 <strong>מצב המשכנתא שלך (${tracks.length} מסלולים):</strong><br>${lines.join('<br>')}`,
+          actions: [{ label: 'פתח חלון משכנתא', type: 'view', view: 'mortgage' }]
+        };
+      }
+
+      // 6. Repairs
+      if (q.includes('תיקון') || q.includes('תיקונים') || q.includes('מקולקל')) {
+        const open = (state.repairs || []).filter(r => !r.done);
+        if (!open.length) return { html: '🔧 אין תיקונים פתוחים כרגע!', actions: [{ label: 'פתח תיקונים', type: 'view', view: 'repairs' }] };
+        const list = open.slice(0, 6).map(r => `• <strong>${escapeHtml(r.title)}</strong>${r.dueDate ? ` (יעד: ${escapeHtml(r.dueDate)})` : ''}`).join('<br>');
+        return {
+          html: `🔧 <strong>תיקונים פתוחים (${open.length}):</strong><br>${list}`,
+          actions: [{ label: 'פתח חלון תיקונים', type: 'view', view: 'repairs' }]
+        };
+      }
+
+      // 7. Friday checklist
+      if (q.includes('שישי') || q.includes('צק ליסט') || q.includes('צ ק ליסט') || q.includes('הכנות לשבת')) {
+        const items = state.fridayChecklist || [];
+        const done = items.filter(i => i.done).length;
+        const left = items.filter(i => !i.done).map(i => `• ${escapeHtml(i.title)}`).join('<br>');
+        return {
+          html: `📋 <strong>צ'ק ליסט יום שישי (${done}/${items.length} בוצעו):</strong><br>${left || '🎉 הכל בוצע! שבת שלום!'}`,
+          actions: [{ label: 'פתח צ\'ק ליסט', type: 'view', view: 'checklist' }]
+        };
+      }
+
+      // 8. Shopping
+      if (q.includes('קניות') || q.includes('לקנות') || q.includes('ציוד')) {
+        const open = (state.shoppingItems || []).filter(i => !i.done);
+        if (!open.length) return { html: '🛒 רשימת הקניות והציוד ריקה כרגע!', actions: [{ label: 'פתח קניות וציוד', type: 'view', view: 'shopping' }] };
+        return {
+          html: `🛒 <strong>פריטים לקנייה (${open.length}):</strong><br>${open.slice(0, 8).map(i => `• ${escapeHtml(i.title || i.name || '')}`).join('<br>')}`,
+          actions: [{ label: 'פתח קניות וציוד', type: 'view', view: 'shopping' }]
+        };
+      }
+
+      // 9. Kivrei Tzadikim
+      if (q.includes('קבר') || q.includes('קברי') || q.includes('צדיק')) {
+        const list = state.kivreiTzadikim || [];
+        const visited = list.filter(k => k.visited);
+        const wish = list.filter(k => !k.visited);
+        return {
+          html: `🕯️ <strong>קברי צדיקים:</strong><br>הייתי ב־<strong>${visited.length}</strong>${visited.length ? ': ' + visited.slice(0, 4).map(k => escapeHtml(k.name)).join(', ') : ''}<br>רוצה להיות ב־<strong>${wish.length}</strong>${wish.length ? ': ' + wish.slice(0, 4).map(k => escapeHtml(k.name)).join(', ') : ''}`,
+          actions: [{ label: 'פתח קברי צדיקים', type: 'view', view: 'kivrei' }]
+        };
+      }
+
+      // 10. Coupons
+      if (q.includes('קופון') || q.includes('שובר') || q.includes('תו')) {
+        const active = (state.coupons || []).filter(c => !c.used);
+        if (!active.length) return { html: '🎟️ אין קופונים פעילים כרגע.', actions: [{ label: 'פתח קופונים', type: 'view', view: 'coupons' }] };
+        return {
+          html: `🎟️ <strong>קופונים פעילים (${active.length}):</strong><br>${active.slice(0, 6).map(c => `• <strong>${escapeHtml(c.store)}</strong>: ${escapeHtml(c.value)}${c.expiry ? ` (עד ${escapeHtml(c.expiry)})` : ''}`).join('<br>')}`,
+          actions: [{ label: 'פתח קופונים', type: 'view', view: 'coupons' }]
+        };
+      }
+
+      // 11. Daily overview
+      if (q.includes('סיכום') || q.includes('מצב היום') || q.includes('מה המצב') || q.includes('סטטוס')) {
+        const mDone = (state.morningItems || []).filter(i => i.done).length;
+        const mTot = (state.morningItems || []).length;
+        const eDone = (state.eveningItems || []).filter(i => i.done).length;
+        const eTot = (state.eveningItems || []).length;
+        const mt = computeMaaserTotals(state.maaserEntries, state.maaserRate || 0.1);
+        const openRep = (state.repairs || []).filter(r => !r.done).length;
+        const openDebts = (state.debts || []).filter(d => !d.paid).length;
+        return {
+          html: `✨ <strong>סיכום מהיר להיום:</strong><br>• סדר בוקר: ${mDone}/${mTot} • סדר ערב: ${eDone}/${eTot}<br>• ספרים פעילים: ${books.length}<br>• מעשר לתת: ₪${Math.max(0, mt.due).toLocaleString('he-IL')}<br>• חובות פתוחים: ${openDebts} • תיקונים פתוחים: ${openRep}`,
+          actions: [{ label: 'פתח סדר יום ותורה', type: 'view', view: 'torah' }, { label: 'פתח מעשר', type: 'view', view: 'maaser' }]
+        };
+      }
+
+      // 12. Smart global search across items, places, reminders, books, debts, coupons
+      const hits = [];
+      (state.itemsLocations || []).forEach(it => {
+        if (qWords.some(w => normalizeHeForAi(it.name + ' ' + it.where + ' ' + it.room).includes(w))) {
+          hits.push({ text: `📦 <strong>${escapeHtml(it.name)}</strong> נמצא ב: ${escapeHtml(it.where)} (${escapeHtml(it.room || 'בית')})`, action: { label: 'פתח מיקום חפצים', type: 'view', view: 'items' } });
+        }
+      });
+      (state.savedPlaces || []).forEach(pl => {
+        if (qWords.some(w => normalizeHeForAi(pl.name + ' ' + pl.details + ' ' + pl.type).includes(w))) {
+          hits.push({ text: `📍 <strong>${escapeHtml(pl.name)}</strong> (${escapeHtml(pl.type)})${pl.details ? ` — ${escapeHtml(pl.details)}` : ''}`, action: { label: 'פתח מיקומים חשובים', type: 'view', view: 'places' } });
+        }
+      });
+      (state.personalReminders || []).forEach(rm => {
+        if (qWords.some(w => normalizeHeForAi(rm.title + ' ' + (rm.when || '')).includes(w))) {
+          hits.push({ text: `⏰ <strong>${escapeHtml(rm.title)}</strong>${rm.when ? ` (${escapeHtml(rm.when)})` : ''}`, action: { label: 'פתח תזכורות אישיות', type: 'view', view: 'personal' } });
+        }
+      });
+      (state.kivreiTzadikim || []).forEach(k => {
+        if (qWords.some(w => normalizeHeForAi(k.name + ' ' + (k.location || '') + ' ' + (k.country || '')).includes(w))) {
+          hits.push({ text: `🕯️ <strong>${escapeHtml(k.name)}</strong> (${k.visited ? 'הייתי ✓' : 'רוצה להיות ★'})${k.location ? ` • ${escapeHtml(k.location)}` : ''}`, action: { label: 'פתח קברי צדיקים', type: 'view', view: 'kivrei' } });
+        }
+      });
+      if (hits.length) {
+        const uniqueActions = [];
+        const seen = new Set();
+        hits.forEach(h => { if (!seen.has(h.action.label)) { seen.add(h.action.label); uniqueActions.push(h.action); } });
+        return {
+          html: hits.slice(0, 6).map(h => h.text).join('<br>'),
+          actions: uniqueActions.slice(0, 2)
+        };
+      }
+
+      return {
+        html: `לא מצאתי התאמה מדויקת ל־״${escapeHtml(rawQuery)}״. נסה לשאול למשל:<br>• <strong>איפה אני אוחז במשנה ברורה?</strong><br>• <strong>כמה מעשר אני חייב?</strong><br>• <strong>מה החובות שלי?</strong><br>• <strong>סיכום כל הספרים</strong>`,
+        actions: [{ label: 'פתח ספרי לימוד', type: 'torah-books' }]
+      };
+    }
+
+    function appendAiMessage(role, htmlContent, actions = []) {
+      const box = document.getElementById('ai-chat-messages');
+      if (!box) return;
+      const wrap = document.createElement('div');
+      wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+      const bubble = document.createElement('div');
+      if (role === 'user') {
+        bubble.className = 'max-w-[85%] rounded-2xl rounded-tl-sm bg-gradient-to-l from-indigo-900 to-slate-900 text-white px-3.5 py-2 text-sm shadow-xs';
+        bubble.textContent = htmlContent;
+      } else {
+        bubble.className = 'max-w-[90%] rounded-2xl rounded-tr-sm bg-white border border-indigo-100 px-3.5 py-2.5 text-[13px] leading-relaxed text-slate-800 shadow-xs space-y-2';
+        const body = document.createElement('div');
+        body.innerHTML = htmlContent;
+        bubble.appendChild(body);
+        if (actions && actions.length) {
+          const actRow = document.createElement('div');
+          actRow.className = 'flex flex-wrap gap-1.5 pt-1';
+          actions.forEach(a => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-bold transition';
+            btn.textContent = a.label;
+            btn.addEventListener('click', () => {
+              closeModal('modal-personal-ai');
+              if (a.type === 'book' && a.bookId) {
+                openMainView('torah');
+                if (typeof openBookDetail === 'function') openBookDetail(a.bookId);
+                else switchTorahTab('books');
+              } else if (a.type === 'torah-books') {
+                openMainView('torah');
+                switchTorahTab('books');
+              } else if (a.type === 'view' && a.view) {
+                openMainView(a.view);
+              }
+            });
+            actRow.appendChild(btn);
+          });
+          bubble.appendChild(actRow);
+        }
+      }
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendPersonalAiQuery(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      appendAiMessage('user', clean);
+      const ans = answerPersonalAiQuery(clean);
+      setTimeout(() => appendAiMessage('assistant', ans.html, ans.actions), 180);
+    }
+
     function openMainView(viewName, skipHistory = false) {
       const prevSnap = { view: state.activeView || 'home', torahTab: state.torahTab || 'selector', bookId: currentViewedBookId || null };
       const changed = state.activeView !== viewName;
@@ -2811,6 +3711,9 @@ function jsonOut(obj) {
       document.querySelectorAll('.main-view').forEach(v => v.classList.add('hidden'));
       const el = document.getElementById(`view-${viewName}`);
       if (el) el.classList.remove('hidden');
+      document.querySelectorAll('#app-fabs-layer [data-fab-view]').forEach(fab => {
+        fab.classList.toggle('hidden', fab.dataset.fabView !== viewName);
+      });
       const homeBtn = document.getElementById('btn-go-home');
       if (homeBtn) homeBtn.classList.toggle('hidden', viewName === 'home');
       if (viewName === 'torah' && !skipHistory) {
@@ -3087,6 +3990,10 @@ function jsonOut(obj) {
       const fNet = Math.round((fIn - fOut) * 100) / 100;
       setTxt('hub-badge-finance', `₪${fNet}`);
       setTxt('hub-badge-coupons', `${state.coupons.filter(c => !c.used).length} פעילים`);
+      const _openDebtsSum = (state.debts || []).filter(d => !d.paid).reduce((s, d) => s + (Number(d.amount) || 0), 0);
+      setTxt('hub-badge-debts', `₪${_openDebtsSum.toLocaleString('he-IL')} פתוח`);
+      const _mtgCount = (state.mortgageTracks || []).length;
+      setTxt('hub-badge-mortgage', _mtgCount === 1 ? 'מסלול 1' : `${_mtgCount} מסלולים`);
       setTxt('hub-badge-cards', `${state.cards.length} כרטיסים`);
       const shopOpenCount = (state.shoppingItems || []).filter(x => !x.bought).length;
       setTxt('hub-badge-shopping', `${shopOpenCount} פריטים`);
@@ -3247,15 +4154,19 @@ function jsonOut(obj) {
       container.innerHTML = order.map(key => {
         const c = cards[key];
         return `
-          <button type="button" data-select-torah="${c.tab}" class="w-full bg-white border ${c.border} rounded-3xl p-4 sm:p-5 shadow-xs hover:shadow-md transition flex items-center justify-between gap-4 text-right">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${c.grad} text-white font-bold text-sm flex items-center justify-center shadow-sm shrink-0">${c.badge}</div>
+          <button type="button" data-select-torah="${c.tab}" class="w-full bg-white border ${c.border} rounded-3xl p-3.5 sm:p-5 shadow-xs hover:shadow-md transition flex items-center justify-between gap-2.5 sm:gap-4 text-right">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${c.grad} text-white font-bold text-sm flex items-center justify-center shadow-sm shrink-0">${c.badge}</div>
               <div class="min-w-0">
-                <div class="font-bold text-base sm:text-lg text-slate-900">${c.title}</div>
-                <div class="text-xs sm:text-sm text-slate-500 mt-0.5 truncate">${c.subtitle}</div>
+                <div class="font-bold text-[13.5px] sm:text-lg text-slate-900 whitespace-nowrap">${c.title}</div>
+                <div class="text-[11px] sm:text-sm text-slate-500 mt-0.5 truncate">${c.subtitle}</div>
               </div>
             </div>
-            <i data-lucide="chevron-left" class="w-5 h-5 text-blue-600 shrink-0"></i>
+            <span class="triple-chevrons pl-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
           </button>`;
       }).join('');
     }
@@ -3532,7 +4443,7 @@ function jsonOut(obj) {
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.0.9';
+    const APP_VERSION = 'v2.2.0';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -3566,6 +4477,49 @@ function jsonOut(obj) {
         if (m.includes('sivan') && d === 6) return true; // שבועות
       } catch (e) {}
       return false;
+    }
+
+    function getErevChagLabel(dt) {
+      if (!dt) return '';
+      const tomorrow = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1);
+      try {
+        const fmt = new Intl.DateTimeFormat('en-u-ca-hebrew', { month: 'long', day: 'numeric' });
+        const parts = fmt.formatToParts(tomorrow);
+        const m = ((parts.find(p => p.type === 'month') || {}).value || '').toLowerCase();
+        const d = parseInt((parts.find(p => p.type === 'day') || {}).value || '0', 10);
+        if (m.includes('tishr') && d === 1) return 'ערב ר"ה';
+        if (m.includes('tishr') && d === 10) return 'ערב יו"כ';
+        if (m.includes('tishr') && d === 15) return 'ערב סוכות';
+        if (m.includes('tishr') && d === 22) return 'ערב שמח"ת';
+        if (m.includes('nisan') && d === 15) return 'ערב פסח';
+        if (m.includes('nisan') && d === 21) return 'ערב שביעי של פסח';
+        if (m.includes('sivan') && d === 6) return 'ערב שבועות';
+      } catch (e) {}
+      if (dt.getDay() === 5) return 'יום שישי';
+      return '';
+    }
+
+    function autoResetChecklistIfFridayOrErevChag() {
+      const now = new Date();
+      const occLabel = getErevChagLabel(now);
+      if (!occLabel) return false;
+      const todayKey = localDateKey(now);
+      if (state.lastChecklistAutoResetDate === todayKey) return false;
+
+      const items = state.fridayChecklist || [];
+      const done = items.filter(it => it && it.done).length;
+      if (items.length > 0 && done > 0) {
+        const pct = Math.round((done / items.length) * 100);
+        if (!Array.isArray(state.fridayHistory)) state.fridayHistory = [];
+        const dLabel = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}`;
+        state.fridayHistory.push({ date: todayKey, label: `${dLabel} (${occLabel})`, done, total: items.length, pct });
+        if (state.fridayHistory.length > 24) state.fridayHistory = state.fridayHistory.slice(-24);
+      }
+      items.forEach(it => { if (it) it.done = false; });
+      state.lastChecklistAutoResetDate = todayKey;
+      try { saveState(true); } catch (e) {}
+      try { showToast(`הכנות ל${occLabel}`, "הצ'ק ליסט התאפס והתעדכן אוטומטית לשבוע/חג חדש!", 'success'); } catch (e) {}
+      return true;
     }
 
     function renderSederCharts() {
@@ -4435,6 +5389,201 @@ function jsonOut(obj) {
       });
     }
 
+
+    // ===== DEBTS (חובות) =====
+    window.debtListFilter = window.debtListFilter || 'all';
+    function renderDebts() {
+      const list = document.getElementById('debts-list');
+      if (!list) return;
+      const debts = state.debts || [];
+      const openList = debts.filter(d => !d.paid);
+      const paidList = debts.filter(d => d.paid);
+      const openSum = openList.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+      const paidSum = paidList.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+      const urgentCount = openList.filter(d => d.dueDate && getRepairDaysLeft(d.dueDate) <= 7).length;
+
+      const elOpen = document.getElementById('debts-total-open'); if (elOpen) elOpen.textContent = `₪${openSum.toLocaleString('he-IL')}`;
+      const elPaid = document.getElementById('debts-total-paid'); if (elPaid) elPaid.textContent = `₪${paidSum.toLocaleString('he-IL')}`;
+      const elUrg = document.getElementById('debts-total-urgent'); if (elUrg) elUrg.textContent = String(urgentCount);
+      const elHdr = document.getElementById('debts-header-badge'); if (elHdr) elHdr.textContent = `${openList.length} פתוחים`;
+
+      const f = window.debtListFilter || 'all';
+      const filtered = debts.filter(d => f === 'all' ? true : f === 'open' ? !d.paid : !!d.paid);
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="bg-white border border-stone-200 rounded-2xl p-6 text-center text-slate-400 text-sm">אין חובות רשומים כרגע — לחץ על כפתור ה-+ הירוק להוספה</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(d => {
+        const days = d.dueDate ? getRepairDaysLeft(d.dueDate) : null;
+        const dueTxt = !d.dueDate ? '' : d.paid ? 'סולק ✓' : days < 0 ? `באיחור ${Math.abs(days)} ימים` : days === 0 ? 'היעד היום!' : `בעוד ${days} ימים`;
+        const badgeCls = d.paid ? 'bg-emerald-100 text-emerald-800' : days !== null && days < 0 ? 'bg-rose-100 text-rose-800' : days !== null && days <= 7 ? 'bg-amber-100 text-amber-900' : 'bg-stone-100 text-slate-600';
+        const dispDate = d.dueDate ? d.dueDate.split('-').reverse().join('.') : '';
+        return `<div class="bg-white border ${d.paid ? 'border-emerald-200 opacity-80' : 'border-stone-200'} rounded-2xl p-4 space-y-2.5 shadow-2xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900 text-sm sm:text-base ${d.paid ? 'line-through text-slate-500' : ''}">${escapeHtml(d.creditor || '')}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800">דרך סגירה: ${escapeHtml(d.source || 'לא צוין')}</span>
+                ${dueTxt ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${dueTxt}</span>` : ''}
+                ${dispDate ? `<span class="text-[11px] text-slate-500">${dispDate}</span>` : ''}
+              </div>
+              ${d.notes ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(d.notes)}</p>` : ''}
+            </div>
+            <div class="font-bold text-base sm:text-lg ${d.paid ? 'text-emerald-700' : 'text-amber-900'} shrink-0">₪${(Number(d.amount) || 0).toLocaleString('he-IL')}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100">
+            <button type="button" data-debt-action="toggle" data-id="${d.id}" class="px-3 py-1 rounded-lg text-xs font-bold ${d.paid ? 'bg-stone-100 text-slate-700' : 'bg-emerald-600 text-white'}">${d.paid ? 'החזר לפתוח' : 'סמן כסולק ✓'}</button>
+            <button type="button" data-debt-action="edit" data-id="${d.id}" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">ערוך</button>
+            <button type="button" data-debt-action="delete" data-id="${d.id}" class="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 mr-auto">מחק</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ===== MORTGAGE (משכנתא + שעון ספירה לאחור חי) =====
+    let mortgageCountdownInterval = null;
+    function getTrackEndDate(t) {
+      if (t.endDate) {
+        const dt = new Date(`${t.endDate}T00:00:00`);
+        if (!Number.isNaN(dt.getTime())) return dt;
+      }
+      const rem = Math.max(0, (Number(t.totalMonths) || 0) - (Number(t.paidMonths) || 0));
+      const d = new Date();
+      d.setMonth(d.getMonth() + rem);
+      return d;
+    }
+
+    function stopMortgageCountdown() {
+      if (mortgageCountdownInterval) {
+        clearInterval(mortgageCountdownInterval);
+        mortgageCountdownInterval = null;
+      }
+    }
+
+    function updateMortgageCountdownDOM() {
+      const view = document.getElementById('view-mortgage');
+      if (!view || view.classList.contains('hidden')) { stopMortgageCountdown(); return; }
+      const tracks = state.mortgageTracks || [];
+      let maxEnd = null;
+      tracks.forEach(t => {
+        const rem = Math.max(0, (Number(t.totalMonths) || 0) - (Number(t.paidMonths) || 0));
+        if (rem <= 0) return;
+        const endDt = getTrackEndDate(t);
+        if (!maxEnd || endDt > maxEnd) maxEnd = endDt;
+      });
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      if (!maxEnd) {
+        setT('mtg-cd-days', '0'); setT('mtg-cd-hours', '00'); setT('mtg-cd-mins', '00'); setT('mtg-cd-secs', '00');
+        setT('mtg-end-date-label', tracks.length ? 'הושלם!' : 'אין מסלולים פעילים');
+        return;
+      }
+      const diff = Math.max(0, maxEnd.getTime() - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      setT('mtg-cd-days', days.toLocaleString('he-IL'));
+      setT('mtg-cd-hours', String(hours).padStart(2, '0'));
+      setT('mtg-cd-mins', String(mins).padStart(2, '0'));
+      setT('mtg-cd-secs', String(secs).padStart(2, '0'));
+      setT('mtg-end-date-label', `סיום: ${localDateKey(maxEnd).split('-').reverse().join('.')}`);
+    }
+
+    function startMortgageCountdown() {
+      stopMortgageCountdown();
+      updateMortgageCountdownDOM();
+      mortgageCountdownInterval = setInterval(updateMortgageCountdownDOM, 1000);
+    }
+
+    function renderMortgage() {
+      const list = document.getElementById('mortgage-tracks-list');
+      if (!list) return;
+      const tracks = state.mortgageTracks || [];
+      let totalMonthly = 0, totalMonths = 0, totalPaid = 0, totalRemMoney = 0;
+      tracks.forEach(t => {
+        const m = Number(t.monthlyAmount) || 0;
+        const tot = Math.max(1, Number(t.totalMonths) || 1);
+        const pd = Math.min(tot, Math.max(0, Number(t.paidMonths) || 0));
+        const rem = Math.max(0, tot - pd);
+        if (rem > 0) totalMonthly += m;
+        totalMonths += tot;
+        totalPaid += pd;
+        totalRemMoney += rem * m;
+      });
+      const totalRemMonths = Math.max(0, totalMonths - totalPaid);
+      const pct = totalMonths > 0 ? Math.round((totalPaid / totalMonths) * 100) : 0;
+
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('mortgage-header-pct', `${pct}% שולם`);
+      setT('mtg-progress-label', `${totalPaid} מתוך ${totalMonths} תשלומים שולמו`);
+      const bar = document.getElementById('mtg-progress-bar'); if (bar) bar.style.width = `${pct}%`;
+      setT('mtg-total-monthly', `₪${Math.round(totalMonthly).toLocaleString('he-IL')}`);
+      setT('mtg-total-remaining-months', totalRemMonths.toLocaleString('he-IL'));
+      setT('mtg-total-remaining-money', `₪${Math.round(totalRemMoney).toLocaleString('he-IL')}`);
+
+      if (tracks.length === 0) {
+        list.innerHTML = '<div class="bg-white border border-stone-200 rounded-2xl p-6 text-center text-slate-400 text-sm">עדיין לא הוספת מסלולי משכנתא — לחץ על כפתור ה-+ הירוק להוספת מסלול ראשון (אפשר להוסיף כמה מסלולים)</div>';
+      } else {
+        list.innerHTML = tracks.map(t => {
+          const m = Number(t.monthlyAmount) || 0;
+          const tot = Math.max(1, Number(t.totalMonths) || 1);
+          const pd = Math.min(tot, Math.max(0, Number(t.paidMonths) || 0));
+          const rem = Math.max(0, tot - pd);
+          const p = Math.round((pd / tot) * 100);
+          const endDt = getTrackEndDate(t);
+          const endDays = Math.max(0, Math.ceil((endDt.getTime() - Date.now()) / 86400000));
+          const dispEnd = localDateKey(endDt).split('-').reverse().join('.');
+          return `<div class="bg-white border border-stone-200 rounded-2xl p-4 space-y-3 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(t.name || 'מסלול משכנתא')}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">תשלום חודשי: <strong class="text-slate-800">₪${m.toLocaleString('he-IL')}</strong> • סיום: ${dispEnd} (${endDays.toLocaleString('he-IL')} ימים)</div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${rem === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-900'} shrink-0">${p}%</span>
+            </div>
+            <div class="space-y-1">
+              <div class="w-full h-2.5 rounded-full bg-stone-100 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-l from-emerald-500 to-sky-500 transition-all duration-300" style="width:${p}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span>שולמו ${pd} / ${tot}</span>
+                <span>נותרו ${rem} (₪${Math.round(rem * m).toLocaleString('he-IL')})</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100">
+              ${rem > 0 ? `<button type="button" data-mtg-action="pay1" data-id="${t.id}" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">+1 שולם החודש</button>` : `<span class="text-xs font-bold text-emerald-700">מסלול הסתיים ✓</span>`}
+              <button type="button" data-mtg-action="edit" data-id="${t.id}" class="px-3 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-900 border border-sky-200">ערוך</button>
+              <button type="button" data-mtg-action="delete" data-id="${t.id}" class="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 mr-auto">מחק</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+      const view = document.getElementById('view-mortgage');
+      if (view && !view.classList.contains('hidden')) startMortgageCountdown();
+      else stopMortgageCountdown();
+    }
+
+    function updateMaaserLivePreview() {
+      const box = document.getElementById('maaser-live-preview');
+      if (!box) return;
+      const amt = parseFloat(document.getElementById('maaser-amount')?.value) || 0;
+      const type = document.getElementById('maaser-type')?.value || 'income';
+      const rate = state.maaserRate || 0.1;
+      const pctLabel = Math.round(rate * 100);
+      if (amt <= 0) { box.classList.add('hidden'); return; }
+      const calc = Math.round(amt * rate * 100) / 100;
+      box.classList.remove('hidden');
+      if (type === 'income') {
+        box.textContent = `חישוב בפועל (${pctLabel}%): מתוך ₪${amt.toLocaleString('he-IL')} צריך להפריש למעשר ₪${calc.toLocaleString('he-IL')}`;
+      } else if (type === 'pension_income') {
+        box.textContent = `כניסה לפנסיה: אם תבחר "חשב למעשר" יתווספו ₪${calc.toLocaleString('he-IL')} לחובת המעשר (${pctLabel}%).`;
+      } else if (type === 'donation') {
+        box.textContent = `נתינת צדקה: יקוזז ₪${amt.toLocaleString('he-IL')} מתוך יתרת המעשר להפרשה.`;
+      } else {
+        box.textContent = `ניכוי: יקטין את הסכום החייב במעשר ב־₪${amt.toLocaleString('he-IL')} (חיסכון במעשר: ₪${calc.toLocaleString('he-IL')}).`;
+      }
+    }
+
     function renderCoupons() {
       document.getElementById('coupons-list').innerHTML = state.coupons.length === 0 ? '<div class="col-span-full bg-white border rounded-2xl p-6 text-center text-slate-400 text-sm">אין קופונים שמורים עדיין.</div>' : state.coupons.map(c => `<div class="bg-white border ${c.used ? 'opacity-60 border-stone-200' : 'border-rose-200'} rounded-2xl p-4 flex justify-between items-start gap-3"><div><div class="font-bold text-base ${c.used ? 'line-through' : ''}">${escapeHtml(c.store)} — <span class="text-rose-700">${escapeHtml(c.value)}</span></div>${c.code ? `<div class="text-xs font-mono bg-stone-100 inline-block px-2 py-0.5 rounded mt-1">קוד: ${escapeHtml(c.code)}</div>` : ''}${c.expiry ? `<div class="text-xs text-slate-500 mt-1">תוקף: ${escapeHtml(c.expiry)}</div>` : ''}</div><div class="flex gap-2 shrink-0"><button type="button" data-toggle-coupon="${c.id}" class="text-xs px-2.5 py-1 rounded-lg border ${c.used ? 'bg-stone-100' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}">${c.used ? 'נוצל' : 'סמן כנוצל'}</button><button type="button" data-del-coupon="${c.id}" class="text-xs text-rose-500">מחק</button></div></div>`).join('');
     }
@@ -4475,35 +5624,52 @@ function jsonOut(obj) {
       }).join('');
     }
 
+    window.kivreiFilter = window.kivreiFilter || 'all';
     function renderKivrei() {
       const list = document.getElementById('kivrei-list');
       if (!list) return;
-      const items = state.kivreiTzadikim || [];
-      list.innerHTML = items.length === 0 ? '<div class="col-span-full bg-white border rounded-2xl p-6 text-center text-slate-400 text-sm">אין קברי צדיקים שמורים.</div>' : items.map(k => {
+      const allItems = state.kivreiTzadikim || [];
+      const visitedCount = allItems.filter(k => (k.status || 'visited') === 'visited').length;
+      const wishCount = allItems.filter(k => k.status === 'wishlist').length;
+      const statsEl = document.getElementById('kivrei-header-stats');
+      if (statsEl) statsEl.textContent = `${visitedCount} הייתי • ${wishCount} רוצה להיות`;
+      const f = window.kivreiFilter || 'all';
+      const items = allItems.filter(k => f === 'all' ? true : (k.status || 'visited') === f);
+      if (items.length === 0) {
+        list.innerHTML = `<div class="col-span-full bg-white border border-stone-200 rounded-2xl p-6 text-center text-slate-400 text-sm">${f === 'wishlist' ? 'עדיין לא הוספת קברים שתרצה להגיע אליהם — לחץ על כפתור ה-+ הירוק.' : 'אין קברי צדיקים שמורים בקטגוריה זו — לחץ על כפתור ה-+ הירוק להוספה.'}</div>`;
+        return;
+      }
+      list.innerHTML = items.map(k => {
+        const isWish = k.status === 'wishlist';
         const gpsClean = (k.gps || '').trim();
         const hasCoords = /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(gpsClean);
-        const qParam = encodeURIComponent(hasCoords ? gpsClean.replace(/\s+/g, '') : `${k.name} ${k.note || ''}`.trim());
+        const qParam = encodeURIComponent(hasCoords ? gpsClean.replace(/\s+/g, '') : `${k.name} ${k.location || ''} ${k.country || ''} ${k.note || ''}`.trim());
         const mapUrl = `https://www.google.com/maps?q=${qParam}`;
         const wazeUrl = hasCoords ? `https://waze.com/ul?ll=${encodeURIComponent(gpsClean.replace(/\s+/g, ''))}&navigate=yes` : `https://waze.com/ul?q=${qParam}&navigate=yes`;
-        return `<div class="bg-white border border-stone-200 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
+        return `<div class="bg-white border ${isWish ? 'border-sky-200' : 'border-emerald-200'} rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
           <div class="flex justify-between items-start gap-3">
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                ${k.isHilula ? '<span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-semibold">🕯️ ביום ההילולה</span>' : ''}
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${isWish ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-800'}">${isWish ? '★ רוצה להיות' : '✓ הייתי'}</span>
+                ${k.isHilula ? '<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-semibold">🕯️ ביום ההילולה</span>' : ''}
               </div>
-              <div class="font-bold text-slate-800 text-base mt-1">${escapeHtml(k.name)}</div>
-              ${k.note ? `<div class="text-sm text-slate-600 mt-0.5">${escapeHtml(k.note)}</div>` : ''}
+              <div class="font-bold text-slate-900 text-base mt-1.5">${escapeHtml(k.name)}</div>
+              ${(k.country || k.location) ? `<div class="text-xs font-semibold text-indigo-800 mt-0.5">🌍 ${escapeHtml([k.location, k.country].filter(Boolean).join(', '))}</div>` : ''}
+              ${k.note ? `<div class="text-xs text-slate-600 mt-0.5">${escapeHtml(k.note)}</div>` : ''}
               ${gpsClean ? `<div class="text-[11px] text-emerald-700 font-mono mt-1">📍 ${escapeHtml(gpsClean)}</div>` : ''}
-              <div class="text-[11px] text-slate-400 mt-1">${escapeHtml(k.updatedAt)}</div>
+              <div class="text-[10px] text-slate-400 mt-1">${escapeHtml(k.updatedAt || '')}</div>
             </div>
             <div class="flex flex-col items-end gap-2 shrink-0">
-              <button type="button" data-del-kever="${k.id}" class="text-xs text-rose-500 hover:text-rose-700">מחק</button>
-              ${k.photo ? `<img src="${k.photo}" data-action="zoom-kever-photo" data-src="${k.photo}" class="w-16 h-16 object-cover rounded-xl border border-stone-200 cursor-pointer hover:opacity-90" alt="${escapeHtml(k.name)}" />` : ''}
+              <button type="button" data-del-kever="${k.id}" class="text-xs text-rose-500 hover:text-rose-700 font-medium">מחק</button>
+              ${k.photo ? `<img src="${k.photo}" data-action="zoom-kever-photo" data-src="${k.photo}" class="w-16 h-16 object-cover rounded-xl border border-stone-200 cursor-pointer hover:opacity-90" />` : ''}
             </div>
           </div>
-          <div class="flex items-center gap-2 pt-2 border-t border-stone-100">
-            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-medium transition">🗺️ מפה</a>
-            <a href="${wazeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-medium transition">🚗 ניווט Waze</a>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+            <div class="flex items-center gap-1.5">
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-medium">מפות</a>
+              <a href="${wazeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-medium">Waze</a>
+            </div>
+            <button type="button" data-toggle-kever-status="${k.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${isWish ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-stone-100 hover:bg-stone-200 text-slate-700'}">${isWish ? 'סמן שהייתי ✓' : 'העבר ל"רוצה להיות"'}</button>
           </div>
         </div>`;
       }).join('');
@@ -4674,6 +5840,7 @@ function jsonOut(obj) {
     }
 
     function renderFridayChecklist() {
+      autoResetChecklistIfFridayOrErevChag();
       const list = document.getElementById('friday-checklist-list');
       if (!list) return;
       const items = state.fridayChecklist || [];
@@ -4802,6 +5969,8 @@ function jsonOut(obj) {
       renderMaaser();
       renderFinance();
       renderCoupons();
+      renderDebts();
+      renderMortgage();
       renderCards();
       renderItemsLocations();
       renderSavedPlaces();
@@ -4937,6 +6106,7 @@ function jsonOut(obj) {
     function showBioLockScreen() {
       const ov = document.getElementById('biometric-lock-overlay');
       if (!ov) return;
+      document.documentElement.classList.add('bio-locked-boot');
       ov.classList.remove('hidden');
       ov.classList.add('flex');
       updateBioLockoutUI();
@@ -4946,6 +6116,7 @@ function jsonOut(obj) {
     function hideBioLockScreen() {
       const ov = document.getElementById('biometric-lock-overlay');
       if (!ov) return;
+      document.documentElement.classList.remove('bio-locked-boot');
       ov.classList.add('hidden');
       ov.classList.remove('flex');
       const inp = document.getElementById('input-bio-unlock-pin');
@@ -5772,8 +6943,157 @@ function jsonOut(obj) {
         document.getElementById('maaser-edit-id').value = '';
         document.getElementById('maaser-date').value = localDateKey(new Date());
         closeModal('modal-maaser-add');
+        document.getElementById('maaser-live-preview')?.classList.add('hidden');
+        renderAll();
+        const _bc = document.getElementById('maaser-balance-card');
+        if (_bc) { _bc.classList.add('ring-2', 'ring-emerald-500', 'scale-[1.03]'); setTimeout(() => _bc.classList.remove('ring-2', 'ring-emerald-500', 'scale-[1.03]'), 900); }
+        if (type === 'income' && amount > 0) {
+          const _r = state.maaserRate || 0.1;
+          showToast('מעשר חושב ✓', `מתוך ₪${amount.toLocaleString('he-IL')} צריך להפריש ₪${(Math.round(amount * _r * 100) / 100).toLocaleString('he-IL')}`, 'success');
+        }
+      });
+      // Maaser live preview & quick calculator
+      document.getElementById('maaser-amount')?.addEventListener('input', updateMaaserLivePreview);
+      document.getElementById('maaser-type')?.addEventListener('change', updateMaaserLivePreview);
+      const qcInp = document.getElementById('maaser-quick-calc-input');
+      const updateQC = () => {
+        const v = parseFloat(qcInp?.value) || 0;
+        const c10 = document.getElementById('maaser-qc-10'); if (c10) c10.textContent = `₪${(Math.round(v * 0.1 * 100) / 100).toLocaleString('he-IL')}`;
+        const c20 = document.getElementById('maaser-qc-20'); if (c20) c20.textContent = `₪${(Math.round(v * 0.2 * 100) / 100).toLocaleString('he-IL')}`;
+      };
+      qcInp?.addEventListener('input', updateQC);
+      document.getElementById('btn-maaser-qc-add')?.addEventListener('click', () => {
+        const v = parseFloat(qcInp?.value) || 0;
+        if (v <= 0) { showToast('הקלד סכום', 'הקלד למשל 100 כדי לרשום כהכנסה ולחשב מעשר.', 'warn'); return; }
+        const isoDate = localDateKey(new Date());
+        state.maaserEntries.unshift({ id: Date.now(), type: 'income', desc: 'הכנסה מהירה', amount: v, isoDate, date: isoDate.split('-').reverse().join('.'), maaserDecision: 'include' });
+        if (qcInp) qcInp.value = '';
+        updateQC();
+        renderAll();
+        const balCard = document.getElementById('maaser-balance-card');
+        if (balCard) { balCard.classList.add('ring-2', 'ring-emerald-500', 'scale-[1.03]'); setTimeout(() => balCard.classList.remove('ring-2', 'ring-emerald-500', 'scale-[1.03]'), 900); }
+        const rate = state.maaserRate || 0.1;
+        showToast('הוכנס וחושב מעשר ✓', `מתוך ₪${v.toLocaleString('he-IL')} התווספו ₪${(Math.round(v * rate * 100) / 100).toLocaleString('he-IL')} ליתרה להפרשה.`, 'success');
+      });
+
+      // Debts events
+      document.getElementById('btn-debts-fab')?.addEventListener('click', () => {
+        document.getElementById('debt-edit-id').value = '';
+        document.getElementById('modal-debts-title').textContent = 'הוספת חוב';
+        document.getElementById('form-debts').reset();
+        document.getElementById('debt-due-date').value = localDateKey(new Date());
+        openModal('modal-debts-add');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('form-debts')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.debts = state.debts || [];
+        const editId = document.getElementById('debt-edit-id').value;
+        const creditor = document.getElementById('debt-creditor').value.trim();
+        const amount = parseFloat(document.getElementById('debt-amount').value) || 0;
+        const dueDate = document.getElementById('debt-due-date').value;
+        const source = document.getElementById('debt-source').value;
+        const notes = document.getElementById('debt-notes').value.trim();
+        if (editId) {
+          const ex = state.debts.find(x => String(x.id) === editId);
+          if (ex) Object.assign(ex, { creditor, amount, dueDate, source, notes });
+          showToast('החוב עודכן', creditor, 'success');
+        } else {
+          state.debts.unshift({ id: Date.now(), creditor, amount, dueDate, source, notes, paid: false });
+          showToast('חוב נוסף ✓', `${creditor} — ₪${amount.toLocaleString('he-IL')}`, 'success');
+        }
+        closeModal('modal-debts-add');
         renderAll();
       });
+      document.getElementById('debts-filter-tabs')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.debt-filter-btn');
+        if (!btn) return;
+        window.debtListFilter = btn.dataset.debtFilter || 'all';
+        document.querySelectorAll('.debt-filter-btn').forEach(b => {
+          b.className = b.dataset.debtFilter === window.debtListFilter
+            ? 'debt-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-700 text-white'
+            : 'debt-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-slate-600';
+        });
+        renderDebts();
+      });
+      document.getElementById('debts-list')?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-debt-action]');
+        if (!b) return;
+        const id = b.dataset.id;
+        const d = (state.debts || []).find(x => String(x.id) === id);
+        if (!d) return;
+        if (b.dataset.debtAction === 'toggle') { d.paid = !d.paid; renderAll(); }
+        else if (b.dataset.debtAction === 'delete') { state.debts = state.debts.filter(x => String(x.id) !== id); renderAll(); }
+        else if (b.dataset.debtAction === 'edit') {
+          document.getElementById('debt-edit-id').value = String(d.id);
+          document.getElementById('modal-debts-title').textContent = 'עריכת חוב';
+          document.getElementById('debt-creditor').value = d.creditor || '';
+          document.getElementById('debt-amount').value = d.amount || '';
+          document.getElementById('debt-due-date').value = d.dueDate || '';
+          document.getElementById('debt-source').value = d.source || 'משכורת';
+          document.getElementById('debt-notes').value = d.notes || '';
+          openModal('modal-debts-add');
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
+      // Mortgage events
+      document.getElementById('btn-mortgage-fab')?.addEventListener('click', () => {
+        document.getElementById('mtg-edit-id').value = '';
+        document.getElementById('modal-mortgage-title').textContent = 'הוספת מסלול / תשלום משכנתא';
+        document.getElementById('form-mortgage').reset();
+        document.getElementById('mtg-paid-months').value = '0';
+        openModal('modal-mortgage-add');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('form-mortgage')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.mortgageTracks = state.mortgageTracks || [];
+        const editId = document.getElementById('mtg-edit-id').value;
+        const name = document.getElementById('mtg-name').value.trim();
+        const monthlyAmount = parseFloat(document.getElementById('mtg-monthly').value) || 0;
+        const totalMonths = Math.max(1, parseInt(document.getElementById('mtg-total-months').value, 10) || 1);
+        const paidMonths = Math.min(totalMonths, Math.max(0, parseInt(document.getElementById('mtg-paid-months').value, 10) || 0));
+        let endDate = document.getElementById('mtg-end-date').value;
+        if (!endDate) {
+          const d = new Date();
+          d.setMonth(d.getMonth() + Math.max(0, totalMonths - paidMonths));
+          endDate = localDateKey(d);
+        }
+        if (editId) {
+          const ex = state.mortgageTracks.find(x => String(x.id) === editId);
+          if (ex) Object.assign(ex, { name, monthlyAmount, totalMonths, paidMonths, endDate });
+          showToast('המסלול עודכן', name, 'success');
+        } else {
+          state.mortgageTracks.push({ id: Date.now(), name, monthlyAmount, totalMonths, paidMonths, endDate });
+          showToast('מסלול משכנתא נוסף ✓', name, 'success');
+        }
+        closeModal('modal-mortgage-add');
+        renderAll();
+      });
+      document.getElementById('mortgage-tracks-list')?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-mtg-action]');
+        if (!b) return;
+        const id = b.dataset.id;
+        const t = (state.mortgageTracks || []).find(x => String(x.id) === id);
+        if (!t) return;
+        if (b.dataset.mtgAction === 'pay1') {
+          if (t.paidMonths < t.totalMonths) { t.paidMonths += 1; renderAll(); showToast('תשלום סומן ✓', `${t.name}: ${t.paidMonths}/${t.totalMonths}`, 'success'); }
+        } else if (b.dataset.mtgAction === 'delete') {
+          state.mortgageTracks = state.mortgageTracks.filter(x => String(x.id) !== id); renderAll();
+        } else if (b.dataset.mtgAction === 'edit') {
+          document.getElementById('mtg-edit-id').value = String(t.id);
+          document.getElementById('modal-mortgage-title').textContent = 'עריכת מסלול משכנתא';
+          document.getElementById('mtg-name').value = t.name || '';
+          document.getElementById('mtg-monthly').value = t.monthlyAmount || '';
+          document.getElementById('mtg-total-months').value = t.totalMonths || '';
+          document.getElementById('mtg-paid-months').value = t.paidMonths || 0;
+          document.getElementById('mtg-end-date').value = t.endDate || '';
+          openModal('modal-mortgage-add');
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
       document.getElementById('maaser-search-input')?.addEventListener('input', (e) => {
         window.maaserSearchQuery = e.target.value;
         renderMaaser();
@@ -5870,6 +7190,7 @@ function jsonOut(obj) {
         });
         document.getElementById('fc-amount').value = '';
         document.getElementById('fc-reason').value = '';
+        closeModal('modal-fin-forecast-add');
         renderAll();
       });
       document.getElementById('forecast-monthly-summary').addEventListener('click', (e) => {
@@ -5879,7 +7200,7 @@ function jsonOut(obj) {
       document.getElementById('form-finance').addEventListener('submit', (e) => {
         e.preventDefault();
         state.financeEntries.unshift({ id: Date.now(), type: document.getElementById('fin-type').value, cat: document.getElementById('fin-cat').value.trim() || 'כללי', desc: document.getElementById('fin-desc').value.trim(), amount: parseFloat(document.getElementById('fin-amount').value) || 0, date: formatNowStamp() });
-        e.target.reset(); renderAll();
+        e.target.reset(); closeModal('modal-finance-add'); renderAll();
       });
       document.getElementById('finance-list').addEventListener('click', (e) => { const b = e.target.closest('[data-del-fin]'); if (b) { state.financeEntries = state.financeEntries.filter(x => String(x.id) !== b.dataset.delFin); renderAll(); } });
 
@@ -5887,7 +7208,7 @@ function jsonOut(obj) {
       document.getElementById('form-coupon').addEventListener('submit', (e) => {
         e.preventDefault();
         state.coupons.unshift({ id: Date.now(), store: document.getElementById('coupon-store').value.trim(), code: document.getElementById('coupon-code').value.trim(), value: document.getElementById('coupon-value').value.trim(), expiry: document.getElementById('coupon-expiry').value, used: false });
-        e.target.reset(); renderAll();
+        e.target.reset(); closeModal('modal-coupons-add'); renderAll();
       });
       document.getElementById('coupons-list').addEventListener('click', (e) => {
         const t = e.target.closest('[data-toggle-coupon]'); if (t) { const c = state.coupons.find(x => String(x.id) === t.dataset.toggleCoupon); if (c) { c.used = !c.used; renderAll(); } }
@@ -5898,7 +7219,7 @@ function jsonOut(obj) {
       document.getElementById('form-card').addEventListener('submit', (e) => {
         e.preventDefault();
         state.cards.unshift({ id: Date.now(), name: document.getElementById('card-name').value.trim(), last4: document.getElementById('card-last4').value.trim(), pin: document.getElementById('card-pin').value.trim(), limit: document.getElementById('card-limit').value.trim(), billing: document.getElementById('card-billing').value, fxFee: document.getElementById('card-fx-fee').value.trim(), note: document.getElementById('card-note').value.trim() });
-        e.target.reset(); renderAll();
+        e.target.reset(); closeModal('modal-cards-add'); renderAll();
       });
       document.getElementById('cards-list').addEventListener('click', (e) => {
         const t = e.target.closest('[data-toggle-pin]');
@@ -5921,7 +7242,7 @@ function jsonOut(obj) {
       document.getElementById('form-item-loc').addEventListener('submit', (e) => {
         e.preventDefault();
         state.itemsLocations.unshift({ id: Date.now(), name: document.getElementById('item-name').value.trim(), where: document.getElementById('item-where').value.trim(), room: document.getElementById('item-room').value.trim() || 'בית', updatedAt: formatNowStamp() });
-        e.target.reset(); renderAll();
+        e.target.reset(); closeModal('modal-items-add'); renderAll();
       });
       document.getElementById('items-list').addEventListener('click', (e) => { const d = e.target.closest('[data-del-item]'); if (d) { state.itemsLocations = state.itemsLocations.filter(x => String(x.id) !== d.dataset.delItem); renderAll(); } });
 
@@ -5954,7 +7275,7 @@ function jsonOut(obj) {
           gps: document.getElementById('place-gps').value.trim(),
           updatedAt: formatNowStamp()
         });
-        e.target.reset(); renderAll();
+        e.target.reset(); closeModal('modal-places-add'); renderAll();
       });
       document.getElementById('places-list').addEventListener('click', (e) => { const d = e.target.closest('[data-del-place]'); if (d) { state.savedPlaces = state.savedPlaces.filter(x => String(x.id) !== d.dataset.delPlace); renderAll(); } });
 
@@ -5996,7 +7317,10 @@ function jsonOut(obj) {
         if (!Array.isArray(state.kivreiTzadikim)) state.kivreiTzadikim = [];
         state.kivreiTzadikim.unshift({
           id: Date.now(),
+          status: document.getElementById('kever-status')?.value || 'visited',
           name: document.getElementById('kever-name').value.trim(),
+          country: (document.getElementById('kever-country')?.value || '').trim(),
+          location: (document.getElementById('kever-location')?.value || '').trim(),
           note: document.getElementById('kever-note').value.trim(),
           isHilula: document.getElementById('kever-hilula').checked,
           gps: document.getElementById('kever-gps').value.trim(),
@@ -6006,9 +7330,48 @@ function jsonOut(obj) {
         pendingKeverPhoto = '';
         const wrap = document.getElementById('kever-photo-preview-wrap');
         wrap.classList.add('hidden'); wrap.classList.remove('flex');
-        e.target.reset(); renderAll();
+        e.target.reset();
+        closeModal('modal-kivrei-add');
+        renderAll();
+        showToast('קבר צדיק נשמר ✓', 'הרשימה עודכנה בהצלחה.', 'success');
+      });
+      document.getElementById('btn-kivrei-fab')?.addEventListener('click', () => {
+        document.getElementById('form-kever')?.reset();
+        pendingKeverPhoto = '';
+        const wrap = document.getElementById('kever-photo-preview-wrap');
+        if (wrap) { wrap.classList.add('hidden'); wrap.classList.remove('flex'); }
+        const st = document.getElementById('kever-status');
+        if (st) st.value = window.kivreiFilter === 'wishlist' ? 'wishlist' : 'visited';
+        openModal('modal-kivrei-add');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('kivrei-filter-tabs')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.kever-filter-btn');
+        if (!btn) return;
+        window.kivreiFilter = btn.dataset.keverFilter || 'all';
+        document.querySelectorAll('.kever-filter-btn').forEach(b => {
+          const active = b.dataset.keverFilter === window.kivreiFilter;
+          if (b.dataset.keverFilter === 'visited') {
+            b.className = active ? 'kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 text-white whitespace-nowrap' : 'kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap';
+          } else if (b.dataset.keverFilter === 'wishlist') {
+            b.className = active ? 'kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-700 text-white whitespace-nowrap' : 'kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 whitespace-nowrap';
+          } else {
+            b.className = active ? 'kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-700 text-white whitespace-nowrap' : 'kever-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-slate-600 whitespace-nowrap';
+          }
+        });
+        renderKivrei();
       });
       document.getElementById('kivrei-list').addEventListener('click', (e) => {
+        const t = e.target.closest('[data-toggle-kever-status]');
+        if (t) {
+          const item = (state.kivreiTzadikim || []).find(x => String(x.id) === t.dataset.toggleKeverStatus);
+          if (item) {
+            item.status = item.status === 'wishlist' ? 'visited' : 'wishlist';
+            renderAll();
+            showToast('סטטוס עודכן ✓', item.status === 'visited' ? 'סומן כהייתי!' : 'הועבר ל"רוצה להיות".', 'success');
+          }
+          return;
+        }
         const d = e.target.closest('[data-del-kever]');
         if (d) { state.kivreiTzadikim = (state.kivreiTzadikim || []).filter(x => String(x.id) !== d.dataset.delKever); renderAll(); return; }
         const z = e.target.closest('[data-action="zoom-kever-photo"]');
@@ -6029,6 +7392,7 @@ function jsonOut(obj) {
         });
         document.getElementById('fit-reps').value = '';
         document.getElementById('fit-note').value = '';
+        closeModal('modal-fitness-add');
         renderAll();
       });
       document.getElementById('fitness-list').addEventListener('click', (e) => {
@@ -6040,7 +7404,7 @@ function jsonOut(obj) {
         e.preventDefault();
         if (!Array.isArray(state.personalReminders)) state.personalReminders = [];
         state.personalReminders.unshift({ id: Date.now(), title: document.getElementById('personal-title').value.trim(), when: document.getElementById('personal-when').value.trim(), done: false });
-        e.target.reset(); renderAll();
+        e.target.reset(); closeModal('modal-personal-add'); renderAll();
       });
       document.getElementById('personal-list').addEventListener('click', (e) => {
         const t = e.target.closest('[data-toggle-personal]');
@@ -6147,6 +7511,68 @@ function jsonOut(obj) {
       });
 
       // Repairs
+      // Unified Floating Green + FABs (v2.2.0)
+      document.getElementById('btn-finance-fab')?.addEventListener('click', () => {
+        const fcPanel = document.getElementById('fin-panel-forecast');
+        if (fcPanel && !fcPanel.classList.contains('hidden')) {
+          document.getElementById('form-fin-forecast')?.reset();
+          openModal('modal-fin-forecast-add');
+        } else {
+          document.getElementById('form-finance')?.reset();
+          openModal('modal-finance-add');
+        }
+      });
+      document.getElementById('btn-coupons-fab')?.addEventListener('click', () => {
+        document.getElementById('form-coupon')?.reset();
+        openModal('modal-coupons-add');
+      });
+      document.getElementById('btn-cards-fab')?.addEventListener('click', () => {
+        document.getElementById('form-card')?.reset();
+        openModal('modal-cards-add');
+      });
+      document.getElementById('btn-items-fab')?.addEventListener('click', () => {
+        document.getElementById('form-item-loc')?.reset();
+        openModal('modal-items-add');
+      });
+      document.getElementById('btn-places-fab')?.addEventListener('click', () => {
+        document.getElementById('form-place')?.reset();
+        openModal('modal-places-add');
+      });
+      document.getElementById('btn-fitness-fab')?.addEventListener('click', () => {
+        const d = document.getElementById('fit-date');
+        if (d && !d.value) d.value = localDateKey(new Date());
+        openModal('modal-fitness-add');
+      });
+      document.getElementById('btn-personal-fab')?.addEventListener('click', () => {
+        document.getElementById('form-personal')?.reset();
+        openModal('modal-personal-add');
+      });
+      document.getElementById('btn-reminders-fab')?.addEventListener('click', () => {
+        openModal('modal-reminder');
+      });
+      // Personal AI Assistant handlers (v2.2.0)
+      document.getElementById('btn-header-ai')?.addEventListener('click', () => {
+        openModal('modal-personal-ai');
+        setTimeout(() => document.getElementById('ai-chat-input')?.focus(), 100);
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('form-personal-ai')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-chat-input');
+        if (!inp || !inp.value.trim()) return;
+        const val = inp.value.trim();
+        inp.value = '';
+        sendPersonalAiQuery(val);
+      });
+      document.querySelectorAll('[data-ai-chip]').forEach(ch => {
+        ch.addEventListener('click', () => sendPersonalAiQuery(ch.dataset.aiChip));
+      });
+      document.getElementById('btn-ai-clear')?.addEventListener('click', () => {
+        const box = document.getElementById('ai-chat-messages');
+        if (box) {
+          box.innerHTML = `<div class="flex justify-start"><div class="max-w-[88%] rounded-2xl rounded-tr-sm bg-indigo-50 border border-indigo-100 px-3.5 py-2.5 text-sm text-slate-800">השיחה נוקתה. שאל אותי כל שאלה על הנתונים שלך!</div></div>`;
+        }
+      });
       document.getElementById('btn-repairs-fab')?.addEventListener('click', () => {
         document.getElementById('repair-edit-id').value = '';
         document.getElementById('modal-repairs-title').textContent = 'הוספת תיקון';
@@ -6416,6 +7842,116 @@ function jsonOut(obj) {
           showToast('סיסמה שגויה', lockUntil ? 'המערכת ננעלה זמנית להגנה מפני ניחושים.' : `ניסיון שגוי (${fails}/5 לפני נעילה זמנית).`, 'warn');
         }
       });
+      function getCapPlugin(name) {
+        try { return (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins) ? window.Capacitor.Plugins[name] : null; } catch (e) { return null; }
+      }
+
+      function updateGeoPermissionBadge(forcedState) {
+        const badge = document.getElementById('settings-geo-badge');
+        if (!badge) return;
+        const apply = (st) => {
+          if (st === 'granted') {
+            badge.textContent = 'מיקום מאושר ✓';
+            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap';
+          } else if (st === 'denied') {
+            badge.textContent = 'חסום במכשיר';
+            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 whitespace-nowrap';
+          } else {
+            badge.textContent = 'ממתין לאישור';
+            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 whitespace-nowrap';
+          }
+        };
+        if (forcedState) return apply(forcedState);
+        const capGeo = getCapPlugin('Geolocation');
+        if (capGeo && capGeo.checkPermissions) {
+          capGeo.checkPermissions().then(res => apply(res.location === 'granted' ? 'granted' : res.location === 'denied' ? 'denied' : 'prompt')).catch(() => apply('prompt'));
+          return;
+        }
+        if (!navigator.geolocation) {
+          badge.textContent = 'לא נתמך במכשיר';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 whitespace-nowrap';
+          return;
+        }
+        if (navigator.permissions && navigator.permissions.query) {
+          navigator.permissions.query({ name: 'geolocation' }).then(p => {
+            apply(p.state);
+            p.onchange = () => apply(p.state);
+          }).catch(() => apply('prompt'));
+        } else {
+          apply('prompt');
+        }
+      }
+
+      async function requestNativeNotificationPermission() {
+        try {
+          state.pushEnabled = true;
+          saveState();
+          const pe = document.getElementById('setting-push-enabled'); if (pe) pe.checked = true;
+          const capNotif = getCapPlugin('LocalNotifications');
+          if (capNotif && capNotif.requestPermissions) {
+            const res = await capNotif.requestPermissions();
+            if (res && res.display === 'granted') {
+              showToast('התראות אנדרואיד אושרו ✓', 'המכשיר מאושר לקבלת התראות חיות.', 'success');
+            }
+          } else if ('Notification' in window && Notification.permission !== 'granted') {
+            const res = await Notification.requestPermission();
+            if (res === 'granted') showToast('התראות חיות הופעלו ✓', 'מעכשיו תקבל התראות ישירות למכשיר.', 'success');
+          }
+          if (state.oneSignalAppId) initOneSignal(state.oneSignalAppId, true);
+          renderReminders();
+          updateOneSignalStatusBadge();
+        } catch (e) {}
+      }
+
+      async function requestGeoPermissionLive() {
+        const capGeo = getCapPlugin('Geolocation');
+        if (capGeo && capGeo.requestPermissions) {
+          try {
+            const perm = await capGeo.requestPermissions();
+            if (perm.location !== 'granted') {
+              updateGeoPermissionBadge('denied');
+              showToast('הרשאת מיקום נדחתה', 'אפשר לאשר מיקום בהגדרות האפליקציה בטלפון.', 'warn');
+              return;
+            }
+            const pos = await capGeo.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 });
+            updateGeoPermissionBadge('granted');
+            showToast('מיקום אושר ✓', `נקלט GPS חי (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`, 'success');
+            return;
+          } catch (e) {}
+        }
+        if (!navigator.geolocation) {
+          showToast('מיקום לא נתמך', 'הדפדפן במכשיר אינו תומך ב-GPS.', 'warn');
+          updateGeoPermissionBadge();
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            updateGeoPermissionBadge('granted');
+            showToast('מיקום אושר ✓', `נקלט GPS חי (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`, 'success');
+          },
+          (err) => {
+            if (err && err.code === 1) {
+              updateGeoPermissionBadge('denied');
+              showToast('הרשאת מיקום חסומה', 'אשר מיקום בהגדרות Chrome/אנדרואיד עבור האפליקציה.', 'warn');
+            } else {
+              updateGeoPermissionBadge();
+              showToast('לא נקלט מיקום', 'ודא שה-GPS דולק במכשיר ונסה שוב.', 'warn');
+            }
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      }
+
+      document.getElementById('btn-settings-geo-request')?.addEventListener('click', () => {
+        requestGeoPermissionLive();
+      });
+
+      document.getElementById('btn-settings-perm-reprompt')?.addEventListener('click', () => {
+        requestNativeNotificationPermission();
+      });
+
+      updateGeoPermissionBadge();
+
       if (!state.oneSignalAppId) state.oneSignalAppId = DEFAULT_ONESIGNAL_APP_ID;
       updateOneSignalStatusBadge();
       if (state.oneSignalAppId) initOneSignal(state.oneSignalAppId, false);
@@ -6426,6 +7962,7 @@ function jsonOut(obj) {
           if (reminderInterval) { clearInterval(reminderInterval); reminderInterval = null; }
           if (typeof tickerInterval !== 'undefined' && tickerInterval) { clearInterval(tickerInterval); tickerInterval = null; }
           if (window.speechSynthesis) window.speechSynthesis.cancel();
+          if (typeof stopMortgageCountdown === "function") stopMortgageCountdown();
         } catch (e) {}
         if (lockIfBio) {
           try { if (getBioCfg().enabled) showBioLockScreen(); } catch (e) {}
@@ -6516,17 +8053,5 @@ function jsonOut(obj) {
       });
     });
   </script>
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "2d217313-6f6d-41cd-a3b5-34219322fa8f",
-      serviceWorkerParam: { scope: "/For-me/" },
-      serviceWorkerPath: "/For-me/OneSignalSDKWorker.js"
-    });
-    await OneSignal.User.addTag("app", "personal_eliyahu");
-  });
-</script>
 </body>
 </html>

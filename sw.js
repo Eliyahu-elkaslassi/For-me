@@ -1,4 +1,4 @@
-const CACHE_NAME = 'personal-system-v2.0.9';
+const CACHE_NAME = 'personal-system-v2.2.0';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
