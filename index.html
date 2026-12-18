@@ -419,7 +419,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.0</span>
+        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.1</span>
       </div>
     </div>
   </header>
@@ -2127,7 +2127,7 @@
     </div>
   </div>
 
-  <!-- ==================== UNIFIED ADD MODALS (v2.2.0) ==================== -->
+  <!-- ==================== UNIFIED ADD MODALS (v2.2.1) ==================== -->
   <div id="modal-finance-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-indigo-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -2409,7 +2409,7 @@
     </div>
   </div>
 
-  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.0) ==================== -->
+  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.1) ==================== -->
   <div id="app-fabs-layer">
     <button type="button" id="btn-maaser-fab" data-fab-view="maaser" title="הוסף פעולת מעשר" aria-label="הוסף פעולת מעשר" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
     <button type="button" id="btn-debts-fab" data-fab-view="debts" title="הוסף חוב חדש" aria-label="הוסף חוב חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
@@ -2428,7 +2428,7 @@
     <button type="button" id="btn-repairs-fab" data-fab-view="repairs" title="הוסף תיקון חדש" aria-label="הוסף תיקון חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
   </div>
 
-  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.0) ==================== -->
+  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.1) ==================== -->
   <div id="modal-personal-ai" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-indigo-200 overflow-hidden flex flex-col max-h-[88vh]">
       <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-purple-950 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
@@ -2831,6 +2831,11 @@
     };
 
     let state = loadState();
+    // Auto-migrate legacy Rabanut BAH 900 OneSignal App ID to dedicated "for me" App ID
+    if (state && state.oneSignalAppId === '244af3f4-0396-4936-8155-64eaf976a6d9') {
+      state.oneSignalAppId = '2d217313-6f6d-41cd-a3b5-34219322fa8f';
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
     let categoryChart = null;
     let sederMorningChart = null;
     let heroSederChart = null;
@@ -3316,12 +3321,17 @@ function jsonOut(obj) {
       window.OneSignalDeferred.push(async function(OneSignal) {
         try {
           if (oneSignalInitializedFor !== cleanId) {
-            await OneSignal.init({
-              appId: cleanId,
-              serviceWorkerPath: 'OneSignalSDKWorker.js',
-              serviceWorkerParam: { scope: './' },
-              allowLocalhostAsSecureOrigin: true
-            });
+            try {
+              await OneSignal.init({
+                appId: cleanId,
+                serviceWorkerPath: 'OneSignalSDKWorker.js',
+                serviceWorkerParam: { scope: './' },
+                allowLocalhostAsSecureOrigin: true
+              });
+            } catch (initErr) {
+              const initMsg = String((initErr && initErr.message) || initErr || '');
+              if (!initMsg.toLowerCase().includes('already initialized')) throw initErr;
+            }
             oneSignalInitializedFor = cleanId;
             try {
               if (OneSignal.User && OneSignal.User.addTag) {
@@ -3423,7 +3433,7 @@ function jsonOut(obj) {
     }
 
 
-    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.0) ====================
+    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.1) ====================
     function normalizeHeForAi(s) {
       return String(s || '')
         .toLowerCase()
@@ -4443,7 +4453,7 @@ function jsonOut(obj) {
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.2.0';
+    const APP_VERSION = 'v2.2.1';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -7511,7 +7521,7 @@ function jsonOut(obj) {
       });
 
       // Repairs
-      // Unified Floating Green + FABs (v2.2.0)
+      // Unified Floating Green + FABs (v2.2.1)
       document.getElementById('btn-finance-fab')?.addEventListener('click', () => {
         const fcPanel = document.getElementById('fin-panel-forecast');
         if (fcPanel && !fcPanel.classList.contains('hidden')) {
@@ -7550,7 +7560,7 @@ function jsonOut(obj) {
       document.getElementById('btn-reminders-fab')?.addEventListener('click', () => {
         openModal('modal-reminder');
       });
-      // Personal AI Assistant handlers (v2.2.0)
+      // Personal AI Assistant handlers (v2.2.1)
       document.getElementById('btn-header-ai')?.addEventListener('click', () => {
         openModal('modal-personal-ai');
         setTimeout(() => document.getElementById('ai-chat-input')?.focus(), 100);
