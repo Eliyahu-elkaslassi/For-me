@@ -419,7 +419,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.4</span>
+        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.13</span>
       </div>
     </div>
   </header>
@@ -585,6 +585,43 @@
             <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">מדפסת, מקרר • תאריך יעד</div>
           </div>
         </button>
+      </div>
+
+      <button type="button" data-open-module="zmanim" class="w-full bg-gradient-to-l from-indigo-950 via-slate-900 to-amber-950 hover:opacity-95 text-white rounded-2xl p-3.5 shadow-md border border-indigo-700/50 flex items-center justify-between gap-3 text-right transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-300 flex items-center justify-center shrink-0">
+            <i data-lucide="sun-moon" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm text-amber-100 truncate">זמני היום (ירושלים)</div>
+            <div id="home-zmanim-next-pill" class="text-[11px] text-indigo-200 truncate">13 זמנים עם ספירה לאחור</div>
+          </div>
+        </div>
+        <span class="text-xs font-bold text-amber-300 whitespace-nowrap shrink-0">פתח ←</span>
+      </button>
+
+    </section>
+
+    <!-- ==================== MODULE: ZMANIM & DAILY SEFARIA ==================== -->
+    <section id="view-zmanim" class="main-view hidden space-y-4 anim-fade-up">
+      <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-amber-950 text-white rounded-3xl p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-he text-2xl font-bold text-amber-100">זמני היום (ירושלים)</h2>
+          <p class="text-xs text-indigo-200 mt-0.5">13 זמנים מחושבים חי מ־Hebcal API עם ספירה לאחור ופסי התקדמות</p>
+        </div>
+        <button type="button" id="btn-refresh-zmanim" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition shrink-0">רענן זמנים</button>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="font-bold text-sm text-slate-900 flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-amber-600"></i><span>כל 13 הזמנים להיום</span></h3>
+          <span id="zmanim-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-slate-700">טוען...</span>
+        </div>
+        <div id="zmanim-grid-body" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="zmanim-shabbat-row" class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100 text-xs font-bold text-indigo-900"></div>
+        <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 leading-relaxed">
+          ⚠️ הערה הלכתית: הזמנים מוצגים להכוונה בלבד — אין להסתמך עליהם ב-100% בזמנים מדאורייתא (כניסת/יציאת שבת ודומיהם).
+        </p>
       </div>
 
     </section>
@@ -1006,7 +1043,9 @@
                 <h4 class="font-bold text-sm text-slate-800">גרף בוקר — סדר יום בוקר (שחרית במניין וביצועים)</h4>
                 <span id="seder-morning-today-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">היום: 0%</span>
               </div>
+              <div id="seder-morning-filter-summary" class="hidden text-[11px] font-bold text-amber-900 bg-amber-100/80 border border-amber-300 rounded-xl px-2.5 py-1 mb-2 text-center"></div>
               <div class="relative h-60"><canvas id="seder-morning-chart"></canvas></div>
+              <div id="seder-morning-filter-pills" class="flex flex-wrap items-center gap-1 mt-2 pt-2 border-t border-amber-100 text-[11px]"></div>
               <div id="seder-morning-items-bars" class="mt-3 pt-2.5 border-t border-amber-100 space-y-1.5"></div>
             </div>
             <div id="seder-evening-card" class="chart-card-anim border border-indigo-200/80 rounded-2xl p-3.5 bg-gradient-to-b from-indigo-50/40 to-white">
@@ -1014,13 +1053,15 @@
                 <h4 class="font-bold text-sm text-slate-800">גרף ערב — סדר יום צהריים, ערב ולילה</h4>
                 <span id="seder-evening-today-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900">היום: 0%</span>
               </div>
+              <div id="seder-evening-filter-summary" class="hidden text-[11px] font-bold text-indigo-900 bg-indigo-100/80 border border-indigo-300 rounded-xl px-2.5 py-1 mb-2 text-center"></div>
               <div class="relative h-60"><canvas id="seder-evening-chart"></canvas></div>
+              <div id="seder-evening-filter-pills" class="flex flex-wrap items-center gap-1 mt-2 pt-2 border-t border-indigo-100 text-[11px]"></div>
               <div id="seder-evening-items-bars" class="mt-3 pt-2.5 border-t border-indigo-100 space-y-1.5"></div>
             </div>
           </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="bg-white border border-stone-200 rounded-2xl p-4"><h3 class="font-semibold mb-3">התפלגות לימוד</h3><div class="relative h-64"><canvas id="category-chart"></canvas></div></div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 space-y-2"><div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="font-semibold">התפלגות לימוד</h3><span id="category-chart-filter-summary" class="hidden text-[11px] font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-full px-2.5 py-0.5"></span></div><div class="relative h-64"><canvas id="category-chart"></canvas></div><div id="category-chart-filter-pills" class="flex flex-wrap items-center gap-1 pt-2 border-t border-stone-100 text-[11px]"></div></div>
           <div class="bg-white border border-stone-200 rounded-2xl p-4 flex flex-col">
             <div class="flex justify-between mb-3"><h3 class="font-semibold">יומן פעילות</h3><button id="btn-clear-log" type="button" class="text-xs text-slate-400 hover:text-rose-600">נקה</button></div>
             <div id="activity-log" class="flex-1 space-y-2 max-h-64 overflow-y-auto text-sm"></div>
@@ -1060,6 +1101,24 @@
           </div>
         </div>
         <button type="button" id="btn-settings-biometric" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-xs transition shrink-0">הגדר טביעת אצבע</button>
+      </div>
+
+      <div class="bg-gradient-to-l from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm sm:text-base text-emerald-950">🛡️ גיבוי ושחזור מלא (הכל מוגן)</div>
+            <div id="backup-last-status" class="text-[11px] font-medium text-emerald-800 mt-0.5">הנתונים נשמרים מקומית וב־Google Sheets • לחץ לשמירה או שחזור מלא בכל רגע</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="window.forMeCloudBackupNow()" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition">☁️ גבה עכשיו לענן</button>
+          <button type="button" onclick="window.forMeCloudRestoreAll()" class="py-2.5 px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shadow-xs transition">🔄 שחזר הכל מהענן</button>
+          <button type="button" onclick="window.forMeExportBackupFile()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-100 text-emerald-950 border border-emerald-300 text-xs font-bold transition">💾 הורד קובץ גיבוי</button>
+          <label class="py-2.5 px-3 rounded-xl bg-white hover:bg-sky-50 text-sky-950 border border-sky-300 text-xs font-bold transition text-center cursor-pointer flex items-center justify-center">
+            📥 שחזר מקובץ
+            <input type="file" id="for-me-restore-file-input" accept=".json,application/json" class="hidden" onchange="window.forMeImportBackupFile(this)" />
+          </label>
+        </div>
       </div>
         <details class="group bg-white border border-stone-200 rounded-2xl p-4">
           <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-sm text-slate-800">
@@ -1277,13 +1336,51 @@
 
         <details class="group bg-white border border-stone-200 rounded-2xl p-4">
           <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-sm text-slate-800">
-            <span>הגדרות כלליות</span>
+            <span>שעות שקט, צליל ורטט להתראות</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180"></i>
           </summary>
-          <div class="pt-3 mt-3 border-t border-stone-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="text" id="setting-app-title" class="px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-            <input type="number" min="0" id="setting-streak" class="px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-            <label class="flex items-center gap-2 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-sm"><input type="checkbox" id="setting-sound" class="accent-amber-700" /><span>צליל התראות</span></label>
+          <div class="pt-3 mt-3 border-t border-stone-100 space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 cursor-pointer">
+                <input type="checkbox" id="setting-quiet-enabled" class="accent-indigo-700" />
+                <span class="font-semibold text-slate-800">הפעל שעות שקט (ללא התראות פנימיות בלילה)</span>
+              </label>
+              <label class="flex items-center gap-2 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 cursor-pointer">
+                <input type="checkbox" id="setting-vibrate" class="accent-indigo-700" />
+                <span class="font-semibold text-slate-800">רטט בהתראה (בנייד תומך)</span>
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-slate-600 font-semibold">שעות שקט:</span>
+              <input type="time" id="setting-quiet-start" value="00:30" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white" />
+              <span>עד</span>
+              <input type="time" id="setting-quiet-end" value="06:30" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white" />
+              <button type="button" id="btn-test-sound-vibrate" class="px-3 py-1.5 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-white font-bold transition">בדוק צליל ורטט</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="group bg-white border border-stone-200 rounded-2xl p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-sm text-slate-800">
+            <span>הגדרות כלליות והיסטוריית גרסאות</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="pt-3 mt-3 border-t border-stone-100 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="setting-app-title" class="px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+              <input type="number" min="0" id="setting-streak" class="px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+              <label class="flex items-center gap-2 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-sm"><input type="checkbox" id="setting-sound" class="accent-amber-700" /><span>צליל התראות</span></label>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 text-[11px] text-slate-700">
+              <div class="font-bold text-slate-900">היסטוריית גרסאות</div>
+              <div><b>v2.2.13</b> — שעות שקט הוגדרו מ־00:30 בלילה; הוסרו יום הולדת עברי ולימוד יומי (Sefaria).</div>
+              <div><b>v2.2.13</b> — זמני היום המלאים לירושלים (13 זמנים + ספירה לאחור + הערה הלכתית), שעות שקט ורטט והיסטוריית גרסאות.</div>
+              <div><b>v2.2.13</b> — סינון לחיץ ושורת סיכום חיה בכל 9 הגרפים באפליקציה.</div>
+              <div><b>v2.2.6</b> — סינון פריט בודד בגרף סדר יום (פירוט במניין / ביחיד לתפילת שחרית).</div>
+              <div><b>v2.2.5</b> — סגירה מלאה ביציאה (עצירת טיימרים + Capacitor App.exitApp).</div>
+              <div><b>v2.2.4</b> — חיבור מלא של התראות פוש OneSignal v16 ב־GitHub Pages ובטלפון.</div>
+              <div><b>v2.1.8</b> — עוזר אישי AI אופליין מובנה בחיפוש בנתוני המערכת.</div>
+            </div>
           </div>
         </details>
     </section>
@@ -1377,7 +1474,9 @@
             </div>
           </div>
         </div>
+        <div id="maaser-chart-filter-summary" class="hidden text-[11px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1 text-center"></div>
         <div class="relative h-56"><canvas id="maaser-history-chart"></canvas></div>
+        <div id="maaser-chart-filter-pills" class="flex flex-wrap items-center gap-1 text-[11px]"></div>
         <div id="maaser-history-summary-pills" class="flex flex-wrap gap-1.5 pt-2 border-t border-stone-100 text-[11px]"></div>
       </div>
 
@@ -1434,11 +1533,15 @@
       <div id="finance-charts-panel" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-3 anim-pop">
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-xs space-y-1.5">
           <h3 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5"><i data-lucide="pie-chart" class="w-4 h-4 text-indigo-600"></i>התפלגות הוצאות והכנסות</h3>
+          <div id="fin-cat-filter-summary" class="hidden text-[11px] font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg px-2 py-0.5 text-center"></div>
           <div class="h-48"><canvas id="fin-cat-chart"></canvas></div>
+          <div id="fin-cat-filter-pills" class="flex flex-wrap items-center gap-1 pt-1 border-t border-stone-100 text-[11px]"></div>
         </div>
         <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-xs space-y-1.5">
           <h3 class="font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5"><i data-lucide="bar-chart-2" class="w-4 h-4 text-emerald-600"></i>תחזית חודשית</h3>
+          <div id="fin-forecast-filter-summary" class="hidden text-[11px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5 text-center"></div>
           <div class="h-48"><canvas id="fin-forecast-chart"></canvas></div>
+          <div id="fin-forecast-filter-pills" class="flex flex-wrap items-center gap-1 pt-1 border-t border-stone-100 text-[11px]"></div>
         </div>
       </div>
 
@@ -1536,7 +1639,9 @@
 
       <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs space-y-2">
         <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5"><i data-lucide="trending-up" class="w-4 h-4 text-indigo-700"></i>גרף התקדמות / ירידה במתח</h3>
+        <div id="fitness-chart-filter-summary" class="hidden text-[11px] font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-xl px-2.5 py-1 text-center"></div>
         <div class="h-56"><canvas id="fitness-chart"></canvas></div>
+        <div id="fitness-chart-filter-pills" class="flex flex-wrap items-center gap-1 pt-2 border-t border-stone-100 text-[11px]"></div>
       </div>
 
       <div id="fitness-list" class="space-y-2"></div>
@@ -1599,7 +1704,9 @@
           </h3>
           <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">מעקב שבועי</span>
         </div>
+        <div id="friday-chart-filter-summary" class="hidden text-[11px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1 text-center"></div>
         <div class="relative h-56"><canvas id="friday-checklist-chart"></canvas></div>
+        <div id="friday-chart-filter-pills" class="flex flex-wrap items-center gap-1 pt-2 border-t border-stone-100 text-[11px]"></div>
       </div>
     </section>
 
@@ -2127,7 +2234,7 @@
     </div>
   </div>
 
-  <!-- ==================== UNIFIED ADD MODALS (v2.2.4) ==================== -->
+  <!-- ==================== UNIFIED ADD MODALS (v2.2.13) ==================== -->
   <div id="modal-finance-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-indigo-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -2398,18 +2505,51 @@
           <input type="text" id="personal-title" required placeholder="למשל: לחדש רישיון / להתקשר למוסך" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">מתי / הערה (אופציונלי)</label>
-          <input type="text" id="personal-when" placeholder="למשל: יום ראשון 10:00" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          <label class="block text-xs font-medium text-slate-600 mb-1">סוג התזכורת (קבוע / לא קבוע)</label>
+          <select id="personal-repeat-type" onchange="window.togglePersonalReminderFields && window.togglePersonalReminderFields()" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-medium">
+            <option value="once">חד-פעמית (לא קבוע) — תאריך ושעה</option>
+            <option value="daily">קבועה — כל יום (חוץ משבת וחג)</option>
+            <option value="weekdays">קבועה — ימי חול (א׳–ה׳)</option>
+            <option value="weekly">קבועה — יום קבוע בשבוע</option>
+          </select>
+        </div>
+        <div id="personal-date-wrap" class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">תאריך</label>
+            <input type="date" id="personal-date" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">שעה</label>
+            <input type="time" id="personal-time" value="10:00" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white" />
+          </div>
+        </div>
+        <div id="personal-weekday-wrap" class="hidden">
+          <label class="block text-xs font-medium text-slate-600 mb-1">יום בשבוע</label>
+          <select id="personal-weekday" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm">
+            <option value="0">יום ראשון</option>
+            <option value="1">יום שני</option>
+            <option value="2">יום שלישי</option>
+            <option value="3">יום רביעי</option>
+            <option value="4">יום חמישי</option>
+            <option value="5">יום שישי (עד שעה לפני כניסת שבת)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">הערה (אופציונלי)</label>
+          <input type="text" id="personal-when" placeholder="פרטים נוספים..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] font-medium text-amber-900">
+          🕯️ כל ההתראות פעילות רק עד <b>שעה לפני כניסת שבת/חג</b> ומתחדשות ב<b>צאת שבת/חג</b>.
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" data-close-modal="modal-personal-add" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">ביטול</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ הוסף תזכורת</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">+ הוסף תזכורת עם פוש</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.4) ==================== -->
+  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.13) ==================== -->
   <div id="app-fabs-layer">
     <button type="button" id="btn-maaser-fab" data-fab-view="maaser" title="הוסף פעולת מעשר" aria-label="הוסף פעולת מעשר" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
     <button type="button" id="btn-debts-fab" data-fab-view="debts" title="הוסף חוב חדש" aria-label="הוסף חוב חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
@@ -2428,7 +2568,7 @@
     <button type="button" id="btn-repairs-fab" data-fab-view="repairs" title="הוסף תיקון חדש" aria-label="הוסף תיקון חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
   </div>
 
-  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.4) ==================== -->
+  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.13) ==================== -->
   <div id="modal-personal-ai" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-indigo-200 overflow-hidden flex flex-col max-h-[88vh]">
       <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-purple-950 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
@@ -2504,6 +2644,8 @@
       <div class="relative h-56 sm:h-64 bg-white/5 rounded-2xl p-2.5 border border-white/10">
         <canvas id="hero-seder-chart"></canvas>
       </div>
+
+      <div id="hero-seder-filter-summary" class="hidden text-[11px] font-bold text-amber-200 bg-amber-400/10 border border-amber-400/30 rounded-xl px-3 py-1.5 text-center"></div>
 
       <div id="hero-seder-live-pills" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10 text-[11px]"></div>
 
@@ -3166,8 +3308,10 @@ function jsonOut(obj) {
       state.sederHistory[key] = {
         morningDone: mDone,
         morningTotal: mItems.length,
+        morningIds: mItems.filter(i => i.done).map(i => i.id),
         eveningDone: eDone,
         eveningTotal: eItems.length,
+        eveningIds: eItems.filter(i => i.done).map(i => i.id),
         shacharitMinyan: shMinyan,
         shacharitAlone: shAlone
       };
@@ -3261,6 +3405,9 @@ function jsonOut(obj) {
     let pushSnoozeTimer = null;
 
     function triggerPushNotification(title, body) {
+      if (typeof window.isWithinShabbatOrHolidayBlock === 'function' && window.isWithinShabbatOrHolidayBlock(new Date())) {
+        return; // Quiet from 1 hour before Shabbat/Holiday until after Motzei Shabbat/Holiday
+      }
       playChime();
       try { if (state.pushVibrateEnabled !== false && navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
       showToast(title, body, 'reminder');
@@ -3274,7 +3421,18 @@ function jsonOut(obj) {
       try {
         const capN = getCapPlugin('LocalNotifications');
         if (capN && capN.schedule) {
-          capN.schedule({ notifications: [{ id: Math.floor(Date.now() % 2147483000), title: title || 'תזכורת', body: body || '', schedule: { at: new Date(Date.now() + 250) } }] }).catch(() => {});
+          ensureForMeNotifSetup(capN);
+          capN.schedule({
+            notifications: [{
+              id: Math.floor(Date.now() % 2147483000),
+              title: title || 'תזכורת',
+              body: body || '',
+              channelId: 'for_me_high',
+              actionTypeId: 'FOR_ME_REMINDER_ACTIONS',
+              schedule: { at: new Date(Date.now() + 250), allowWhileIdle: true },
+              extra: { title: title || '', body: body || '' }
+            }]
+          }).catch(() => {});
         } else if ('Notification' in window && Notification.permission === 'granted') {
           new Notification(title, { body, dir: 'rtl', lang: 'he' });
         }
@@ -3449,7 +3607,7 @@ function jsonOut(obj) {
     }
 
 
-    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.4) ====================
+    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.13) ====================
     function normalizeHeForAi(s) {
       return String(s || '')
         .toLowerCase()
@@ -3856,29 +4014,51 @@ function jsonOut(obj) {
           : 'hero-seder-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-indigo-100 hover:bg-white/10 transition';
       });
 
+      const items = heroSederMode === 'morning' ? (state.morningItems || []) : (state.eveningItems || []);
+      if (!window.heroSederFilterItem) window.heroSederFilterItem = 'all';
+      if (window.heroSederFilterItem !== 'all' && !items.some(i => i.id === window.heroSederFilterItem)) {
+        window.heroSederFilterItem = 'all';
+      }
+      const activeItem = window.heroSederFilterItem !== 'all' ? items.find(i => i.id === window.heroSederFilterItem) : null;
+      const isShacharitFilter = !!(activeItem && activeItem.smartType === 'shacharit');
+
+      const rMode = window.heroSederRange || 'week';
+      const rangeLabels = { week: 'שבועי', month: 'חודשי', year: 'שנתי' };
+      const rangeHe = rangeLabels[rMode] || 'שבועי';
+
       const titleEl = document.getElementById('hero-seder-chart-title');
       if (titleEl) {
-        titleEl.textContent = heroSederMode === 'morning'
-          ? 'גרף סדר יום בוקר (השבוע, ללא שבתות וחגים)'
-          : 'גרף סדר צהריים, ערב ולילה (השבוע, ללא שבתות וחגים)';
+        if (activeItem) {
+          titleEl.textContent = `${activeItem.title} (${rangeHe}, ללא שבתות וחגים)`;
+        } else {
+          titleEl.textContent = heroSederMode === 'morning'
+            ? `גרף סדר יום בוקר (${rangeHe}, ללא שבתות וחגים)`
+            : `גרף סדר צהריים, ערב ולילה (${rangeHe}, ללא שבתות וחגים)`;
+        }
       }
 
       const pillsEl = document.getElementById('hero-seder-live-pills');
       if (pillsEl) {
-        const items = heroSederMode === 'morning' ? (state.morningItems || []) : (state.eveningItems || []);
-        pillsEl.innerHTML = items.length ? items.map(it => {
+        const allActive = !activeItem;
+        const allBtn = `<button type="button" data-hero-item-filter="all" class="px-2.5 py-0.5 rounded-full border transition cursor-pointer ${allActive ? 'bg-amber-400 border-amber-300 text-slate-950 font-bold shadow-xs' : 'bg-white/5 border-white/15 text-slate-200 hover:bg-white/15'}">הכל</button>`;
+        const itemBtns = items.map(it => {
           const ok = !!it.done;
-          return `<span class="px-2 py-0.5 rounded-full border transition-all duration-500 ${ok ? 'bg-emerald-400/25 border-emerald-300/60 text-emerald-100 font-bold' : 'bg-white/5 border-white/15 text-slate-300'}">${ok ? '✓ ' : ''}${escapeHtml(it.title)}</span>`;
-        }).join('') : '<span class="text-slate-300">אין פריטים מוגדרים</span>';
+          const isSel = activeItem && activeItem.id === it.id;
+          let cls = 'bg-white/5 border-white/15 text-slate-300 hover:bg-white/15';
+          if (isSel) cls = 'bg-amber-400 border-amber-300 text-slate-950 font-bold shadow-xs';
+          else if (ok) cls = 'bg-emerald-400/25 border-emerald-300/60 text-emerald-100 font-bold hover:bg-emerald-400/35';
+          return `<button type="button" data-hero-item-filter="${escapeHtml(it.id)}" class="px-2.5 py-0.5 rounded-full border transition cursor-pointer ${cls}">${ok ? '✓ ' : ''}${escapeHtml(it.title)}</button>`;
+        }).join('');
+        pillsEl.innerHTML = items.length ? (allBtn + itemBtns) : '<span class="text-slate-300">אין פריטים מוגדרים</span>';
       }
 
-      const rMode = window.heroSederRange || 'week';
       document.querySelectorAll('.hero-range-btn').forEach(b => {
         const active = b.dataset.heroRange === rMode;
         b.className = active
           ? 'hero-range-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-950 transition'
           : 'hero-range-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-indigo-100 hover:bg-white/10 transition';
       });
+
       const hist = state.sederHistory || {};
       const now = new Date();
       const hebDays = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
@@ -3886,6 +4066,30 @@ function jsonOut(obj) {
       const labels = [];
       const primarySeries = [];
       const minyanSeries = [];
+      const aloneSeries = [];
+
+      const countDay = (rec) => {
+        if (!activeItem) {
+          if (heroSederMode === 'morning') {
+            return { p: rec.morningDone || 0, m: rec.shacharitMinyan ? 1 : 0, a: 0 };
+          }
+          return { p: rec.eveningDone || 0, m: 0, a: 0 };
+        }
+        if (isShacharitFilter) {
+          const mVal = rec.shacharitMinyan ? 1 : 0;
+          const aVal = rec.shacharitAlone ? 1 : 0;
+          const ids = Array.isArray(rec.morningIds) ? rec.morningIds : [];
+          if (!mVal && !aVal && ids.includes(activeItem.id)) {
+            return { p: 1, m: 0, a: 1 };
+          }
+          return { p: mVal + aVal, m: mVal, a: aVal };
+        }
+        const idsKey = heroSederMode === 'morning' ? 'morningIds' : 'eveningIds';
+        const ids = Array.isArray(rec[idsKey]) ? rec[idsKey] : [];
+        const hit = ids.includes(activeItem.id) ? 1 : 0;
+        return { p: hit, m: 0, a: 0 };
+      };
+
       if (rMode === 'week') {
         const start = new Date(now);
         start.setDate(now.getDate() - now.getDay());
@@ -3893,54 +4097,60 @@ function jsonOut(obj) {
           const d = new Date(start);
           d.setDate(start.getDate() + i);
           if (isShabbatOrJewishHoliday(d)) continue;
-          const rec = hist[localDateKey(d)] || {};
+          const c = countDay(hist[localDateKey(d)] || {});
           labels.push(`יום ${hebDays[i]}`);
-          if (heroSederMode === 'morning') {
-            primarySeries.push(rec.morningDone || 0);
-            minyanSeries.push(rec.shacharitMinyan ? 1 : 0);
-          } else {
-            primarySeries.push(rec.eveningDone || 0);
-          }
+          primarySeries.push(c.p);
+          minyanSeries.push(c.m);
+          aloneSeries.push(c.a);
         }
       } else if (rMode === 'month') {
         const y = now.getFullYear(), m = now.getMonth();
         const dim = new Date(y, m + 1, 0).getDate();
         [{ label: 'שבוע 1', s: 1, e: 7 }, { label: 'שבוע 2', s: 8, e: 14 }, { label: 'שבוע 3', s: 15, e: 21 }, { label: 'שבוע 4+', s: 22, e: dim }].forEach(b => {
-          let sumP = 0, sumM = 0;
+          let sumP = 0, sumM = 0, sumA = 0;
           for (let dn = b.s; dn <= b.e; dn++) {
             const d = new Date(y, m, dn);
             if (isShabbatOrJewishHoliday(d)) continue;
-            const rec = hist[localDateKey(d)] || {};
-            if (heroSederMode === 'morning') {
-              sumP += rec.morningDone || 0;
-              if (rec.shacharitMinyan) sumM++;
-            } else {
-              sumP += rec.eveningDone || 0;
-            }
+            const c = countDay(hist[localDateKey(d)] || {});
+            sumP += c.p; sumM += c.m; sumA += c.a;
           }
           labels.push(b.label);
           primarySeries.push(sumP);
           minyanSeries.push(sumM);
+          aloneSeries.push(sumA);
         });
       } else {
         const y = now.getFullYear();
         for (let m = 0; m < 12; m++) {
           const dim = new Date(y, m + 1, 0).getDate();
-          let sumP = 0, sumM = 0;
+          let sumP = 0, sumM = 0, sumA = 0;
           for (let dn = 1; dn <= dim; dn++) {
             const d = new Date(y, m, dn);
             if (isShabbatOrJewishHoliday(d)) continue;
-            const rec = hist[localDateKey(d)] || {};
-            if (heroSederMode === 'morning') {
-              sumP += rec.morningDone || 0;
-              if (rec.shacharitMinyan) sumM++;
-            } else {
-              sumP += rec.eveningDone || 0;
-            }
+            const c = countDay(hist[localDateKey(d)] || {});
+            sumP += c.p; sumM += c.m; sumA += c.a;
           }
           labels.push(hebMonths[m]);
           primarySeries.push(sumP);
           minyanSeries.push(sumM);
+          aloneSeries.push(sumA);
+        }
+      }
+
+      const summaryEl = document.getElementById('hero-seder-filter-summary');
+      if (summaryEl) {
+        if (activeItem) {
+          const totalP = primarySeries.reduce((s, v) => s + v, 0);
+          if (isShacharitFilter) {
+            const totalM = minyanSeries.reduce((s, v) => s + v, 0);
+            const totalA = aloneSeries.reduce((s, v) => s + v, 0);
+            summaryEl.textContent = `${activeItem.title} (${rangeHe}): סה״כ ${totalP} פעמים • ${totalM} במניין • ${totalA} ביחיד`;
+          } else {
+            summaryEl.textContent = `${activeItem.title} (${rangeHe}): סה״כ ${totalP} פעמים`;
+          }
+          summaryEl.classList.remove('hidden');
+        } else {
+          summaryEl.classList.add('hidden');
         }
       }
 
@@ -3957,14 +4167,28 @@ function jsonOut(obj) {
       gradSky.addColorStop(0, '#38bdf8');
       gradSky.addColorStop(1, 'rgba(99, 102, 241, 0.45)');
 
-      const datasets = heroSederMode === 'morning'
-        ? [
-            { label: 'סדר בוקר', data: primarySeries, backgroundColor: gradGold, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: '#fcd34d' },
-            { label: 'שחרית במניין', data: minyanSeries, backgroundColor: gradMint, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: '#6ee7b7' }
-          ]
-        : [
-            { label: 'סדר ערב', data: primarySeries, backgroundColor: gradSky, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: '#7dd3fc' }
+      let datasets;
+      if (activeItem) {
+        if (isShacharitFilter) {
+          datasets = [
+            { label: 'במניין', data: minyanSeries, backgroundColor: gradGold, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: '#fcd34d' },
+            { label: 'ביחיד', data: aloneSeries, backgroundColor: gradSky, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: '#7dd3fc' }
           ];
+        } else {
+          datasets = [
+            { label: activeItem.title, data: primarySeries, backgroundColor: heroSederMode === 'morning' ? gradMint : gradSky, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: heroSederMode === 'morning' ? '#6ee7b7' : '#7dd3fc' }
+          ];
+        }
+      } else {
+        datasets = heroSederMode === 'morning'
+          ? [
+              { label: 'סדר בוקר', data: primarySeries, backgroundColor: gradGold, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: '#fcd34d' },
+              { label: 'שחרית במניין', data: minyanSeries, backgroundColor: gradMint, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: '#6ee7b7' }
+            ]
+          : [
+              { label: 'סדר ערב', data: primarySeries, backgroundColor: gradSky, borderRadius: 10, borderSkipped: false, hoverBackgroundColor: '#7dd3fc' }
+            ];
+      }
 
       heroSederChart = new Chart(canvas, {
         type: 'bar',
@@ -3976,12 +4200,12 @@ function jsonOut(obj) {
             legend: { labels: { color: '#e2e8f0', boxWidth: 10, font: { size: 11 } } }
           },
           animation: {
-            duration: 1100,
+            duration: 900,
             easing: 'easeOutBack',
-            delay: (ctx) => (ctx.dataIndex * 90) + (ctx.datasetIndex * 120)
+            delay: (ctx) => (ctx.dataIndex * 70) + (ctx.datasetIndex * 100)
           },
           animations: {
-            y: { from: 0, duration: 1100, easing: 'easeOutElastic' }
+            y: { from: 0, duration: 900, easing: 'easeOutQuart' }
           },
           scales: {
             x: { ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } },
@@ -4462,14 +4686,46 @@ function jsonOut(obj) {
       const logEl = document.getElementById('activity-log');
       logEl.innerHTML = state.logs.length === 0 ? '<div class="text-slate-400 text-center py-6">אין פעילות עדיין.</div>' : state.logs.map(l => `<div class="flex justify-between py-1.5 border-b border-stone-100"><span>${escapeHtml(l.text)}</span><span class="text-xs text-slate-400">${escapeHtml(l.time)}</span></div>`).join('');
       const cats = ['סדר בוקר', 'הלכה', 'תנ"ך', 'גמרא', 'משניות'];
-      const counts = cats.map(c => c === 'סדר בוקר' ? mDone : state.books.filter(b => b.category === c).reduce((s, b) => s + b.completedToday + b.totalCompleted, 0));
+      if (!window.categoryChartFilter) window.categoryChartFilter = 'all';
+      const activeCat = window.categoryChartFilter;
+      const catPillsEl = document.getElementById('category-chart-filter-pills');
+      if (catPillsEl) {
+        catPillsEl.innerHTML = [{ id: 'all', lbl: 'הכל' }].concat(cats.map(c => ({ id: c, lbl: c }))).map(p => {
+          const sel = activeCat === p.id;
+          return `<button type="button" data-cat-filter="${escapeAttr(p.id)}" class="px-2.5 py-0.5 rounded-full border transition cursor-pointer ${sel ? 'bg-slate-900 border-slate-900 text-white font-bold' : 'bg-stone-50 border-stone-200 text-slate-700 hover:bg-stone-100'}">${escapeHtml(p.lbl)}</button>`;
+        }).join('');
+      }
+      let cLabels, cCounts, cColors, cSummary = '';
+      if (activeCat === 'all') {
+        cLabels = cats;
+        cCounts = cats.map(c => c === 'סדר בוקר' ? mDone : state.books.filter(b => b.category === c).reduce((s, b) => s + (b.completedToday || 0) + (b.totalCompleted || 0), 0));
+        cColors = ['#334155', '#0284c7', '#059669', '#d97706', '#9333ea'];
+        cSummary = `סה״כ בכל הקטגוריות: ${cCounts.reduce((s, v) => s + v, 0)}`;
+      } else if (activeCat === 'סדר בוקר') {
+        const mList = state.morningItems || [];
+        cLabels = mList.map(i => i.title);
+        cCounts = mList.map(i => i.done ? 1 : 0);
+        cColors = mList.map(i => i.done ? '#059669' : '#cbd5e1');
+        cSummary = `סדר בוקר היום: ${mDone} מתוך ${mList.length} הושלמו`;
+      } else {
+        const bList = state.books.filter(b => b.category === activeCat);
+        cLabels = bList.length ? bList.map(b => b.title) : ['אין ספרים'];
+        cCounts = bList.length ? bList.map(b => (b.completedToday || 0) + (b.totalCompleted || 0)) : [0];
+        cColors = bList.map(() => '#0284c7');
+        cSummary = `${activeCat}: סה״כ ${cCounts.reduce((s, v) => s + v, 0)} יחידות (${bList.length} ספרים)`;
+      }
+      const catSumEl = document.getElementById('category-chart-filter-summary');
+      if (catSumEl) {
+        catSumEl.textContent = cSummary;
+        catSumEl.classList.remove('hidden');
+      }
       const ctx = document.getElementById('category-chart');
       if (categoryChart) categoryChart.destroy();
-      if (window.Chart && ctx) categoryChart = new Chart(ctx, { type: 'bar', data: { labels: cats, datasets: [{ data: counts, backgroundColor: ['#334155', '#0284c7', '#059669', '#d97706', '#9333ea'], borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } } });
+      if (window.Chart && ctx) categoryChart = new Chart(ctx, { type: 'bar', data: { labels: cLabels, datasets: [{ data: cCounts, backgroundColor: cColors, borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } } });
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.2.4';
+    const APP_VERSION = 'v2.2.13';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -4555,14 +4811,45 @@ function jsonOut(obj) {
       const hebDays = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
       const hebMonths = ['ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני', 'יולי', 'אוג׳', 'ספט׳', 'אוק׳', 'נוב׳', 'דצמ׳'];
 
+      const mItems = state.morningItems || [];
+      const eItems = state.eveningItems || [];
+      if (!window.sederMorningFilterItem) window.sederMorningFilterItem = 'all';
+      if (!window.sederEveningFilterItem) window.sederEveningFilterItem = 'all';
+      if (window.sederMorningFilterItem !== 'all' && !mItems.some(i => i.id === window.sederMorningFilterItem)) window.sederMorningFilterItem = 'all';
+      if (window.sederEveningFilterItem !== 'all' && !eItems.some(i => i.id === window.sederEveningFilterItem)) window.sederEveningFilterItem = 'all';
+      const activeMItem = window.sederMorningFilterItem !== 'all' ? mItems.find(i => i.id === window.sederMorningFilterItem) : null;
+      const activeEItem = window.sederEveningFilterItem !== 'all' ? eItems.find(i => i.id === window.sederEveningFilterItem) : null;
+      const isShachM = !!(activeMItem && activeMItem.smartType === 'shacharit');
+
       let labels = [];
       let morningSeries = [];
       let minyanSeries = [];
+      let aloneSeries = [];
       let eveningSeries = [];
+      let mItemSeries = [];
+      let eItemSeries = [];
       let totalMinyanDays = 0;
       let totalShacharitDays = 0;
       let sumMorning = 0;
       let sumEvening = 0;
+
+      const countMItem = (rec) => {
+        if (!activeMItem) return { v: 0, m: 0, a: 0 };
+        if (isShachM) {
+          const mv = rec.shacharitMinyan ? 1 : 0;
+          const av = rec.shacharitAlone ? 1 : 0;
+          const ids = Array.isArray(rec.morningIds) ? rec.morningIds : [];
+          if (!mv && !av && ids.includes(activeMItem.id)) return { v: 1, m: 0, a: 1 };
+          return { v: mv + av, m: mv, a: av };
+        }
+        const ids = Array.isArray(rec.morningIds) ? rec.morningIds : [];
+        return { v: ids.includes(activeMItem.id) ? 1 : 0, m: 0, a: 0 };
+      };
+      const countEItem = (rec) => {
+        if (!activeEItem) return 0;
+        const ids = Array.isArray(rec.eveningIds) ? rec.eveningIds : [];
+        return ids.includes(activeEItem.id) ? 1 : 0;
+      };
 
       if (sederChartRange === 'week') {
         const start = new Date(now);
@@ -4576,40 +4863,45 @@ function jsonOut(obj) {
           const eD = rec.eveningDone || 0;
           const miny = rec.shacharitMinyan ? 1 : 0;
           const shAny = (rec.shacharitMinyan || rec.shacharitAlone) ? 1 : 0;
+          const cm = countMItem(rec);
           labels.push(`יום ${hebDays[i]}`);
           morningSeries.push(mD);
-          minyanSeries.push(miny);
+          minyanSeries.push(isShachM ? cm.m : miny);
+          aloneSeries.push(isShachM ? cm.a : 0);
+          mItemSeries.push(cm.v);
           eveningSeries.push(eD);
+          eItemSeries.push(countEItem(rec));
           totalMinyanDays += miny;
           totalShacharitDays += shAny;
           sumMorning += mD;
           sumEvening += eD;
         }
       } else if (sederChartRange === 'month') {
-        const y = now.getFullYear();
-        const m = now.getMonth();
+        const y = now.getFullYear(), m = now.getMonth();
         const daysInMonth = new Date(y, m + 1, 0).getDate();
-        const buckets = [
-          { label: 'שבוע 1', start: 1, end: 7 },
-          { label: 'שבוע 2', start: 8, end: 14 },
-          { label: 'שבוע 3', start: 15, end: 21 },
-          { label: 'שבוע 4+', start: 22, end: daysInMonth }
-        ];
-        buckets.forEach(b => {
-          let bM = 0, bMiny = 0, bE = 0;
+        [{ label: 'שבוע 1', start: 1, end: 7 }, { label: 'שבוע 2', start: 8, end: 14 }, { label: 'שבוע 3', start: 15, end: 21 }, { label: 'שבוע 4+', start: 22, end: daysInMonth }].forEach(b => {
+          let bM = 0, bMiny = 0, bAlone = 0, bMV = 0, bE = 0, bEV = 0;
           for (let dayNum = b.start; dayNum <= b.end; dayNum++) {
             const d = new Date(y, m, dayNum);
             if (isShabbatOrJewishHoliday(d)) continue;
             const rec = hist[localDateKey(d)] || {};
             bM += rec.morningDone || 0;
             bE += rec.eveningDone || 0;
-            if (rec.shacharitMinyan) { bMiny++; totalMinyanDays++; totalShacharitDays++; }
+            const cm = countMItem(rec);
+            bMV += cm.v; bAlone += cm.a;
+            bEV += countEItem(rec);
+            if (isShachM) bMiny += cm.m;
+            else if (rec.shacharitMinyan) bMiny++;
+            if (rec.shacharitMinyan) { totalMinyanDays++; totalShacharitDays++; }
             else if (rec.shacharitAlone) { totalShacharitDays++; }
           }
           labels.push(b.label);
           morningSeries.push(bM);
           minyanSeries.push(bMiny);
+          aloneSeries.push(bAlone);
+          mItemSeries.push(bMV);
           eveningSeries.push(bE);
+          eItemSeries.push(bEV);
           sumMorning += bM;
           sumEvening += bE;
         });
@@ -4617,20 +4909,28 @@ function jsonOut(obj) {
         const y = now.getFullYear();
         for (let m = 0; m < 12; m++) {
           const daysInMonth = new Date(y, m + 1, 0).getDate();
-          let mM = 0, mMiny = 0, mE = 0;
+          let mM = 0, mMiny = 0, mAlone = 0, mMV = 0, mE = 0, mEV = 0;
           for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
             const d = new Date(y, m, dayNum);
             if (isShabbatOrJewishHoliday(d)) continue;
             const rec = hist[localDateKey(d)] || {};
             mM += rec.morningDone || 0;
             mE += rec.eveningDone || 0;
-            if (rec.shacharitMinyan) { mMiny++; totalMinyanDays++; totalShacharitDays++; }
+            const cm = countMItem(rec);
+            mMV += cm.v; mAlone += cm.a;
+            mEV += countEItem(rec);
+            if (isShachM) mMiny += cm.m;
+            else if (rec.shacharitMinyan) mMiny++;
+            if (rec.shacharitMinyan) { totalMinyanDays++; totalShacharitDays++; }
             else if (rec.shacharitAlone) { totalShacharitDays++; }
           }
           labels.push(hebMonths[m]);
           morningSeries.push(mM);
           minyanSeries.push(mMiny);
+          aloneSeries.push(mAlone);
+          mItemSeries.push(mMV);
           eveningSeries.push(mE);
+          eItemSeries.push(mEV);
           sumMorning += mM;
           sumEvening += mE;
         }
@@ -4664,8 +4964,6 @@ function jsonOut(obj) {
         eCard.classList.add('chart-card-anim');
       }
 
-      const mItems = state.morningItems || [];
-      const eItems = state.eveningItems || [];
       const mDoneNow = mItems.filter(i => i.done).length;
       const eDoneNow = eItems.filter(i => i.done).length;
       const mPctNow = mItems.length ? Math.round((mDoneNow / mItems.length) * 100) : 0;
@@ -4674,6 +4972,44 @@ function jsonOut(obj) {
       if (mBadge) mBadge.textContent = `היום: ${mPctNow}% (${mDoneNow}/${mItems.length})`;
       const eBadge = document.getElementById('seder-evening-today-badge');
       if (eBadge) eBadge.textContent = `היום: ${ePctNow}% (${eDoneNow}/${eItems.length})`;
+
+      const mPillsEl = document.getElementById('seder-morning-filter-pills');
+      if (mPillsEl) {
+        mPillsEl.innerHTML = [{ id: 'all', title: 'הכל', done: false }].concat(mItems).map(it => {
+          const sel = window.sederMorningFilterItem === it.id;
+          return `<button type="button" data-sm-filter="${escapeAttr(it.id)}" class="px-2 py-0.5 rounded-full border transition cursor-pointer ${sel ? 'bg-amber-500 border-amber-500 text-white font-bold' : (it.done ? 'bg-emerald-50 border-emerald-200 text-emerald-800 font-semibold' : 'bg-white border-amber-200 text-slate-700 hover:bg-amber-50')}">${it.done && it.id !== 'all' ? '✓ ' : ''}${escapeHtml(it.title)}</button>`;
+        }).join('');
+      }
+      const mFilterSumEl = document.getElementById('seder-morning-filter-summary');
+      if (mFilterSumEl) {
+        if (activeMItem) {
+          const totV = mItemSeries.reduce((s, v) => s + v, 0);
+          if (isShachM) {
+            const totM = minyanSeries.reduce((s, v) => s + v, 0);
+            const totA = aloneSeries.reduce((s, v) => s + v, 0);
+            mFilterSumEl.textContent = `${activeMItem.title}: סה״כ ${totV} פעמים • ${totM} במניין • ${totA} ביחיד`;
+          } else {
+            mFilterSumEl.textContent = `${activeMItem.title}: סה״כ ${totV} פעמים`;
+          }
+          mFilterSumEl.classList.remove('hidden');
+        } else mFilterSumEl.classList.add('hidden');
+      }
+
+      const ePillsEl = document.getElementById('seder-evening-filter-pills');
+      if (ePillsEl) {
+        ePillsEl.innerHTML = [{ id: 'all', title: 'הכל', done: false }].concat(eItems).map(it => {
+          const sel = window.sederEveningFilterItem === it.id;
+          return `<button type="button" data-se-filter="${escapeAttr(it.id)}" class="px-2 py-0.5 rounded-full border transition cursor-pointer ${sel ? 'bg-indigo-700 border-indigo-700 text-white font-bold' : (it.done ? 'bg-emerald-50 border-emerald-200 text-emerald-800 font-semibold' : 'bg-white border-indigo-200 text-slate-700 hover:bg-indigo-50')}">${it.done && it.id !== 'all' ? '✓ ' : ''}${escapeHtml(it.title)}</button>`;
+        }).join('');
+      }
+      const eFilterSumEl = document.getElementById('seder-evening-filter-summary');
+      if (eFilterSumEl) {
+        if (activeEItem) {
+          const totV = eItemSeries.reduce((s, v) => s + v, 0);
+          eFilterSumEl.textContent = `${activeEItem.title}: סה״כ ${totV} פעמים`;
+          eFilterSumEl.classList.remove('hidden');
+        } else eFilterSumEl.classList.add('hidden');
+      }
 
       const mBarsEl = document.getElementById('seder-morning-items-bars');
       if (mBarsEl) {
@@ -4713,39 +5049,32 @@ function jsonOut(obj) {
       if (window.Chart && mCtx && mode !== 'evening') {
         const m2d = mCtx.getContext('2d');
         const gradAmber = m2d.createLinearGradient(0, 0, 0, 240);
-        gradAmber.addColorStop(0, '#d97706');
-        gradAmber.addColorStop(1, '#fcd34d');
+        gradAmber.addColorStop(0, '#d97706'); gradAmber.addColorStop(1, '#fcd34d');
         const gradEmerald = m2d.createLinearGradient(0, 0, 0, 240);
-        gradEmerald.addColorStop(0, '#047857');
-        gradEmerald.addColorStop(1, '#6ee7b7');
+        gradEmerald.addColorStop(0, '#047857'); gradEmerald.addColorStop(1, '#6ee7b7');
+        const gradSky = m2d.createLinearGradient(0, 0, 0, 240);
+        gradSky.addColorStop(0, '#0284c7'); gradSky.addColorStop(1, '#7dd3fc');
+        let mDatasets;
+        if (activeMItem) {
+          mDatasets = isShachM
+            ? [
+                { label: 'במניין', data: minyanSeries, backgroundColor: gradAmber, borderRadius: 12, borderSkipped: false },
+                { label: 'ביחיד', data: aloneSeries, backgroundColor: gradSky, borderRadius: 12, borderSkipped: false }
+              ]
+            : [{ label: activeMItem.title, data: mItemSeries, backgroundColor: gradEmerald, borderRadius: 12, borderSkipped: false }];
+        } else {
+          mDatasets = [
+            { label: 'סדר בוקר (בוצעו)', data: morningSeries, backgroundColor: gradAmber, borderRadius: 12, borderSkipped: false, hoverBackgroundColor: '#b45309' },
+            { label: 'שחרית במניין', data: minyanSeries, backgroundColor: gradEmerald, borderRadius: 12, borderSkipped: false, hoverBackgroundColor: '#065f46' }
+          ];
+        }
         sederMorningChart = new Chart(mCtx, {
           type: 'bar',
-          data: {
-            labels,
-            datasets: [
-              { label: 'סדר בוקר (בוצעו)', data: morningSeries, backgroundColor: gradAmber, borderRadius: 12, borderSkipped: false, hoverBackgroundColor: '#b45309', hoverBorderWidth: 2, hoverBorderColor: '#78350f' },
-              { label: 'שחרית במניין', data: minyanSeries, backgroundColor: gradEmerald, borderRadius: 12, borderSkipped: false, hoverBackgroundColor: '#065f46', hoverBorderWidth: 2, hoverBorderColor: '#064e3b' }
-            ]
-          },
+          data: { labels, datasets: mDatasets },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: {
-              duration: 1150,
-              easing: 'easeOutBack',
-              delay: (ctx) => (ctx.dataIndex * 95) + (ctx.datasetIndex * 130)
-            },
-            animations: {
-              y: { from: 0, duration: 1150, easing: 'easeOutElastic' },
-              borderRadius: { from: 2, duration: 900 }
-            },
-            transitions: {
-              active: { animation: { duration: 280 } }
-            },
-            scales: {
-              x: { grid: { display: false } },
-              y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(148,163,184,0.18)' } }
-            }
+            responsive: true, maintainAspectRatio: false,
+            animation: { duration: 900, easing: 'easeOutBack', delay: (ctx) => (ctx.dataIndex * 70) + (ctx.datasetIndex * 100) },
+            scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(148,163,184,0.18)' } } }
           }
         });
       }
@@ -4755,35 +5084,17 @@ function jsonOut(obj) {
       if (window.Chart && eCtx && mode !== 'morning') {
         const e2d = eCtx.getContext('2d');
         const gradIndigo = e2d.createLinearGradient(0, 0, 0, 240);
-        gradIndigo.addColorStop(0, '#312e81');
-        gradIndigo.addColorStop(1, '#818cf8');
+        gradIndigo.addColorStop(0, '#312e81'); gradIndigo.addColorStop(1, '#818cf8');
+        const eDatasets = activeEItem
+          ? [{ label: activeEItem.title, data: eItemSeries, backgroundColor: gradIndigo, borderRadius: 12, borderSkipped: false }]
+          : [{ label: 'סדר צהריים, ערב ולילה', data: eveningSeries, backgroundColor: gradIndigo, borderRadius: 12, borderSkipped: false, hoverBackgroundColor: '#3730a3' }];
         sederEveningChart = new Chart(eCtx, {
           type: 'bar',
-          data: {
-            labels,
-            datasets: [
-              { label: 'סדר צהריים, ערב ולילה', data: eveningSeries, backgroundColor: gradIndigo, borderRadius: 12, borderSkipped: false, hoverBackgroundColor: '#3730a3', hoverBorderWidth: 2, hoverBorderColor: '#1e1b4b' }
-            ]
-          },
+          data: { labels, datasets: eDatasets },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: {
-              duration: 1150,
-              easing: 'easeOutBack',
-              delay: (ctx) => ctx.dataIndex * 95
-            },
-            animations: {
-              y: { from: 0, duration: 1150, easing: 'easeOutElastic' },
-              borderRadius: { from: 2, duration: 900 }
-            },
-            transitions: {
-              active: { animation: { duration: 280 } }
-            },
-            scales: {
-              x: { grid: { display: false } },
-              y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(148,163,184,0.18)' } }
-            }
+            responsive: true, maintainAspectRatio: false,
+            animation: { duration: 900, easing: 'easeOutBack', delay: (ctx) => ctx.dataIndex * 70 },
+            scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(148,163,184,0.18)' } } }
           }
         });
       }
@@ -5203,6 +5514,28 @@ function jsonOut(obj) {
           : '<span class="text-slate-400">עדיין לא נרשמו תרומות מעשר לתצוגה זו.</span>';
       }
 
+      if (!window.maaserChartFilter) window.maaserChartFilter = 'all';
+      const mf = window.maaserChartFilter;
+      const mfPills = document.getElementById('maaser-chart-filter-pills');
+      if (mfPills) {
+        mfPills.innerHTML = [
+          { id: 'all', lbl: 'הכל' },
+          { id: 'given', lbl: 'מעשר שניתן' },
+          { id: 'due', lbl: 'חוב משוער' }
+        ].map(p => `<button type="button" data-mc-filter="${p.id}" class="px-2.5 py-0.5 rounded-full border transition cursor-pointer ${mf === p.id ? 'bg-emerald-700 border-emerald-700 text-white font-bold' : 'bg-stone-50 border-stone-200 text-slate-700 hover:bg-stone-100'}">${p.lbl}</button>`).join('');
+      }
+      const totG = Math.round(givenData.reduce((s, v) => s + v, 0));
+      const totD = Math.round(dueData.reduce((s, v) => s + v, 0));
+      const mfSum = document.getElementById('maaser-chart-filter-summary');
+      if (mfSum) {
+        mfSum.textContent = mf === 'given'
+          ? `מעשר שניתן: ₪${totG.toLocaleString('he-IL')}`
+          : mf === 'due'
+            ? `חוב מעשר משוער: ₪${totD.toLocaleString('he-IL')}`
+            : `ניתן: ₪${totG.toLocaleString('he-IL')} • חוב משוער: ₪${totD.toLocaleString('he-IL')}`;
+        mfSum.classList.remove('hidden');
+      }
+
       if (maaserHistoryChart) maaserHistoryChart.destroy();
       if (!window.Chart) return;
       const ctx2d = canvas.getContext('2d');
@@ -5213,14 +5546,15 @@ function jsonOut(obj) {
       gradAm.addColorStop(0, '#d97706');
       gradAm.addColorStop(1, '#fcd34d');
 
+      const mcDatasets = [];
+      if (mf === 'all' || mf === 'given') mcDatasets.push({ label: 'מעשר / צדקה שניתנה (₪)', data: givenData, backgroundColor: gradEm, borderRadius: 10, borderSkipped: false });
+      if (mf === 'all' || mf === 'due') mcDatasets.push({ label: 'חוב מעשר משוער (₪)', data: dueData, backgroundColor: gradAm, borderRadius: 10, borderSkipped: false });
+
       maaserHistoryChart = new Chart(canvas, {
         type: 'bar',
         data: {
           labels,
-          datasets: [
-            { label: 'מעשר / צדקה שניתנה (₪)', data: givenData, backgroundColor: gradEm, borderRadius: 10, borderSkipped: false },
-            { label: 'חוב מעשר משוער (₪)', data: dueData, backgroundColor: gradAm, borderRadius: 10, borderSkipped: false }
-          ]
+          datasets: mcDatasets
         },
         options: {
           responsive: true,
@@ -5367,12 +5701,31 @@ function jsonOut(obj) {
       const fcCanvas = document.getElementById('fin-forecast-chart');
       if (!catCanvas || !fcCanvas) return;
 
-      // 1. Category Chart (Expenses by category, or Income vs Expense)
+      // 1. Category Chart (Expenses / Income / All)
+      if (!window.finCatFilter) window.finCatFilter = 'all';
+      const fcf = window.finCatFilter;
+      const fcfPills = document.getElementById('fin-cat-filter-pills');
+      if (fcfPills) {
+        fcfPills.innerHTML = [
+          { id: 'all', lbl: 'הכל' },
+          { id: 'expense', lbl: 'הוצאות' },
+          { id: 'income', lbl: 'הכנסות' }
+        ].map(p => `<button type="button" data-fincat-filter="${p.id}" class="px-2 py-0.5 rounded-full border transition cursor-pointer ${fcf === p.id ? 'bg-indigo-700 border-indigo-700 text-white font-bold' : 'bg-stone-50 border-stone-200 text-slate-700 hover:bg-stone-100'}">${p.lbl}</button>`).join('');
+      }
       const catTotals = {};
+      let catSum = 0;
       state.financeEntries.forEach(e => {
-        const k = `${e.cat} (${e.type === 'income' ? 'הכנסה' : 'הוצאה'})`;
+        if (fcf !== 'all' && e.type !== fcf) return;
+        const k = fcf === 'all' ? `${e.cat} (${e.type === 'income' ? 'הכנסה' : 'הוצאה'})` : e.cat;
         catTotals[k] = (catTotals[k] || 0) + e.amount;
+        catSum += e.amount;
       });
+      const fcfSum = document.getElementById('fin-cat-filter-summary');
+      if (fcfSum) {
+        const lbl = fcf === 'expense' ? 'סה״כ הוצאות' : fcf === 'income' ? 'סה״כ הכנסות' : 'סה״כ תנועות';
+        fcfSum.textContent = `${lbl}: ₪${Math.round(catSum).toLocaleString('he-IL')}`;
+        fcfSum.classList.remove('hidden');
+      }
       const catLabels = Object.keys(catTotals);
       const catData = Object.values(catTotals);
       if (finCatChart) finCatChart.destroy();
@@ -5390,21 +5743,47 @@ function jsonOut(obj) {
       });
 
       // 2. Monthly Forecast Chart
+      if (!window.finForecastFilter) window.finForecastFilter = 'all';
+      const fff = window.finForecastFilter;
+      const fffPills = document.getElementById('fin-forecast-filter-pills');
+      if (fffPills) {
+        fffPills.innerHTML = [
+          { id: 'all', lbl: 'הכל' },
+          { id: 'income', lbl: 'הכנסות צפויות' },
+          { id: 'expense', lbl: 'הוצאות צפויות' },
+          { id: 'net', lbl: 'מאזן נקי' }
+        ].map(p => `<button type="button" data-finfc-filter="${p.id}" class="px-2 py-0.5 rounded-full border transition cursor-pointer ${fff === p.id ? 'bg-emerald-700 border-emerald-700 text-white font-bold' : 'bg-stone-50 border-stone-200 text-slate-700 hover:bg-stone-100'}">${p.lbl}</button>`).join('');
+      }
       const forecasts = state.financeForecasts || [];
       const activeMonths = MONTHS_ORDER.filter(m => forecasts.some(f => f.month === m));
       const mLabels = activeMonths.length ? activeMonths : ['ינואר', 'פברואר', 'מרץ'];
       const mInData = mLabels.map(m => forecasts.filter(f => f.month === m && f.type === 'income').reduce((s, f) => s + f.amount, 0));
       const mOutData = mLabels.map(m => forecasts.filter(f => f.month === m && f.type === 'expense').reduce((s, f) => s + f.amount, 0));
+      const mNetData = mInData.map((v, i) => v - mOutData[i]);
+      const sumIn = Math.round(mInData.reduce((s, v) => s + v, 0));
+      const sumOut = Math.round(mOutData.reduce((s, v) => s + v, 0));
+      const fffSum = document.getElementById('fin-forecast-filter-summary');
+      if (fffSum) {
+        fffSum.textContent = fff === 'income'
+          ? `סה״כ הכנסות צפויות: ₪${sumIn.toLocaleString('he-IL')}`
+          : fff === 'expense'
+            ? `סה״כ הוצאות צפויות: ₪${sumOut.toLocaleString('he-IL')}`
+            : fff === 'net'
+              ? `מאזן נקי צפוי: ₪${(sumIn - sumOut).toLocaleString('he-IL')}`
+              : `הכנסות: ₪${sumIn.toLocaleString('he-IL')} • הוצאות: ₪${sumOut.toLocaleString('he-IL')}`;
+        fffSum.classList.remove('hidden');
+      }
+      const fcDatasets = [];
+      if (fff === 'all' || fff === 'income') fcDatasets.push({ label: 'הכנסות צפויות', data: mInData, backgroundColor: '#10b981', borderRadius: 6 });
+      if (fff === 'all' || fff === 'expense') fcDatasets.push({ label: 'הוצאות צפויות', data: mOutData, backgroundColor: '#f43f5e', borderRadius: 6 });
+      if (fff === 'net') fcDatasets.push({ label: 'מאזן נקי', data: mNetData, backgroundColor: mNetData.map(v => v >= 0 ? '#0284c7' : '#f43f5e'), borderRadius: 6 });
 
       if (finForecastChart) finForecastChart.destroy();
       finForecastChart = new Chart(fcCanvas.getContext('2d'), {
         type: 'bar',
         data: {
           labels: mLabels,
-          datasets: [
-            { label: 'הכנסות צפויות', data: mInData, backgroundColor: '#10b981', borderRadius: 6 },
-            { label: 'הוצאות צפויות', data: mOutData, backgroundColor: '#f43f5e', borderRadius: 6 }
-          ]
+          datasets: fcDatasets
         },
         options: {
           responsive: true,
@@ -5754,8 +6133,27 @@ function jsonOut(obj) {
       if (typeof Chart === 'undefined') return;
       const canvas = document.getElementById('fitness-chart');
       if (!canvas) return;
-      const ordered = (state.fitnessEntries || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.id - b.id);
-      const labels = ordered.length ? ordered.map(e => `${e.date} (${e.exercise})`) : ['אין נתונים'];
+      const allFit = (state.fitnessEntries || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.id - b.id);
+      const exercises = Array.from(new Set(allFit.map(e => e.exercise).filter(Boolean)));
+      if (!window.fitnessChartFilter) window.fitnessChartFilter = 'all';
+      if (window.fitnessChartFilter !== 'all' && !exercises.includes(window.fitnessChartFilter)) window.fitnessChartFilter = 'all';
+      const ff = window.fitnessChartFilter;
+      const ffPills = document.getElementById('fitness-chart-filter-pills');
+      if (ffPills) {
+        ffPills.innerHTML = ['all'].concat(exercises).map(ex => `<button type="button" data-fit-filter="${escapeAttr(ex)}" class="px-2.5 py-0.5 rounded-full border transition cursor-pointer ${ff === ex ? 'bg-indigo-800 border-indigo-800 text-white font-bold' : 'bg-stone-50 border-stone-200 text-slate-700 hover:bg-stone-100'}">${escapeHtml(ex === 'all' ? 'הכל' : ex)}</button>`).join('');
+      }
+      const ordered = ff === 'all' ? allFit : allFit.filter(e => e.exercise === ff);
+      const ffSum = document.getElementById('fitness-chart-filter-summary');
+      if (ffSum) {
+        if (ordered.length) {
+          const repsArr = ordered.map(e => Number(e.reps) || 0);
+          const best = Math.max(...repsArr);
+          const latest = repsArr[repsArr.length - 1];
+          ffSum.textContent = `${ff === 'all' ? 'כל התרגילים' : ff}: ${ordered.length} רישומים • שיא: ${best} • אחרון: ${latest}`;
+          ffSum.classList.remove('hidden');
+        } else ffSum.classList.add('hidden');
+      }
+      const labels = ordered.length ? ordered.map(e => ff === 'all' ? `${e.date} (${e.exercise})` : e.date) : ['אין נתונים'];
       const data = ordered.length ? ordered.map(e => Number(e.reps) || 0) : [0];
       const ptColors = ordered.map((e, i) => {
         if (i === 0) return '#312e81';
@@ -5797,7 +6195,18 @@ function jsonOut(obj) {
             <button type="button" data-toggle-personal="${p.id}" class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${p.done ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-stone-300 bg-white'}">${p.done ? '✓' : ''}</button>
             <div class="min-w-0">
               <div class="font-bold text-sm text-slate-800 ${p.done ? 'line-through text-slate-400' : ''}">${escapeHtml(p.title)}</div>
-              ${p.when ? `<div class="text-xs text-cyan-800 mt-0.5">🕒 ${escapeHtml(p.when)}</div>` : ''}
+              ${(() => {
+                const wdNames = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+                let schedLbl = '';
+                if (p.repeatType === 'daily') schedLbl = `🔁 קבועה • כל יום • ${p.time || ''}`;
+                else if (p.repeatType === 'weekdays') schedLbl = `🔁 קבועה • ימי חול (א׳–ה׳) • ${p.time || ''}`;
+                else if (p.repeatType === 'weekly') schedLbl = `🔁 קבועה • יום ${wdNames[Number(p.weekday || 0)] || ''} • ${p.time || ''}`;
+                else if (p.date || p.time) schedLbl = `📅 חד-פעמית • ${p.date || ''} ${p.time || ''}`;
+                const parts = [];
+                if (schedLbl) parts.push(`<div class="text-xs font-semibold text-emerald-800 mt-0.5">${escapeHtml(schedLbl)} ${!p.done ? '<span class="inline-block text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 mr-1">🔔 פוש</span>' : ''}</div>`);
+                if (p.when) parts.push(`<div class="text-xs text-cyan-800 mt-0.5">🕒 ${escapeHtml(p.when)}</div>`);
+                return parts.join('');
+              })()}
             </div>
           </div>
           <button type="button" data-del-personal="${p.id}" class="text-xs text-rose-500 hover:text-rose-700 shrink-0">מחק</button>
@@ -5838,10 +6247,37 @@ function jsonOut(obj) {
       if (!canvas || !window.Chart) return;
       const hist = (state.fridayHistory || []).slice(-8);
       const items = state.fridayChecklist || [];
+      if (!window.fridayChartFilter) window.fridayChartFilter = 'all';
+      if (window.fridayChartFilter !== 'all' && !items.some(i => String(i.id) === String(window.fridayChartFilter))) window.fridayChartFilter = 'all';
+      const activeFItem = window.fridayChartFilter !== 'all' ? items.find(i => String(i.id) === String(window.fridayChartFilter)) : null;
+
+      const fpEl = document.getElementById('friday-chart-filter-pills');
+      if (fpEl) {
+        fpEl.innerHTML = [{ id: 'all', title: 'הכל', done: false }].concat(items).map(it => {
+          const sel = String(window.fridayChartFilter) === String(it.id);
+          return `<button type="button" data-fri-filter="${escapeAttr(it.id)}" class="px-2 py-0.5 rounded-full border transition cursor-pointer ${sel ? 'bg-emerald-700 border-emerald-700 text-white font-bold' : (it.done ? 'bg-emerald-50 border-emerald-200 text-emerald-800 font-semibold' : 'bg-stone-50 border-stone-200 text-slate-700 hover:bg-stone-100')}">${it.done && it.id !== 'all' ? '✓ ' : ''}${escapeHtml(it.title)}</button>`;
+        }).join('');
+      }
+
       const doneNow = items.filter(i => i.done).length;
       const pctNow = items.length ? Math.round((doneNow / items.length) * 100) : 0;
       const labels = hist.map(h => h.label).concat(['השבוע']);
-      const data = hist.map(h => h.pct).concat([pctNow]);
+      const data = activeFItem
+        ? hist.map(h => (Array.isArray(h.doneIds) && h.doneIds.includes(activeFItem.id)) ? 1 : 0).concat([activeFItem.done ? 1 : 0])
+        : hist.map(h => h.pct).concat([pctNow]);
+
+      const fSumEl = document.getElementById('friday-chart-filter-summary');
+      if (fSumEl) {
+        if (activeFItem) {
+          const tot = data.reduce((s, v) => s + v, 0);
+          fSumEl.textContent = `${activeFItem.title}: בוצע ${tot} מתוך ${data.length} שבועות`;
+        } else {
+          const avg = data.length ? Math.round(data.reduce((s, v) => s + v, 0) / data.length) : 0;
+          fSumEl.textContent = `השבוע: ${pctNow}% (${doneNow}/${items.length}) • ממוצע: ${avg}%`;
+        }
+        fSumEl.classList.remove('hidden');
+      }
+
       if (fridayChecklistChart) fridayChecklistChart.destroy();
       const ctx2d = canvas.getContext('2d');
       const grad = ctx2d.createLinearGradient(0, 0, 0, 220);
@@ -5851,15 +6287,17 @@ function jsonOut(obj) {
         type: 'bar',
         data: {
           labels,
-          datasets: [{ label: 'אחוז השלמה (%)', data, backgroundColor: grad, borderRadius: 12, borderSkipped: false, hoverBackgroundColor: '#047857' }]
+          datasets: [{ label: activeFItem ? activeFItem.title : 'אחוז השלמה (%)', data, backgroundColor: grad, borderRadius: 12, borderSkipped: false, hoverBackgroundColor: '#047857' }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: { duration: 1000, easing: 'easeOutBack', delay: (ctx) => ctx.dataIndex * 85 },
+          animation: { duration: 900, easing: 'easeOutBack', delay: (ctx) => ctx.dataIndex * 70 },
           scales: {
             x: { grid: { display: false } },
-            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(148,163,184,0.18)' } }
+            y: activeFItem
+              ? { beginAtZero: true, max: 1, ticks: { stepSize: 1, callback: v => v === 1 ? 'בוצע' : 'לא' }, grid: { color: 'rgba(148,163,184,0.18)' } }
+              : { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(148,163,184,0.18)' } }
           }
         }
       });
@@ -6026,7 +6464,13 @@ function jsonOut(obj) {
         });
         if (matching.length > 0) {
           state.lastFiredMinute = cur;
-          if (state.pushEnabled !== false && state.pushRemindersEnabled !== false) matching.forEach(r => triggerPushNotification(`תזכורת: ${r.title}`, `${r.category} (${r.time})`));
+          const capNative = getCapPlugin('LocalNotifications');
+          if (!capNative && state.pushEnabled !== false && state.pushRemindersEnabled !== false) {
+            matching.forEach(r => triggerPushNotification(`תזכורת: ${r.title}`, `${r.category} (${r.time})`));
+          }
+          if (capNative && typeof syncAllForMeReminderAlarms === 'function') {
+            syncAllForMeReminderAlarms();
+          }
           saveState();
         }
         checkRepairDueNotifications();
@@ -6147,6 +6591,9 @@ function jsonOut(obj) {
       ov.classList.remove('flex');
       const inp = document.getElementById('input-bio-unlock-pin');
       if (inp) inp.value = '';
+      if (typeof window.consumePendingForMeNotifRoute === 'function') {
+        setTimeout(window.consumePendingForMeNotifRoute, 260);
+      }
     }
 
     async function tryBiometricUnlock() {
@@ -6927,13 +7374,15 @@ function jsonOut(obj) {
       bindPushToggle('setting-push-vibrate', 'pushVibrateEnabled', 'רטט בהתראה');
       document.getElementById('form-add-reminder').addEventListener('submit', (e) => {
         e.preventDefault();
-        state.reminders.push({ id: 'r_' + Date.now(), title: document.getElementById('input-rem-title').value.trim(), time: document.getElementById('input-rem-time').value, category: document.getElementById('input-rem-cat').value, freq: document.getElementById('input-rem-freq').value, enabled: true });
+        const _newRem = { id: 'r_' + Date.now(), title: document.getElementById('input-rem-title').value.trim(), time: document.getElementById('input-rem-time').value, category: document.getElementById('input-rem-cat').value, freq: document.getElementById('input-rem-freq').value, enabled: true };
+        state.reminders.push(_newRem);
+        scheduleForMeReminderAlarm(_newRem, true);
         e.target.reset(); closeModal('modal-reminder'); renderAll();
       });
       document.getElementById('reminders-list').addEventListener('click', (e) => {
         const b = e.target.closest('button[data-action]'); if (!b) return;
-        if (b.dataset.action === 'toggle-reminder') { const r = state.reminders.find(x => x.id === b.dataset.id); if (r) { r.enabled = !r.enabled; renderAll(); } }
-        if (b.dataset.action === 'delete-reminder') { state.reminders = state.reminders.filter(x => x.id !== b.dataset.id); renderAll(); }
+        if (b.dataset.action === 'toggle-reminder') { const r = state.reminders.find(x => x.id === b.dataset.id); if (r) { r.enabled = !r.enabled; if (r.enabled) scheduleForMeReminderAlarm(r, true); else cancelForMeReminderAlarm(r); renderAll(); } }
+        if (b.dataset.action === 'delete-reminder') { const _delR = state.reminders.find(x => x.id === b.dataset.id); if (_delR) cancelForMeReminderAlarm(_delR); state.reminders = state.reminders.filter(x => x.id !== b.dataset.id); renderAll(); }
       });
 
       // Maaser
@@ -7429,14 +7878,48 @@ function jsonOut(obj) {
       document.getElementById('form-personal').addEventListener('submit', (e) => {
         e.preventDefault();
         if (!Array.isArray(state.personalReminders)) state.personalReminders = [];
-        state.personalReminders.unshift({ id: Date.now(), title: document.getElementById('personal-title').value.trim(), when: document.getElementById('personal-when').value.trim(), done: false });
-        e.target.reset(); closeModal('modal-personal-add'); renderAll();
+        const rType = (document.getElementById('personal-repeat-type') || {}).value || 'once';
+        const rDate = (document.getElementById('personal-date') || {}).value || '';
+        const rTime = (document.getElementById('personal-time') || {}).value || '10:00';
+        const rWd = parseInt((document.getElementById('personal-weekday') || {}).value || '0', 10);
+        const _pItem = {
+          id: Date.now(),
+          title: document.getElementById('personal-title').value.trim(),
+          when: document.getElementById('personal-when').value.trim(),
+          repeatType: rType,
+          date: rType === 'once' ? rDate : '',
+          time: rTime,
+          weekday: rType === 'weekly' ? rWd : undefined,
+          done: false
+        };
+        state.personalReminders.unshift(_pItem);
+        if (typeof window.scheduleForMePersonalItemAlarm === 'function') {
+          window.scheduleForMePersonalItemAlarm(_pItem, true);
+        }
+        e.target.reset();
+        if (typeof window.togglePersonalReminderFields === 'function') window.togglePersonalReminderFields();
+        closeModal('modal-personal-add');
+        renderAll();
       });
       document.getElementById('personal-list').addEventListener('click', (e) => {
         const t = e.target.closest('[data-toggle-personal]');
-        if (t) { const item = (state.personalReminders || []).find(x => String(x.id) === t.dataset.togglePersonal); if (item) { item.done = !item.done; renderAll(); } return; }
+        if (t) {
+          const item = (state.personalReminders || []).find(x => String(x.id) === t.dataset.togglePersonal);
+          if (item) {
+            item.done = !item.done;
+            if (item.done && typeof window.cancelForMePersonalItemAlarm === 'function') window.cancelForMePersonalItemAlarm(item);
+            if (!item.done && typeof window.scheduleForMePersonalItemAlarm === 'function') window.scheduleForMePersonalItemAlarm(item, true);
+            renderAll();
+          }
+          return;
+        }
         const d = e.target.closest('[data-del-personal]');
-        if (d) { state.personalReminders = (state.personalReminders || []).filter(x => String(x.id) !== d.dataset.delPersonal); renderAll(); }
+        if (d) {
+          const _delP = (state.personalReminders || []).find(x => String(x.id) === d.dataset.delPersonal);
+          if (_delP && typeof window.cancelForMePersonalItemAlarm === 'function') window.cancelForMePersonalItemAlarm(_delP);
+          state.personalReminders = (state.personalReminders || []).filter(x => String(x.id) !== d.dataset.delPersonal);
+          renderAll();
+        }
       });
 
       // Shopping & Gear
@@ -7537,7 +8020,7 @@ function jsonOut(obj) {
       });
 
       // Repairs
-      // Unified Floating Green + FABs (v2.2.4)
+      // Unified Floating Green + FABs (v2.2.13)
       document.getElementById('btn-finance-fab')?.addEventListener('click', () => {
         const fcPanel = document.getElementById('fin-panel-forecast');
         if (fcPanel && !fcPanel.classList.contains('hidden')) {
@@ -7571,12 +8054,18 @@ function jsonOut(obj) {
       });
       document.getElementById('btn-personal-fab')?.addEventListener('click', () => {
         document.getElementById('form-personal')?.reset();
+        const _pd = document.getElementById('personal-date');
+        if (_pd && !_pd.value) {
+          const _now = new Date();
+          _pd.value = _now.getFullYear() + '-' + String(_now.getMonth() + 1).padStart(2, '0') + '-' + String(_now.getDate()).padStart(2, '0');
+        }
+        if (typeof window.togglePersonalReminderFields === 'function') window.togglePersonalReminderFields();
         openModal('modal-personal-add');
       });
       document.getElementById('btn-reminders-fab')?.addEventListener('click', () => {
         openModal('modal-reminder');
       });
-      // Personal AI Assistant handlers (v2.2.4)
+      // Personal AI Assistant handlers (v2.2.13)
       document.getElementById('btn-header-ai')?.addEventListener('click', () => {
         openModal('modal-personal-ai');
         setTimeout(() => document.getElementById('ai-chat-input')?.focus(), 100);
@@ -7745,6 +8234,7 @@ function jsonOut(obj) {
         const btn = e.target.closest('.hero-seder-btn');
         if (!btn) return;
         heroSederMode = btn.dataset.heroSeder || 'morning';
+        window.heroSederFilterItem = 'all';
         const box = document.getElementById('hero-seder-chart-box');
         if (box) {
           box.classList.remove('chart-card-anim');
@@ -7752,6 +8242,71 @@ function jsonOut(obj) {
           box.classList.add('chart-card-anim');
         }
         renderHeroSederChart();
+      });
+      document.getElementById('hero-seder-live-pills')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hero-item-filter]');
+        if (!btn) return;
+        const val = btn.dataset.heroItemFilter || 'all';
+        window.heroSederFilterItem = (val !== 'all' && window.heroSederFilterItem === val) ? 'all' : val;
+        renderHeroSederChart();
+      });
+      document.addEventListener('click', (e) => {
+        const bSm = e.target.closest('[data-sm-filter]');
+        if (bSm) {
+          const v = bSm.dataset.smFilter || 'all';
+          window.sederMorningFilterItem = (v !== 'all' && window.sederMorningFilterItem === v) ? 'all' : v;
+          renderSederCharts();
+          return;
+        }
+        const bSe = e.target.closest('[data-se-filter]');
+        if (bSe) {
+          const v = bSe.dataset.seFilter || 'all';
+          window.sederEveningFilterItem = (v !== 'all' && window.sederEveningFilterItem === v) ? 'all' : v;
+          renderSederCharts();
+          return;
+        }
+        const bCat = e.target.closest('[data-cat-filter]');
+        if (bCat) {
+          const v = bCat.dataset.catFilter || 'all';
+          window.categoryChartFilter = (v !== 'all' && window.categoryChartFilter === v) ? 'all' : v;
+          renderStats();
+          return;
+        }
+        const bMc = e.target.closest('[data-mc-filter]');
+        if (bMc) {
+          const v = bMc.dataset.mcFilter || 'all';
+          window.maaserChartFilter = (v !== 'all' && window.maaserChartFilter === v) ? 'all' : v;
+          renderMaaserHistoryChart();
+          return;
+        }
+        const bFc = e.target.closest('[data-fincat-filter]');
+        if (bFc) {
+          const v = bFc.dataset.fincatFilter || 'all';
+          window.finCatFilter = (v !== 'all' && window.finCatFilter === v) ? 'all' : v;
+          renderFinanceCharts();
+          return;
+        }
+        const bFf = e.target.closest('[data-finfc-filter]');
+        if (bFf) {
+          const v = bFf.dataset.finfcFilter || 'all';
+          window.finForecastFilter = (v !== 'all' && window.finForecastFilter === v) ? 'all' : v;
+          renderFinanceCharts();
+          return;
+        }
+        const bFit = e.target.closest('[data-fit-filter]');
+        if (bFit) {
+          const v = bFit.dataset.fitFilter || 'all';
+          window.fitnessChartFilter = (v !== 'all' && window.fitnessChartFilter === v) ? 'all' : v;
+          renderFitnessChart();
+          return;
+        }
+        const bFri = e.target.closest('[data-fri-filter]');
+        if (bFri) {
+          const v = bFri.dataset.friFilter || 'all';
+          window.fridayChartFilter = (v !== 'all' && String(window.fridayChartFilter) === String(v)) ? 'all' : v;
+          renderFridayChecklistChart();
+          return;
+        }
       });
       window.sederChartMode = window.sederChartMode || 'both';
       document.getElementById('seder-chart-mode-tabs')?.addEventListener('click', (e) => {
@@ -7994,6 +8549,17 @@ function jsonOut(obj) {
           try { if (getBioCfg().enabled) showBioLockScreen(); } catch (e) {}
         }
       }
+      function exitAppImmediately() {
+        stopAppBackgroundActivity(true);
+        try {
+          const capApp = getCapPlugin('App');
+          if (capApp && typeof capApp.exitApp === 'function') { capApp.exitApp(); return; }
+        } catch (e) {}
+        try {
+          if (navigator.app && typeof navigator.app.exitApp === 'function') { navigator.app.exitApp(); return; }
+        } catch (e) {}
+        try { window.close(); } catch (e) {}
+      }
       function resumeAppActivity() {
         try {
           if (!reminderInterval && typeof startReminderClock === 'function') startReminderClock();
@@ -8065,9 +8631,7 @@ function jsonOut(obj) {
           const now = Date.now();
           if (now - lastBackExitTime < 2500) {
             lastBackExitTime = 0;
-            stopAppBackgroundActivity(true);
-            try { if (navigator.app && typeof navigator.app.exitApp === 'function') navigator.app.exitApp(); } catch (e) {}
-            try { window.close(); } catch (e) {}
+            exitAppImmediately();
             return;
           }
           lastBackExitTime = now;
@@ -8079,5 +8643,691 @@ function jsonOut(obj) {
       });
     });
   </script>
+
+
+  <script>
+    // ===== Battle-Tested AlarmManager + Deep-Link + 2 Action Buttons (Ported from Rabanut Kfir v5.4.217) =====
+    (function() {
+      const PENDING_KEY = 'for_me_pending_notif_route_v1';
+      const CHANNEL_ID = 'for_me_high';
+      const ACTION_TYPE_ID = 'FOR_ME_REMINDER_ACTIONS';
+
+      function getStableRemNotifId(rem) {
+        const s = String((rem && rem.id) || (rem && rem.title) || 'rem');
+        let h = 0;
+        for (let i = 0; i < s.length; i++) {
+          h = ((h << 5) - h) + s.charCodeAt(i);
+          h |= 0;
+        }
+        return (Math.abs(h) % 200000000) + 10000;
+      }
+
+      // Estimate Jerusalem sunset minutes from midnight by month (used for Shabbat/Chag cutoff)
+      const JLM_SUNSET_BY_MONTH = [1018, 1044, 1068, 1148, 1170, 1185, 1182, 1158, 1118, 1080, 1042, 1005];
+      function getJerusalemDateParts(dt) {
+        try {
+          const fmt = new Intl.DateTimeFormat('en-US-u-ca-hebrew', {
+            timeZone: 'Asia/Jerusalem', weekday: 'short', year: 'numeric', month: 'long', day: 'numeric',
+            hour: '2-digit', minute: '2-digit', hour12: false
+          });
+          const out = {};
+          fmt.formatToParts(dt).forEach(p => { out[p.type] = p.value; });
+          const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+          const hDay = parseInt(out.day || '0', 10);
+          const hMonth = String(out.month || '').toLowerCase();
+          const hr = parseInt(out.hour || '0', 10) % 24;
+          const mn = parseInt(out.minute || '0', 10);
+          return {
+            wd: wdMap[out.weekday] ?? dt.getDay(),
+            hDay, hMonth,
+            mins: hr * 60 + mn,
+            gMonth: dt.getMonth()
+          };
+        } catch (e) {
+          return { wd: dt.getDay(), hDay: 0, hMonth: '', mins: dt.getHours() * 60 + dt.getMinutes(), gMonth: dt.getMonth() };
+        }
+      }
+      function isMajorHolidayParts(hDay, hMonth) {
+        if (!hDay || !hMonth) return false;
+        if (hMonth.indexOf('tish') !== -1 && (hDay === 1 || hDay === 2 || hDay === 10 || hDay === 15 || hDay === 22)) return true;
+        if (hMonth.indexOf('nisan') !== -1 && (hDay === 15 || hDay === 21)) return true;
+        if (hMonth.indexOf('sivan') !== -1 && hDay === 6) return true;
+        return false;
+      }
+      window.isWithinShabbatOrHolidayBlock = function(dt) {
+        const d = dt instanceof Date ? dt : new Date(dt);
+        if (isNaN(d.getTime())) return false;
+        const p = getJerusalemDateParts(d);
+        const sunsetMins = JLM_SUNSET_BY_MONTH[p.gMonth] || 1080;
+        // Jerusalem candle lighting = ~40 min before sunset; cutoff = 1 hour before candle lighting (~100 min before sunset)
+        const cutoffBeforeEntryMins = sunsetMins - 100;
+        const motzeiMins = sunsetMins + 42;
+
+        // Check if today is Shabbat or a major holiday (blocked until Motzei)
+        const isTodayHoly = (p.wd === 6) || isMajorHolidayParts(p.hDay, p.hMonth);
+        if (isTodayHoly && p.mins < motzeiMins) return true;
+
+        // Check if tomorrow is Shabbat or a major holiday (blocked from 1h before candle lighting today)
+        const tmr = new Date(d.getTime() + 86400000);
+        const pt = getJerusalemDateParts(tmr);
+        const isTmrHoly = (pt.wd === 6) || isMajorHolidayParts(pt.hDay, pt.hMonth);
+        if (isTmrHoly && p.mins >= cutoffBeforeEntryMins) return true;
+
+        return false;
+      };
+      window.shiftOutOfShabbatAndHolidayWindow = function(dt) {
+        let cur = new Date(dt instanceof Date ? dt.getTime() : dt);
+        for (let guard = 0; guard < 96; guard++) {
+          if (!window.isWithinShabbatOrHolidayBlock(cur)) return cur;
+          cur = new Date(cur.getTime() + 30 * 60000);
+        }
+        return cur;
+      };
+      window.togglePersonalReminderFields = function() {
+        const tEl = document.getElementById('personal-repeat-type');
+        const dateWrap = document.getElementById('personal-date-wrap');
+        const dateInp = document.getElementById('personal-date');
+        const wdWrap = document.getElementById('personal-weekday-wrap');
+        const t = tEl ? tEl.value : 'once';
+        if (dateInp && dateInp.parentElement) dateInp.parentElement.classList.toggle('hidden', t !== 'once');
+        if (dateWrap) dateWrap.className = t === 'once' ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-1 gap-2';
+        if (wdWrap) wdWrap.classList.toggle('hidden', t !== 'weekly');
+      };
+
+      function computeNextReminderDate(rem) {
+        if (!rem || !rem.time) return null;
+        const m = String(rem.time).trim().match(/^(\d{1,2}):(\d{2})/);
+        if (!m) return null;
+        const hh = parseInt(m[1], 10);
+        const mm = parseInt(m[2], 10);
+        if (isNaN(hh) || isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+        const now = new Date();
+        for (let offset = 0; offset <= 7; offset++) {
+          const cand = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hh, mm, 0, 0);
+          if (cand.getTime() <= now.getTime() + 2000) continue;
+          const wd = cand.getDay();
+          if (rem.freq === "ימי חול (א'-ה')" && (wd === 5 || wd === 6)) continue;
+          if (rem.freq === "ערב שבת ושבת" && (wd !== 5 && wd !== 6)) continue;
+          if (window.isWithinShabbatOrHolidayBlock && window.isWithinShabbatOrHolidayBlock(cand)) continue;
+          return cand;
+        }
+        return null;
+      }
+
+      function isBioLockedNow() {
+        const ov = document.getElementById('biometric-lock-overlay');
+        return Boolean(ov && !ov.classList.contains('hidden'));
+      }
+
+      window.ensureForMeNotifSetup = function(capNotif) {
+        try {
+          if (!capNotif) return;
+          if (!window._forMeChannelReady && typeof capNotif.createChannel === 'function') {
+            window._forMeChannelReady = true;
+            capNotif.createChannel({
+              id: CHANNEL_ID,
+              name: 'תזכורות והתראות — המערכת האישית שלי',
+              description: 'התראות מדויקות בעדיפות גבוהה גם כשהאפליקציה סגורה',
+              importance: 5,
+              visibility: 1,
+              vibration: true,
+              lights: true
+            }).catch(() => {});
+          }
+          if (!window._forMeActionsReady && typeof capNotif.registerActionTypes === 'function') {
+            window._forMeActionsReady = true;
+            capNotif.registerActionTypes({
+              types: [{
+                id: ACTION_TYPE_ID,
+                actions: [
+                  { id: 'open', title: 'פתח את החלון', foreground: true },
+                  { id: 'snooze_1h', title: 'דחה בשעה', foreground: false }
+                ]
+              }]
+            }).catch(() => {});
+          }
+          if (!window._forMeClickBound && typeof capNotif.addListener === 'function') {
+            window._forMeClickBound = true;
+            capNotif.addListener('localNotificationActionPerformed', (action) => {
+              try {
+                const actId = (action && action.actionId) ? String(action.actionId) : 'tap';
+                const n = (action && action.notification) ? action.notification : {};
+                if (actId === 'snooze_1h') {
+                  const snoozeAt = window.shiftOutOfShabbatAndHolidayWindow ? window.shiftOutOfShabbatAndHolidayWindow(new Date(Date.now() + 3600000)) : new Date(Date.now() + 3600000);
+                  const newId = Math.floor((Date.now() + Math.random() * 1000) % 2147483000);
+                  if (typeof capNotif.schedule === 'function') {
+                    capNotif.schedule({
+                      notifications: [{
+                        id: newId,
+                        title: String(n.title || '⏰ תזכורת'),
+                        body: String(n.body || ''),
+                        channelId: CHANNEL_ID,
+                        actionTypeId: ACTION_TYPE_ID,
+                        schedule: { at: snoozeAt, allowWhileIdle: true },
+                        extra: n.extra || {}
+                      }]
+                    }).then(() => {
+                      if (typeof showToast === 'function') showToast('נדחה בשעה ⏰', 'ההתראה תקפוץ שוב בעוד שעה.', 'info');
+                    }).catch(() => {});
+                  }
+                  return;
+                }
+                if (typeof window.routeForMeNotificationDeepLink === 'function') {
+                  window.routeForMeNotificationDeepLink(n.title || '', n.body || '', n.extra || {});
+                }
+              } catch (e) {}
+            });
+          }
+        } catch (e) {}
+      };
+
+      window.routeForMeNotificationDeepLink = function(title, body, extra, bypassLock) {
+        const msg = (String(title || '') + ' ' + String(body || '')).trim();
+        const ex = extra || {};
+        if (!bypassLock && isBioLockedNow()) {
+          try {
+            localStorage.setItem(PENDING_KEY, JSON.stringify({ title, body, extra: ex, ts: Date.now() }));
+          } catch (e) {}
+          return;
+        }
+        if (typeof openMainView !== 'function') return;
+        const target = ex.view || '';
+        if (target) return openMainView(target);
+        if (msg.includes('תיקון') || msg.includes('תיקונים')) return openMainView('repairs');
+        if (msg.includes('קניות')) return openMainView('shopping');
+        if (msg.includes('שישי') || msg.includes('צ׳ק ליסט') || msg.includes("צ'ק ליסט")) return openMainView('checklist');
+        if (msg.includes('מעשר')) return openMainView('maaser');
+        if (msg.includes('משכנתא')) return openMainView('mortgage');
+        if (msg.includes('חוב')) return openMainView('debts');
+        if (msg.includes('פיננס') || msg.includes('הוצאה') || msg.includes('הכנסה')) return openMainView('finance');
+        if (msg.includes('כושר') || msg.includes('אימון')) return openMainView('fitness');
+        if (msg.includes('זמני היום') || msg.includes('שחרית') || msg.includes('מנחה') || msg.includes('ערבית') || msg.includes('תורה') || msg.includes('גמרא') || msg.includes('משנה') || msg.includes('הלכה')) {
+          return openMainView(msg.includes('זמני היום') ? 'zmanim' : 'torah');
+        }
+        openMainView('reminders');
+      };
+
+      window.consumePendingForMeNotifRoute = function() {
+        try {
+          const raw = localStorage.getItem(PENDING_KEY);
+          if (!raw) return;
+          localStorage.removeItem(PENDING_KEY);
+          const p = JSON.parse(raw);
+          if (!p || (Date.now() - Number(p.ts || 0)) > 600000) return;
+          window.routeForMeNotificationDeepLink(p.title || '', p.body || '', p.extra || {}, true);
+        } catch (e) {}
+      };
+
+      window.cancelForMeReminderAlarm = function(rem) {
+        try {
+          const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+          if (!capNotif || typeof capNotif.cancel !== 'function' || !rem) return;
+          capNotif.cancel({ notifications: [{ id: getStableRemNotifId(rem) }] }).catch(() => {});
+        } catch (e) {}
+      };
+
+      window.scheduleForMeReminderAlarm = function(rem, showConfirm) {
+        try {
+          const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+          if (!capNotif || typeof capNotif.schedule !== 'function' || !rem) return;
+          if (!rem.enabled || (typeof state !== 'undefined' && (state.pushEnabled === false || state.pushRemindersEnabled === false))) {
+            window.cancelForMeReminderAlarm(rem);
+            return;
+          }
+          const target = computeNextReminderDate(rem);
+          if (!target) return;
+          window.ensureForMeNotifSetup(capNotif);
+          const nid = getStableRemNotifId(rem);
+          const run = () => {
+            capNotif.schedule({
+              notifications: [{
+                id: nid,
+                title: '⏰ תזכורת: ' + String(rem.title || ''),
+                body: String(rem.category || '') + ' (' + String(rem.time || '') + ')',
+                channelId: CHANNEL_ID,
+                actionTypeId: ACTION_TYPE_ID,
+                schedule: { at: target, allowWhileIdle: true },
+                extra: { view: 'reminders', reminderId: String(rem.id || '') }
+              }]
+            }).then(() => {
+              if (showConfirm && typeof showToast === 'function') {
+                showToast('התראה תוזמנה במכשיר ✓', 'תזכורת ל־' + String(rem.time || '') + ' (תפעל גם כשהאפליקציה סגורה)', 'success');
+              }
+            }).catch(() => {
+              if (showConfirm && typeof showToast === 'function') {
+                showToast('תזמון במכשיר נכשל', 'בדוק הרשאת התראות ותזכורות בהגדרות הטלפון.', 'warn');
+              }
+            });
+          };
+          if (typeof capNotif.cancel === 'function') {
+            capNotif.cancel({ notifications: [{ id: nid }] }).then(run).catch(run);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      };
+
+      function computeNextPersonalItemDate(item) {
+        if (!item || !item.time) return null;
+        const m = String(item.time).trim().match(/^(\d{1,2}):(\d{2})/);
+        if (!m) return null;
+        const hh = parseInt(m[1], 10);
+        const mm = parseInt(m[2], 10);
+        if (isNaN(hh) || isNaN(mm)) return null;
+        const rType = item.repeatType || 'once';
+        if (rType === 'once') {
+          if (!item.date) return null;
+          const dm = String(item.date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (!dm) return null;
+          let target = new Date(parseInt(dm[1], 10), parseInt(dm[2], 10) - 1, parseInt(dm[3], 10), hh, mm, 0, 0);
+          if (target.getTime() <= Date.now() + 2000) return null;
+          if (window.isWithinShabbatOrHolidayBlock && window.isWithinShabbatOrHolidayBlock(target)) {
+            target = window.shiftOutOfShabbatAndHolidayWindow(target);
+          }
+          return target;
+        }
+        const now = new Date();
+        for (let offset = 0; offset <= 14; offset++) {
+          const cand = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hh, mm, 0, 0);
+          if (cand.getTime() <= now.getTime() + 2000) continue;
+          const wd = cand.getDay();
+          if (rType === 'weekdays' && (wd === 5 || wd === 6)) continue;
+          if (rType === 'weekly' && wd !== Number(item.weekday || 0)) continue;
+          if (window.isWithinShabbatOrHolidayBlock && window.isWithinShabbatOrHolidayBlock(cand)) continue;
+          return cand;
+        }
+        return null;
+      }
+
+      window.cancelForMePersonalItemAlarm = function(item) {
+        try {
+          const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+          if (!capNotif || typeof capNotif.cancel !== 'function' || !item) return;
+          capNotif.cancel({ notifications: [{ id: getStableRemNotifId({ id: 'p_' + item.id }) }] }).catch(() => {});
+        } catch (e) {}
+      };
+
+      window.scheduleForMePersonalItemAlarm = function(item, showConfirm) {
+        try {
+          const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+          if (!capNotif || typeof capNotif.schedule !== 'function' || !item) return;
+          if (item.done || (typeof state !== 'undefined' && state.pushEnabled === false)) {
+            window.cancelForMePersonalItemAlarm(item);
+            return;
+          }
+          const target = computeNextPersonalItemDate(item);
+          if (!target) return;
+          window.ensureForMeNotifSetup(capNotif);
+          const nid = getStableRemNotifId({ id: 'p_' + item.id });
+          const run = () => {
+            capNotif.schedule({
+              notifications: [{
+                id: nid,
+                title: '⏰ תזכורת אישית: ' + String(item.title || ''),
+                body: String(item.when || ('לשעה ' + String(item.time || ''))),
+                channelId: CHANNEL_ID,
+                actionTypeId: ACTION_TYPE_ID,
+                schedule: { at: target, allowWhileIdle: true },
+                extra: { view: 'personal', personalId: String(item.id || '') }
+              }]
+            }).then(() => {
+              if (showConfirm && typeof showToast === 'function') {
+                const tStr = String(target.getHours()).padStart(2, '0') + ':' + String(target.getMinutes()).padStart(2, '0');
+                const dStr = target.toLocaleDateString('he-IL');
+                showToast('פוש תוזמן במכשיר ✓', `${dStr} בשעה ${tStr} (פועל גם כשהאפליקציה סגורה)`, 'success');
+              }
+            }).catch(() => {
+              if (showConfirm && typeof showToast === 'function') {
+                showToast('תזמון פוש נכשל', 'בדוק הרשאת התראות ותזכורות בהגדרות הטלפון.', 'warn');
+              }
+            });
+          };
+          if (typeof capNotif.cancel === 'function') {
+            capNotif.cancel({ notifications: [{ id: nid }] }).then(run).catch(run);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      };
+
+      window.syncAllForMeReminderAlarms = function() {
+        try {
+          if (typeof state === 'undefined') return;
+          if (Array.isArray(state.reminders)) state.reminders.forEach(r => window.scheduleForMeReminderAlarm(r, false));
+          if (Array.isArray(state.personalReminders)) state.personalReminders.forEach(p => window.scheduleForMePersonalItemAlarm(p, false));
+        } catch (e) {}
+      };
+
+      setTimeout(() => {
+        try {
+          const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+          if (capNotif) {
+            window.ensureForMeNotifSetup(capNotif);
+            window.syncAllForMeReminderAlarms();
+          }
+          if (!isBioLockedNow()) window.consumePendingForMeNotifRoute();
+        } catch (e) {}
+      }, 1500);
+    })();
+  </script>
+
+  <script>
+    // ===== Full Backup & One-Click Restore (Cloud + JSON File) =====
+    (function() {
+      const BACKUP_TS_KEY = 'for_me_last_manual_backup_ts_v1';
+      const AUTO_SNAP_KEY = 'for_me_auto_daily_snapshot_v1';
+
+      function updateBackupStatusLabel() {
+        const el = document.getElementById('backup-last-status');
+        if (!el) return;
+        const ts = parseInt(localStorage.getItem(BACKUP_TS_KEY) || '0', 10);
+        if (ts > 0) {
+          const d = new Date(ts);
+          el.textContent = '✓ גיבוי מלא אחרון: ' + d.toLocaleDateString('he-IL') + ' • ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' — מסונכרן לענן';
+        }
+      }
+
+      window.forMeCloudBackupNow = async function() {
+        try {
+          if (typeof pushToSheets === 'function') {
+            await pushToSheets(false);
+          }
+          localStorage.setItem(BACKUP_TS_KEY, String(Date.now()));
+          updateBackupStatusLabel();
+          if (typeof showToast === 'function') showToast('גיבוי מלא לענן הושלם ✓', 'כל הנתונים שלך שמורים ב־Google Sheets.', 'success');
+        } catch (e) {
+          if (typeof showToast === 'function') showToast('שגיאה בגיבוי לענן', 'בדוק חיבור אינטרנט או הורד קובץ גיבוי למכשיר.', 'warn');
+        }
+      };
+
+      window.forMeCloudRestoreAll = async function() {
+        try {
+          if (typeof pullFromSheets === 'function') {
+            await pullFromSheets();
+            if (typeof syncAllForMeReminderAlarms === 'function') syncAllForMeReminderAlarms();
+            if (typeof renderAll === 'function') renderAll();
+            updateBackupStatusLabel();
+            if (typeof showToast === 'function') showToast('שחזור מהענן הושלם ✓', 'כל הנתונים והתזכורות שוחזרו מהענן.', 'success');
+          }
+        } catch (e) {
+          if (typeof showToast === 'function') showToast('שגיאה בשחזור מהענן', 'נסה שוב או שחזר מקובץ גיבוי.', 'warn');
+        }
+      };
+
+      window.forMeExportBackupFile = function() {
+        try {
+          const now = new Date();
+          const dateTag = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+          const bundle = {
+            app: 'for-me-personal-torah',
+            version: '2.2.13',
+            exportedAt: now.toISOString(),
+            state: (typeof state !== 'undefined') ? state : {}
+          };
+          const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'for_me_backup_' + dateTag + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          localStorage.setItem(BACKUP_TS_KEY, String(Date.now()));
+          updateBackupStatusLabel();
+          if (typeof showToast === 'function') showToast('קובץ גיבוי הורד ✓', 'שמור את הקובץ ב־Google Drive או בטלפון לגיבוי מלא.', 'success');
+        } catch (e) {
+          if (typeof showToast === 'function') showToast('שגיאה ביצירת קובץ הגיבוי', 'נסה שוב.', 'warn');
+        }
+      };
+
+      window.forMeImportBackupFile = function(inputEl) {
+        try {
+          const file = inputEl && inputEl.files && inputEl.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function() {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              const restoredState = (parsed && parsed.state && typeof parsed.state === 'object') ? parsed.state : (parsed && typeof parsed === 'object' ? parsed : null);
+              if (!restoredState) throw new Error('invalid');
+              Object.keys(restoredState).forEach(k => { state[k] = restoredState[k]; });
+              if (typeof saveState === 'function') saveState(false);
+              if (typeof pushToSheets === 'function') pushToSheets(true);
+              if (typeof syncAllForMeReminderAlarms === 'function') syncAllForMeReminderAlarms();
+              if (typeof renderAll === 'function') renderAll();
+              localStorage.setItem(BACKUP_TS_KEY, String(Date.now()));
+              updateBackupStatusLabel();
+              if (typeof showToast === 'function') showToast('שחזור מלא מקובץ הושלם ✓', 'כל הנתונים, הלימוד והתזכורות שוחזרו בהצלחה!', 'success');
+            } catch (err) {
+              if (typeof showToast === 'function') showToast('קובץ לא תקין', 'בחר קובץ גיבוי (.json) שנשמר מהאפליקציה.', 'warn');
+            }
+            if (inputEl) inputEl.value = '';
+          };
+          reader.readAsText(file, 'utf-8');
+        } catch (e) {}
+      };
+
+      // Silent daily local snapshot inside localStorage
+      setTimeout(() => {
+        try {
+          updateBackupStatusLabel();
+          const today = new Date().toISOString().slice(0, 10);
+          const raw = localStorage.getItem(AUTO_SNAP_KEY);
+          const snap = raw ? JSON.parse(raw) : null;
+          if (!snap || snap.date !== today) {
+            if (typeof state !== 'undefined' && state) {
+              localStorage.setItem(AUTO_SNAP_KEY, JSON.stringify({ date: today, state }));
+            }
+          }
+        } catch (e) {}
+      }, 2500);
+    })();
+  </script>
 </body>
+
+  <script>
+    let _zmanimDataCache = null;
+    let _zmanimTickInterval = null;
+    const ZMANIM_CACHE_KEY = 'personal_jlm_zmanim_v1';
+
+    function formatCountdown(ms) {
+      if (ms <= 0) return 'עבר';
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    function fmtHm(iso) {
+      if (!iso) return '--:--';
+      const d = new Date(iso);
+      return isNaN(d) ? '--:--' : d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+
+    function buildZmanimList(times) {
+      if (!times) return [];
+      const sunset = times.sunset ? new Date(times.sunset) : null;
+      const candleIso = sunset ? new Date(sunset.getTime() - 20 * 60000).toISOString() : null;
+      const rtIso = sunset ? new Date(sunset.getTime() + 72 * 60000).toISOString() : null;
+      let chatzotNightIso = times.chatzotNight || null;
+      if (chatzotNightIso && sunset) {
+        const cnDate = new Date(chatzotNightIso);
+        if (!isNaN(cnDate) && cnDate.getTime() < sunset.getTime()) {
+          chatzotNightIso = new Date(cnDate.getTime() + 86400000).toISOString();
+        }
+      }
+      return [
+        { key: 'alot', label: 'עלות השחר', iso: times.alotHaShachar },
+        { key: 'sunrise', label: 'נץ החמה', iso: times.sunrise },
+        { key: 'szks_mga', label: 'סוזק"ש מג"א', iso: times.sofZmanShmaMGA },
+        { key: 'szks_gra', label: 'סוזק"ש גר"א', iso: times.sofZmanShma },
+        { key: 'szt_mga', label: 'ברכות ק"ש מג"א', iso: times.sofZmanTfillaMGA },
+        { key: 'szt_gra', label: 'ברכות ק"ש גר"א', iso: times.sofZmanTfilla },
+        { key: 'chatzot', label: 'חצות היום', iso: times.chatzot },
+        { key: 'mincha', label: 'מנחה גדולה', iso: times.minchaGedola },
+        { key: 'candles', label: '🕯️ הדלקת נרות', iso: candleIso },
+        { key: 'sunset', label: 'שקיעה', iso: times.sunset },
+        { key: 'tzeit', label: 'צאת הכוכבים', iso: times.tzeit85deg || times.tzeit72min },
+        { key: 'rt', label: '🌙 צאת שבת ר"ת (72 דק׳)', iso: rtIso },
+        { key: 'chatzot_n', label: 'חצות הלילה', iso: chatzotNightIso }
+      ].filter(x => x.iso);
+    }
+
+    function renderZmanimGrid() {
+      const body = document.getElementById('zmanim-grid-body');
+      const shRow = document.getElementById('zmanim-shabbat-row');
+      const homePill = document.getElementById('home-zmanim-next-pill');
+      if (!_zmanimDataCache) return;
+      const list = buildZmanimList(_zmanimDataCache);
+      const now = Date.now();
+      const dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
+      const dayEnd = dayStart.getTime() + 86400000;
+
+      let nextZ = null;
+      list.forEach(z => {
+        const t = new Date(z.iso).getTime();
+        if (!nextZ && t > now) nextZ = z;
+      });
+      if (homePill) {
+        homePill.textContent = nextZ
+          ? `הבא: ${nextZ.label} • ${fmtHm(nextZ.iso)} (בעוד ${formatCountdown(new Date(nextZ.iso).getTime() - now)})`
+          : 'כל הזמנים להיום עברו • לחץ לפתיחה';
+      }
+      if (!body) return;
+      body.innerHTML = list.map(z => {
+        const t = new Date(z.iso).getTime();
+        const diff = t - now;
+        const pct = Math.max(0, Math.min(100, ((now - dayStart.getTime()) / Math.max(1, t - dayStart.getTime())) * 100));
+        const isPast = diff <= 0;
+        const isNext = nextZ && nextZ.key === z.key;
+        return `<div class="rounded-2xl border p-3 ${isNext ? 'bg-amber-50 border-amber-400 shadow-sm' : (isPast ? 'bg-stone-50 border-stone-200 opacity-75' : 'bg-white border-stone-200')}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-xs text-slate-800">${escapeHtml(z.label)}</span>
+            <span class="font-mono font-extrabold text-sm ${isNext ? 'text-amber-800' : 'text-indigo-950'}">${fmtHm(z.iso)}</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-stone-200 overflow-hidden mt-2">
+            <div class="h-full rounded-full ${isPast ? 'bg-emerald-500' : (isNext ? 'bg-amber-500' : 'bg-indigo-500')}" style="width:${isPast ? 100 : Math.round(pct)}%"></div>
+          </div>
+          <div class="text-[11px] mt-1 font-semibold ${isPast ? 'text-emerald-700' : (isNext ? 'text-amber-800' : 'text-slate-500')}">
+            ${isPast ? '✓ עבר' : `עוד ${formatCountdown(diff)}`}
+          </div>
+        </div>`;
+      }).join('');
+      if (shRow) {
+        const c = list.find(x => x.key === 'candles');
+        const tz = list.find(x => x.key === 'tzeit');
+        const rt = list.find(x => x.key === 'rt');
+        shRow.innerHTML = [
+          c ? `<span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300">🕯️ הדלקת נרות: ${fmtHm(c.iso)}</span>` : '',
+          tz ? `<span class="px-2.5 py-1 rounded-full bg-indigo-100 border border-indigo-200">✨ צאת (רגיל): ${fmtHm(tz.iso)}</span>` : '',
+          rt ? `<span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300">🌙 צאת (ר"ת): ${fmtHm(rt.iso)}</span>` : ''
+        ].filter(Boolean).join('');
+      }
+    }
+
+    async function loadJerusalemZmanim(force = false) {
+      const badge = document.getElementById('zmanim-status-badge');
+      const todayKey = new Date().toISOString().slice(0, 10);
+      if (!force) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(ZMANIM_CACHE_KEY) || 'null');
+          if (cached && cached.date === todayKey && cached.times) {
+            _zmanimDataCache = cached.times;
+            if (badge) badge.textContent = 'מעודכן (מטמון)';
+            renderZmanimGrid();
+            return;
+          }
+        } catch (e) {}
+      }
+      if (badge) badge.textContent = 'טוען...';
+      try {
+        const res = await fetch('https://www.hebcal.com/zmanim?cfg=json&geonameid=281184&sec=1');
+        const data = await res.json();
+        if (data && data.times) {
+          _zmanimDataCache = data.times;
+          try { localStorage.setItem(ZMANIM_CACHE_KEY, JSON.stringify({ date: todayKey, times: data.times })); } catch (e) {}
+          if (badge) badge.textContent = 'חי • ירושלים';
+          renderZmanimGrid();
+        }
+      } catch (e) {
+        if (badge) badge.textContent = 'לא זמין אופליין';
+      }
+    }
+
+    function isQuietHoursNow() {
+      try {
+        const q = state && state.quietHours;
+        if (!q || !q.enabled || !q.start || !q.end) return false;
+        const now = new Date();
+        const cur = now.getHours() * 60 + now.getMinutes();
+        const [sh, sm] = q.start.split(':').map(Number);
+        const [eh, em] = q.end.split(':').map(Number);
+        const s = sh * 60 + sm, e = eh * 60 + em;
+        return s <= e ? (cur >= s && cur <= e) : (cur >= s || cur <= e);
+      } catch (err) { return false; }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load saved Quiet Hours & Birthday UI
+      const syncExtSettingsUi = () => {
+        if (!state) return;
+        const q = state.quietHours || { enabled: false, start: '00:30', end: '06:30', vibrate: true };
+        const qEn = document.getElementById('setting-quiet-enabled');
+        const qSt = document.getElementById('setting-quiet-start');
+        const qEnT = document.getElementById('setting-quiet-end');
+        const vEl = document.getElementById('setting-vibrate');
+        if (qEn) qEn.checked = !!q.enabled;
+        if (qSt) qSt.value = q.start || '00:30';
+        if (qEnT) qEnT.value = q.end || '06:30';
+        if (vEl) vEl.checked = q.vibrate !== false;
+      };
+      setTimeout(syncExtSettingsUi, 200);
+
+      ['setting-quiet-enabled', 'setting-quiet-start', 'setting-quiet-end', 'setting-vibrate'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', () => {
+          state.quietHours = {
+            enabled: !!document.getElementById('setting-quiet-enabled')?.checked,
+            start: document.getElementById('setting-quiet-start')?.value || '00:30',
+            end: document.getElementById('setting-quiet-end')?.value || '06:30',
+            vibrate: !!document.getElementById('setting-vibrate')?.checked
+          };
+          saveState();
+          showToast('הגדרות התראות', 'שעות שקט והעדפות רטט נשמרו.', 'success');
+        });
+      });
+
+      document.getElementById('btn-test-sound-vibrate')?.addEventListener('click', () => {
+        try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+        try {
+          if (typeof playChime === 'function') playChime();
+          else if (window.AudioContext || window.webkitAudioContext) {
+            const ac = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ac.createOscillator();
+            osc.frequency.value = 660;
+            osc.connect(ac.destination);
+            osc.start();
+            setTimeout(() => osc.stop(), 180);
+          }
+        } catch (e) {}
+        showToast('בדיקת התראה', 'צליל ורטט הופעלו.', 'info');
+      });
+
+      document.getElementById('btn-refresh-zmanim')?.addEventListener('click', () => {
+        loadJerusalemZmanim(true);
+      });
+
+      document.addEventListener('click', (e) => {
+        const zBtn = e.target.closest('[data-open-module="zmanim"]');
+        if (zBtn) {
+          loadJerusalemZmanim(false);
+        }
+      });
+
+      loadJerusalemZmanim(false);
+      if (_zmanimTickInterval) clearInterval(_zmanimTickInterval);
+      _zmanimTickInterval = setInterval(renderZmanimGrid, 1000);
+    });
+  </script>
 </html>
