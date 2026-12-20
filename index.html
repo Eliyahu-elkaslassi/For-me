@@ -287,7 +287,7 @@
       .triple-chevrons svg { animation: none; opacity: 0.85; }
     }
 
-    /* v2.2.14: Safe-area insets for Android 15/16 (targetSdk 36) Edge-to-Edge */
+    /* v2.2.15: Safe-area insets for Android 15/16 (targetSdk 36) Edge-to-Edge */
     #main-app-header {
       padding-top: max(env(safe-area-inset-top, 0px), 0px);
     }
@@ -434,7 +434,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.14</span>
+        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.15</span>
       </div>
     </div>
   </header>
@@ -573,7 +573,19 @@
           </div>
           <div>
             <div class="font-bold text-sm sm:text-base text-slate-800">תזכורות ואישי</div>
-            <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">התראות, משימות וכושר</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">התראות ומשימות אישיות</div>
+          </div>
+        </button>
+
+        <!-- כושר אישי (חלון נפרד) -->
+        <button type="button" data-open-module="fitness" class="group relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-blue-50/40 border border-indigo-200/80 hover:border-indigo-400 rounded-3xl p-4 sm:p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center justify-between min-h-[168px] sm:min-h-[184px]">
+          <span id="home-badge-fitness" class="text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100/90 text-indigo-900 border border-indigo-200">אימונים</span>
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-700 to-slate-900 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <i data-lucide="activity" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <div class="font-bold text-sm sm:text-base text-slate-800">כושר אישי</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">מתח ליום וגרף התקדמות</div>
           </div>
         </button>
 
@@ -715,9 +727,9 @@
     <section id="view-personal-hub" class="main-view hidden space-y-5">
       <div class="banner-stripes-anim bg-gradient-to-l from-sky-950 via-slate-900 to-cyan-950 text-white rounded-3xl p-5 shadow-md">
         <h2 class="font-serif-he text-2xl font-bold text-amber-50">תזכורות ואישי</h2>
-        <p class="text-xs text-sky-200 mt-1">תזכורות פוש, משימות אישיות וכושר אישי</p>
+        <p class="text-xs text-sky-200 mt-1">תזכורות פוש ומשימות אישיות</p>
       </div>
-      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+      <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
         <button type="button" data-open-module="reminders" class="group bg-gradient-to-br from-sky-50 via-white to-sky-50/40 border border-sky-200 hover:border-sky-400 rounded-3xl p-4 shadow-sm hover:shadow-lg transition flex flex-col items-center text-center justify-between min-h-[160px]">
           <span id="hub-badge-reminders" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">0 פעילות</span>
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 text-white flex items-center justify-center shadow-md"><i data-lucide="bell-ring" class="w-6 h-6"></i></div>
@@ -728,11 +740,7 @@
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-600 to-blue-800 text-white flex items-center justify-center shadow-md"><i data-lucide="list-todo" class="w-6 h-6"></i></div>
           <div><div class="font-bold text-sm text-slate-800">תזכורות אישיות</div><div class="text-[11px] text-slate-500 mt-0.5">משימות ופתקים אישיים</div></div>
         </button>
-        <button type="button" data-open-module="fitness" class="col-span-2 lg:col-span-1 group bg-gradient-to-br from-indigo-50 via-white to-blue-50/40 border border-indigo-200 hover:border-indigo-400 rounded-3xl p-4 shadow-sm hover:shadow-lg transition flex flex-col items-center text-center justify-between min-h-[160px]">
-          <span id="hub-badge-fitness" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border border-indigo-200">0 אימונים</span>
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-700 to-slate-900 text-white flex items-center justify-center shadow-md"><i data-lucide="activity" class="w-6 h-6"></i></div>
-          <div><div class="font-bold text-sm text-slate-800">כושר אישי</div><div class="text-[11px] text-slate-500 mt-0.5">מתח ליום וגרף התקדמות</div></div>
-        </button>
+
       </div>
     </section>
 
@@ -1349,6 +1357,21 @@
           </div>
         </details>
 
+        <details class="group bg-white border border-indigo-200 rounded-2xl p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-sm text-indigo-950">
+            <span>התנהגות כפתור חזור ביציאה מהאפליקציה</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-indigo-500 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="pt-3 mt-3 border-t border-indigo-100 space-y-2 text-xs sm:text-sm">
+            <label class="block text-xs font-medium text-slate-600 mb-1">כשלוחצים על חזור מתוך המסך הראשי:</label>
+            <select id="setting-back-exit-mode" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-medium">
+              <option value="double">לחיצה כפולה ליציאה (מומלץ — "לחץ שוב לצאת")</option>
+              <option value="confirm">הצג הודעת אישור ("האם לצאת מהאפליקציה?")</option>
+              <option value="immediate">יציאה מיידית בלחיצה אחת</option>
+            </select>
+          </div>
+        </details>
+
         <details class="group bg-white border border-stone-200 rounded-2xl p-4">
           <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-sm text-slate-800">
             <span>שעות שקט, צליל ורטט להתראות</span>
@@ -1388,9 +1411,9 @@
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 text-[11px] text-slate-700">
               <div class="font-bold text-slate-900">היסטוריית גרסאות</div>
-              <div><b>v2.2.14</b> — שעות שקט הוגדרו מ־00:30 בלילה; הוסרו יום הולדת עברי ולימוד יומי (Sefaria).</div>
-              <div><b>v2.2.14</b> — זמני היום המלאים לירושלים (13 זמנים + ספירה לאחור + הערה הלכתית), שעות שקט ורטט והיסטוריית גרסאות.</div>
-              <div><b>v2.2.14</b> — סינון לחיץ ושורת סיכום חיה בכל 9 הגרפים באפליקציה.</div>
+              <div><b>v2.2.15</b> — שעות שקט הוגדרו מ־00:30 בלילה; הוסרו יום הולדת עברי ולימוד יומי (Sefaria).</div>
+              <div><b>v2.2.15</b> — זמני היום המלאים לירושלים (13 זמנים + ספירה לאחור + הערה הלכתית), שעות שקט ורטט והיסטוריית גרסאות.</div>
+              <div><b>v2.2.15</b> — סינון לחיץ ושורת סיכום חיה בכל 9 הגרפים באפליקציה.</div>
               <div><b>v2.2.6</b> — סינון פריט בודד בגרף סדר יום (פירוט במניין / ביחיד לתפילת שחרית).</div>
               <div><b>v2.2.5</b> — סגירה מלאה ביציאה (עצירת טיימרים + Capacitor App.exitApp).</div>
               <div><b>v2.2.4</b> — חיבור מלא של התראות פוש OneSignal v16 ב־GitHub Pages ובטלפון.</div>
@@ -1432,6 +1455,34 @@
           <button id="btn-test-push" type="button" class="px-3.5 py-2 rounded-lg border border-stone-300 bg-white text-sm font-medium">שלח בדיקה</button>
         </div>
       </div>
+      <div id="for-me-notif-wizard-card" class="bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-indigo-400/30 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="font-serif-he text-base sm:text-lg font-bold text-amber-100">🛡️ הפעלת התראות חיות במכשיר (חובה)</h3>
+            <p class="text-[11px] sm:text-xs text-indigo-200 mt-0.5 leading-relaxed">השלמת השלבים מבטיחה שהתראות יקפצו על המסך בזמן גם כשהאפליקציה סגורה לגמרי.</p>
+          </div>
+          <span id="fm-wizard-status-pill" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 whitespace-nowrap shrink-0">בדיקה...</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+          <div class="bg-white/10 rounded-2xl px-3 py-2.5 border border-white/15">
+            <div class="font-bold text-amber-200">1. הרשאת התראות</div>
+            <div id="fm-wiz-perm-text" class="text-indigo-100 mt-0.5">לחץ למטה לאישור</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl px-3 py-2.5 border border-white/15">
+            <div class="font-bold text-amber-200">2. ללא הגבלת סוללה</div>
+            <div class="text-indigo-100 mt-0.5">הגדרות ← אפליקציות ← סוללה ← <b>ללא הגבלה</b></div>
+          </div>
+          <div class="bg-white/10 rounded-2xl px-3 py-2.5 border border-white/15">
+            <div class="font-bold text-amber-200">3. תזכורות והתראות מסך</div>
+            <div class="text-indigo-100 mt-0.5">אפשר <b>התראות מוקפצות</b> + שבת/חג שקט אוטומטי</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" id="btn-fm-wiz-enable" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold transition shadow-sm">🔔 אשר והפעל התראות עכשיו</button>
+          <button type="button" id="btn-fm-wiz-test" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow-sm">🧪 שלח התראת בדיקה למסך</button>
+        </div>
+      </div>
+
       <div id="reminders-list" class="space-y-3"></div>
     </section>
 
@@ -2249,7 +2300,7 @@
     </div>
   </div>
 
-  <!-- ==================== UNIFIED ADD MODALS (v2.2.14) ==================== -->
+  <!-- ==================== UNIFIED ADD MODALS (v2.2.15) ==================== -->
   <div id="modal-finance-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-indigo-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -2564,7 +2615,7 @@
     </div>
   </div>
 
-  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.14) ==================== -->
+  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.15) ==================== -->
   <div id="app-fabs-layer">
     <button type="button" id="btn-maaser-fab" data-fab-view="maaser" title="הוסף פעולת מעשר" aria-label="הוסף פעולת מעשר" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
     <button type="button" id="btn-debts-fab" data-fab-view="debts" title="הוסף חוב חדש" aria-label="הוסף חוב חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
@@ -2583,7 +2634,7 @@
     <button type="button" id="btn-repairs-fab" data-fab-view="repairs" title="הוסף תיקון חדש" aria-label="הוסף תיקון חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
   </div>
 
-  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.14) ==================== -->
+  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.15) ==================== -->
   <div id="modal-personal-ai" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-indigo-200 overflow-hidden flex flex-col max-h-[88vh]">
       <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-purple-950 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
@@ -2723,15 +2774,16 @@
 
   <div id="modal-reminder" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
-      <div class="flex items-center justify-between"><h3 class="font-serif-he text-xl font-bold">הוספת תזכורת פוש</h3><button type="button" data-close-modal="modal-reminder" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+      <div class="flex items-center justify-between"><h3 id="modal-reminder-title" class="font-serif-he text-xl font-bold">הוספת תזכורת פוש</h3><button type="button" data-close-modal="modal-reminder" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button></div>
       <form id="form-add-reminder" class="space-y-3">
+        <input type="hidden" id="input-rem-edit-id" value="" />
         <input type="text" id="input-rem-title" required placeholder="כותרת התזכורת" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
         <div class="grid grid-cols-2 gap-2">
           <input type="time" id="input-rem-time" required value="08:00" class="px-3 py-2 rounded-lg border border-stone-300 text-sm" />
           <select id="input-rem-cat" class="px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white"><option value="סדר בוקר">סדר בוקר</option><option value="הלכה">הלכה</option><option value="תנ&quot;ך">תנ"ך</option><option value="גמרא">גמרא</option><option value="משניות">משניות</option><option value="כללי">כללי</option></select>
         </div>
         <select id="input-rem-freq" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white"><option value="כל יום">כל יום</option><option value="ימי חול (א'-ה')">ימי חול (א'-ה')</option><option value="ערב שבת ושבת">ערב שבת ושבת</option></select>
-        <div class="flex justify-end gap-2"><button type="button" data-close-modal="modal-reminder" class="px-4 py-2 rounded-lg border text-sm">ביטול</button><button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm">צור תזכורת</button></div>
+        <div class="flex justify-end gap-2"><button type="button" data-close-modal="modal-reminder" class="px-4 py-2 rounded-lg border text-sm">ביטול</button><button type="submit" id="btn-submit-reminder" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold">צור תזכורת</button></div>
       </form>
     </div>
   </div>
@@ -3622,7 +3674,7 @@ function jsonOut(obj) {
     }
 
 
-    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.14) ====================
+    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.15) ====================
     function normalizeHeForAi(s) {
       return String(s || '')
         .toLowerCase()
@@ -4740,7 +4792,7 @@ function jsonOut(obj) {
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.2.14';
+    const APP_VERSION = 'v2.2.15';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -5428,7 +5480,7 @@ function jsonOut(obj) {
 
     function renderReminders() {
       const list = document.getElementById('reminders-list');
-      list.innerHTML = state.reminders.length === 0 ? '<div class="bg-white border rounded-2xl p-6 text-center text-slate-500 text-sm">אין תזכורות.</div>' : state.reminders.map(r => `<div class="bg-white border rounded-2xl p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><span class="text-lg font-bold bg-stone-100 px-3 py-1 rounded-xl font-mono">${escapeHtml(r.time)}</span><div><div class="font-semibold">${escapeHtml(r.title)}</div><div class="text-xs text-slate-500">${escapeHtml(r.category)} • ${escapeHtml(r.freq)}</div></div></div><div class="flex items-center gap-3"><button type="button" data-action="toggle-reminder" data-id="${r.id}" class="relative inline-flex h-6 w-11 items-center rounded-full transition ${r.enabled ? 'bg-emerald-600' : 'bg-stone-300'}"><span class="inline-block h-4 w-4 transform rounded-full bg-white transition ${r.enabled ? '-translate-x-6' : '-translate-x-1'}"></span></button><button type="button" data-action="delete-reminder" data-id="${r.id}" class="text-rose-600 text-xs">מחק</button></div></div>`).join('');
+      list.innerHTML = state.reminders.length === 0 ? '<div class="bg-white border rounded-2xl p-6 text-center text-slate-500 text-sm">אין תזכורות.</div>' : state.reminders.map(r => `<div class="bg-white border rounded-2xl p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><span class="text-lg font-bold bg-stone-100 px-3 py-1 rounded-xl font-mono">${escapeHtml(r.time)}</span><div><div class="font-semibold">${escapeHtml(r.title)}</div><div class="text-xs text-slate-500">${escapeHtml(r.category)} • ${escapeHtml(r.freq)}</div></div></div><div class="flex items-center gap-2.5"><button type="button" data-action="toggle-reminder" data-id="${r.id}" class="relative inline-flex h-6 w-11 items-center rounded-full transition ${r.enabled ? 'bg-emerald-600' : 'bg-stone-300'}"><span class="inline-block h-4 w-4 transform rounded-full bg-white transition ${r.enabled ? '-translate-x-6' : '-translate-x-1'}"></span></button><button type="button" data-action="edit-reminder" data-id="${r.id}" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold">ערוך</button><button type="button" data-action="delete-reminder" data-id="${r.id}" class="text-rose-600 text-xs font-semibold">מחק</button></div></div>`).join('');
       const badge = document.getElementById('push-status-badge'), desc = document.getElementById('push-status-desc'), btnReq = document.getElementById('btn-request-push');
       if (!('Notification' in window)) { badge.textContent = 'התראות פנימיות פעילות'; btnReq.classList.add('hidden'); }
       else if (Notification.permission === 'granted') { badge.textContent = 'מאושר ופעיל'; desc.textContent = 'התראות פוש מאושרות.'; btnReq.classList.add('hidden'); }
@@ -7422,14 +7474,48 @@ function jsonOut(obj) {
       bindPushToggle('setting-push-vibrate', 'pushVibrateEnabled', 'רטט בהתראה');
       document.getElementById('form-add-reminder').addEventListener('submit', (e) => {
         e.preventDefault();
-        const _newRem = { id: 'r_' + Date.now(), title: document.getElementById('input-rem-title').value.trim(), time: document.getElementById('input-rem-time').value, category: document.getElementById('input-rem-cat').value, freq: document.getElementById('input-rem-freq').value, enabled: true };
-        state.reminders.push(_newRem);
-        scheduleForMeReminderAlarm(_newRem, true);
+        const editId = (document.getElementById('input-rem-edit-id')?.value || '').trim();
+        const title = document.getElementById('input-rem-title').value.trim();
+        const time = document.getElementById('input-rem-time').value;
+        const category = document.getElementById('input-rem-cat').value;
+        const freq = document.getElementById('input-rem-freq').value;
+        if (editId) {
+          const existing = state.reminders.find(x => x.id === editId);
+          if (existing) {
+            existing.title = title;
+            existing.time = time;
+            existing.category = category;
+            existing.freq = freq;
+            if (typeof cancelForMeReminderAlarm === 'function') cancelForMeReminderAlarm(existing);
+            if (existing.enabled && typeof scheduleForMeReminderAlarm === 'function') scheduleForMeReminderAlarm(existing, true);
+            showToast('התזכורת עודכנה ✓', `${title} • ${time}`, 'success');
+          }
+        } else {
+          const _newRem = { id: 'r_' + Date.now(), title, time, category, freq, enabled: true };
+          state.reminders.push(_newRem);
+          scheduleForMeReminderAlarm(_newRem, true);
+        }
+        if (document.getElementById('input-rem-edit-id')) document.getElementById('input-rem-edit-id').value = '';
+        const mt = document.getElementById('modal-reminder-title'); if (mt) mt.textContent = 'הוספת תזכורת פוש';
+        const bs = document.getElementById('btn-submit-reminder'); if (bs) bs.textContent = 'צור תזכורת';
         e.target.reset(); closeModal('modal-reminder'); renderAll();
       });
       document.getElementById('reminders-list').addEventListener('click', (e) => {
         const b = e.target.closest('button[data-action]'); if (!b) return;
         if (b.dataset.action === 'toggle-reminder') { const r = state.reminders.find(x => x.id === b.dataset.id); if (r) { r.enabled = !r.enabled; if (r.enabled) scheduleForMeReminderAlarm(r, true); else cancelForMeReminderAlarm(r); renderAll(); } }
+        if (b.dataset.action === 'edit-reminder') {
+          const r = state.reminders.find(x => x.id === b.dataset.id);
+          if (r) {
+            if (document.getElementById('input-rem-edit-id')) document.getElementById('input-rem-edit-id').value = r.id;
+            document.getElementById('input-rem-title').value = r.title || '';
+            document.getElementById('input-rem-time').value = r.time || '08:00';
+            document.getElementById('input-rem-cat').value = r.category || 'כללי';
+            document.getElementById('input-rem-freq').value = r.freq || 'כל יום';
+            const mt = document.getElementById('modal-reminder-title'); if (mt) mt.textContent = 'עריכת תזכורת פוש';
+            const bs = document.getElementById('btn-submit-reminder'); if (bs) bs.textContent = 'שמור שינויים';
+            openModal('modal-reminder');
+          }
+        }
         if (b.dataset.action === 'delete-reminder') { const _delR = state.reminders.find(x => x.id === b.dataset.id); if (_delR) cancelForMeReminderAlarm(_delR); state.reminders = state.reminders.filter(x => x.id !== b.dataset.id); renderAll(); }
       });
 
@@ -8068,7 +8154,7 @@ function jsonOut(obj) {
       });
 
       // Repairs
-      // Unified Floating Green + FABs (v2.2.14)
+      // Unified Floating Green + FABs (v2.2.15)
       document.getElementById('btn-finance-fab')?.addEventListener('click', () => {
         const fcPanel = document.getElementById('fin-panel-forecast');
         if (fcPanel && !fcPanel.classList.contains('hidden')) {
@@ -8115,9 +8201,15 @@ function jsonOut(obj) {
         openModal('modal-personal-add');
       });
       document.getElementById('btn-reminders-fab')?.addEventListener('click', () => {
+        if (document.getElementById('input-rem-edit-id')) document.getElementById('input-rem-edit-id').value = '';
+        const mt = document.getElementById('modal-reminder-title'); if (mt) mt.textContent = 'הוספת תזכורת פוש';
+        const bs = document.getElementById('btn-submit-reminder'); if (bs) bs.textContent = 'צור תזכורת';
+        document.getElementById('form-add-reminder')?.reset();
+        const _rt = document.getElementById('input-rem-time');
+        if (_rt) { const _n = new Date(Date.now() + 2 * 60000); _rt.value = String(_n.getHours()).padStart(2,'0') + ':' + String(_n.getMinutes()).padStart(2,'0'); }
         openModal('modal-reminder');
       });
-      // Personal AI Assistant handlers (v2.2.14)
+      // Personal AI Assistant handlers (v2.2.15)
       document.getElementById('btn-header-ai')?.addEventListener('click', () => {
         openModal('modal-personal-ai');
         setTimeout(() => document.getElementById('ai-chat-input')?.focus(), 100);
@@ -8641,7 +8733,7 @@ function jsonOut(obj) {
       document.addEventListener('touchstart', armBackGuard, { once: true, passive: true });
       document.addEventListener('keydown', armBackGuard, { once: true, passive: true });
 
-      // v2.2.14: Unified back handler for browser popstate + Capacitor Android backButton
+      // v2.2.15: Unified back handler for browser popstate + Capacitor Android backButton
       window.handleForMeBackPress = function(fromNativeCap) {
         isHandlingPopState = true;
         try {
@@ -8651,6 +8743,8 @@ function jsonOut(obj) {
             if (!fromNativeCap) { try { history.pushState({ guard: true, view: state.activeView, torahTab: state.torahTab }, ''); } catch (e) {} }
             return true;
           }
+          const visSection = document.querySelector('.main-view:not(.hidden)');
+          const visView = visSection ? visSection.id.replace(/^view-/, '') : (state.activeView || 'home');
           if (navStack.length > 0) {
             const target = navStack.pop();
             if (target.view === 'torah') {
@@ -8666,28 +8760,65 @@ function jsonOut(obj) {
             if (!fromNativeCap) { try { history.pushState({ guard: true, view: state.activeView, torahTab: state.torahTab }, ''); } catch (e) {} }
             return true;
           }
-          if (state.activeView === 'torah' && state.torahTab === 'book-view') {
+          if (visView === 'torah' && state.torahTab === 'book-view') {
             switchTorahTab('books', true);
             if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'torah', torahTab: 'books' }, ''); } catch (e) {} }
             return true;
           }
-          if (state.activeView === 'torah' && state.torahTab && state.torahTab !== 'selector') {
+          if (visView === 'torah' && state.torahTab && state.torahTab !== 'selector') {
             switchTorahTab('selector', true);
             if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'torah', torahTab: 'selector' }, ''); } catch (e) {} }
             return true;
           }
-          if (state.activeView && state.activeView !== 'home') {
+          if (visView !== 'home') {
             openMainView('home', true);
             if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {} }
             return true;
           }
-          // On home screen: exit cleanly on single Back (or stop background)
-          exitAppImmediately();
-          return false;
+          // On home screen: apply user's backExitMode preference
+          const exitMode = (state && state.backExitMode) || localStorage.getItem('for_me_back_exit_mode_v1') || 'double';
+          if (exitMode === 'immediate') {
+            exitAppImmediately();
+            return false;
+          }
+          if (exitMode === 'confirm') {
+            openModal('modal-confirm-exit');
+            if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {} }
+            return true;
+          }
+          const now = Date.now();
+          if (now - lastBackExitTime < 2500) {
+            lastBackExitTime = 0;
+            exitAppImmediately();
+            return false;
+          }
+          lastBackExitTime = now;
+          if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {} }
+          showToast('יציאה מהאפליקציה', 'לחץ שוב על חזור כדי לצאת מהאפליקציה.', 'info');
+          return true;
         } finally {
           isHandlingPopState = false;
         }
       };
+
+      // Bind Exit mode setting & Confirm Exit button
+      document.addEventListener('DOMContentLoaded', () => {
+        const selExit = document.getElementById('setting-back-exit-mode');
+        if (selExit) {
+          selExit.value = (state && state.backExitMode) || localStorage.getItem('for_me_back_exit_mode_v1') || 'double';
+          selExit.addEventListener('change', () => {
+            const val = selExit.value || 'double';
+            state.backExitMode = val;
+            try { localStorage.setItem('for_me_back_exit_mode_v1', val); } catch (e) {}
+            saveState();
+            showToast('הגדרת יציאה נשמרה', val === 'confirm' ? 'יופיע חלון אישור לפני יציאה.' : val === 'immediate' ? 'יציאה מיידית בלחיצה אחת.' : 'תידרש לחיצה כפולה ליציאה.', 'success');
+          });
+        }
+        document.getElementById('btn-confirm-exit-yes')?.addEventListener('click', () => {
+          closeModal('modal-confirm-exit');
+          exitAppImmediately();
+        });
+      });
 
       window.addEventListener('popstate', () => window.handleForMeBackPress(false));
 
@@ -8958,34 +9089,22 @@ function jsonOut(obj) {
               }
             });
           };
-          const runWithPerm = () => {
+          const runSafe = () => {
             if (typeof capNotif.checkPermissions === 'function' && typeof capNotif.requestPermissions === 'function') {
               capNotif.checkPermissions().then(st => {
                 if (st && st.display !== 'granted') {
-                  return capNotif.requestPermissions().then(runWithPerm).catch(runWithPerm);
+                  return capNotif.requestPermissions().then(() => run()).catch(() => run());
                 }
                 return run();
-              }).catch(run);
+              }).catch(() => run());
             } else {
               run();
             }
           };
-          const runP = () => {
-            if (typeof capNotif.checkPermissions === 'function' && typeof capNotif.requestPermissions === 'function') {
-              capNotif.checkPermissions().then(st => {
-                if (st && st.display !== 'granted') {
-                  return capNotif.requestPermissions().then(doSchedule).catch(doSchedule);
-                }
-                return doSchedule();
-              }).catch(doSchedule);
-            } else {
-              doSchedule();
-            }
-          };
           if (typeof capNotif.cancel === 'function') {
-            capNotif.cancel({ notifications: [{ id: nid }] }).then(runP).catch(runP);
+            capNotif.cancel({ notifications: [{ id: nid }] }).then(runSafe).catch(runSafe);
           } else {
-            runP();
+            runSafe();
           }
         } catch (e) {}
       };
@@ -9210,6 +9329,94 @@ function jsonOut(obj) {
           }
         } catch (e) {}
       }, 2500);
+    })();
+  </script>
+  <div id="modal-confirm-exit" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl border border-indigo-100 text-center space-y-4">
+      <h3 class="font-serif-he text-lg font-bold text-slate-900">לצאת מהאפליקציה?</h3>
+      <p class="text-xs text-slate-600">התזכורות המתוזמנות ימשיכו לפעול כרגיל במכשיר.</p>
+      <div class="flex gap-2 justify-center">
+        <button type="button" data-close-modal="modal-confirm-exit" class="flex-1 px-4 py-2 rounded-xl border border-stone-300 text-sm font-semibold text-slate-700">ביטול</button>
+        <button type="button" id="btn-confirm-exit-yes" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">כן, צא</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      async function refreshWizStatus() {
+        const pill = document.getElementById('fm-wizard-status-pill');
+        const txt = document.getElementById('fm-wiz-perm-text');
+        const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+        if (capNotif && typeof capNotif.checkPermissions === 'function') {
+          try {
+            const st = await capNotif.checkPermissions();
+            if (st && st.display === 'granted') {
+              if (pill) { pill.textContent = 'פעיל במכשיר ✓'; pill.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-400 text-slate-950 whitespace-nowrap shrink-0'; }
+              if (txt) txt.textContent = 'הרשאה מאושרת ✓ (AlarmManager פעיל)';
+            } else {
+              if (pill) { pill.textContent = 'ממתין לאישור'; pill.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 whitespace-nowrap shrink-0'; }
+              if (txt) txt.textContent = 'נדרש אישור התראות — לחץ למטה';
+            }
+          } catch (e) {}
+        } else if ('Notification' in window) {
+          if (Notification.permission === 'granted') {
+            if (pill) { pill.textContent = 'פעיל בדפדפן ✓'; pill.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-400 text-slate-950 whitespace-nowrap shrink-0'; }
+            if (txt) txt.textContent = 'מאושר בדפדפן ✓';
+          } else {
+            if (pill) { pill.textContent = 'ממתין לאישור'; pill.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 whitespace-nowrap shrink-0'; }
+            if (txt) txt.textContent = 'לחץ על אשר התראות';
+          }
+        }
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(refreshWizStatus, 600);
+        document.getElementById('btn-fm-wiz-enable')?.addEventListener('click', async () => {
+          const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+          if (capNotif) {
+            try {
+              if (typeof window.ensureForMeNotifSetup === 'function') window.ensureForMeNotifSetup(capNotif);
+              const res = typeof capNotif.requestPermissions === 'function' ? await capNotif.requestPermissions() : { display: 'granted' };
+              if (res && res.display === 'granted') {
+                state.pushEnabled = true;
+                state.pushRemindersEnabled = true;
+                saveState();
+                if (typeof window.syncAllForMeReminderAlarms === 'function') window.syncAllForMeReminderAlarms();
+                showToast('ההתראות הופעלו! ✓', 'כל התזכורות סונכרנו עם המכשיר.', 'success');
+              } else {
+                showToast('חסרה הרשאה', 'פתח הגדרות טלפון ← אפליקציות ← המערכת האישית ← התראות ואפשר.', 'warn');
+              }
+            } catch (e) {}
+            refreshWizStatus();
+            return;
+          }
+          if ('Notification' in window) {
+            try { await Notification.requestPermission(); } catch (e) {}
+            refreshWizStatus();
+          }
+        });
+        document.getElementById('btn-fm-wiz-test')?.addEventListener('click', async () => {
+          const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+          if (capNotif && typeof capNotif.schedule === 'function') {
+            try {
+              if (typeof window.ensureForMeNotifSetup === 'function') window.ensureForMeNotifSetup(capNotif);
+              await capNotif.schedule({
+                notifications: [{
+                  id: 990002,
+                  title: '🔔 בדיקת התראה חיה!',
+                  body: 'ההתראות במערכת האישית עובדות מצוין.',
+                  channelId: 'for_me_high',
+                  schedule: { at: new Date(Date.now() + 1500), allowWhileIdle: true }
+                }]
+              });
+              showToast('התראה נשלחה ✓', 'תופיע בעוד 2 שניות גם אם תצא מהאפליקציה.', 'success');
+            } catch (e) {
+              showToast('שליחה נכשלה', 'ודא שאישרת הרשאת התראות ותזכורות.', 'warn');
+            }
+            return;
+          }
+          if (typeof triggerPushNotification === 'function') triggerPushNotification('🔔 בדיקת התראה חיה!', 'ההתראות פעילות.');
+        });
+      });
     })();
   </script>
 </body>
