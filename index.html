@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>המערכת האישית שלי — ניהול תורה, כספים ומיקומים</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -286,6 +286,21 @@
     @media (prefers-reduced-motion: reduce) {
       .triple-chevrons svg { animation: none; opacity: 0.85; }
     }
+
+    /* v2.2.14: Safe-area insets for Android 15/16 (targetSdk 36) Edge-to-Edge */
+    #main-app-header {
+      padding-top: max(env(safe-area-inset-top, 0px), 0px);
+    }
+    #bottom-updates-ticker {
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+    }
+    body {
+      padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    }
+    #bio-lock-screen, .modal-safe-pad {
+      padding-top: max(env(safe-area-inset-top, 0px), 16px);
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+    }
   </style>
   <style>
     html.bio-locked-boot,
@@ -419,7 +434,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.13</span>
+        <span id="app-version-badge" class="text-[10px] font-mono text-amber-200/80 bg-white/10 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">v2.2.14</span>
       </div>
     </div>
   </header>
@@ -1373,9 +1388,9 @@
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 text-[11px] text-slate-700">
               <div class="font-bold text-slate-900">היסטוריית גרסאות</div>
-              <div><b>v2.2.13</b> — שעות שקט הוגדרו מ־00:30 בלילה; הוסרו יום הולדת עברי ולימוד יומי (Sefaria).</div>
-              <div><b>v2.2.13</b> — זמני היום המלאים לירושלים (13 זמנים + ספירה לאחור + הערה הלכתית), שעות שקט ורטט והיסטוריית גרסאות.</div>
-              <div><b>v2.2.13</b> — סינון לחיץ ושורת סיכום חיה בכל 9 הגרפים באפליקציה.</div>
+              <div><b>v2.2.14</b> — שעות שקט הוגדרו מ־00:30 בלילה; הוסרו יום הולדת עברי ולימוד יומי (Sefaria).</div>
+              <div><b>v2.2.14</b> — זמני היום המלאים לירושלים (13 זמנים + ספירה לאחור + הערה הלכתית), שעות שקט ורטט והיסטוריית גרסאות.</div>
+              <div><b>v2.2.14</b> — סינון לחיץ ושורת סיכום חיה בכל 9 הגרפים באפליקציה.</div>
               <div><b>v2.2.6</b> — סינון פריט בודד בגרף סדר יום (פירוט במניין / ביחיד לתפילת שחרית).</div>
               <div><b>v2.2.5</b> — סגירה מלאה ביציאה (עצירת טיימרים + Capacitor App.exitApp).</div>
               <div><b>v2.2.4</b> — חיבור מלא של התראות פוש OneSignal v16 ב־GitHub Pages ובטלפון.</div>
@@ -2234,7 +2249,7 @@
     </div>
   </div>
 
-  <!-- ==================== UNIFIED ADD MODALS (v2.2.13) ==================== -->
+  <!-- ==================== UNIFIED ADD MODALS (v2.2.14) ==================== -->
   <div id="modal-finance-add" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-indigo-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -2549,7 +2564,7 @@
     </div>
   </div>
 
-  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.13) ==================== -->
+  <!-- ==================== GLOBAL FLOATING GREEN + FABS LAYER (v2.2.14) ==================== -->
   <div id="app-fabs-layer">
     <button type="button" id="btn-maaser-fab" data-fab-view="maaser" title="הוסף פעולת מעשר" aria-label="הוסף פעולת מעשר" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
     <button type="button" id="btn-debts-fab" data-fab-view="debts" title="הוסף חוב חדש" aria-label="הוסף חוב חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
@@ -2568,7 +2583,7 @@
     <button type="button" id="btn-repairs-fab" data-fab-view="repairs" title="הוסף תיקון חדש" aria-label="הוסף תיקון חדש" class="app-fab hidden fixed bottom-14 left-4 z-30 w-14 h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition border-2 border-emerald-400/50"><i data-lucide="plus" class="w-7 h-7"></i></button>
   </div>
 
-  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.13) ==================== -->
+  <!-- ==================== PERSONAL AI ASSISTANT MODAL (v2.2.14) ==================== -->
   <div id="modal-personal-ai" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-indigo-200 overflow-hidden flex flex-col max-h-[88vh]">
       <div class="banner-stripes-anim bg-gradient-to-l from-indigo-950 via-slate-900 to-purple-950 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
@@ -3607,7 +3622,7 @@ function jsonOut(obj) {
     }
 
 
-    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.13) ====================
+    // ==================== PERSONAL AI ASSISTANT ENGINE (v2.2.14) ====================
     function normalizeHeForAi(s) {
       return String(s || '')
         .toLowerCase()
@@ -4725,7 +4740,7 @@ function jsonOut(obj) {
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.2.13';
+    const APP_VERSION = 'v2.2.14';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -7326,7 +7341,40 @@ function jsonOut(obj) {
         saveState();
         updateOneSignalStatusBadge();
       });
-      document.getElementById('btn-onesignal-connect').addEventListener('click', () => {
+      document.getElementById('btn-onesignal-connect').addEventListener('click', async () => {
+        const capNotif = (typeof getCapPlugin === 'function') ? getCapPlugin('LocalNotifications') : null;
+        if (capNotif) {
+          try {
+            if (typeof window.ensureForMeNotifSetup === 'function') window.ensureForMeNotifSetup(capNotif);
+            const perm = (typeof capNotif.requestPermissions === 'function')
+              ? await capNotif.requestPermissions()
+              : { display: 'granted' };
+            if (perm && perm.display === 'granted') {
+              state.pushEnabled = true;
+              saveState();
+              if (typeof window.syncAllForMeReminderAlarms === 'function') window.syncAllForMeReminderAlarms();
+              const badge = document.getElementById('onesignal-status-badge');
+              if (badge) { badge.textContent = 'פעיל במכשיר (פוש מקומי ✓)'; badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 whitespace-nowrap'; }
+              showToast('התראות הופעלו במכשיר ✓', 'באפליקציית האנדרואיד ההתראות עובדות ישירות במכשיר (גם כשהיא סגורה)!', 'success');
+              if (typeof capNotif.schedule === 'function') {
+                await capNotif.schedule({
+                  notifications: [{
+                    id: 990001,
+                    title: '✅ התראות המערכת האישית הופעלו!',
+                    body: 'מעכשיו תקבל התראות גם כשהאפליקציה סגורה לגמרי.',
+                    channelId: 'for_me_high',
+                    schedule: { at: new Date(Date.now() + 1500), allowWhileIdle: true }
+                  }]
+                });
+              }
+            } else {
+              showToast('חסרה הרשאת התראות', 'פתח הגדרות טלפון → אפליקציות → המערכת האישית → התראות ואפשר.', 'warn');
+            }
+          } catch (e) {
+            showToast('שגיאה בהפעלת התראות', 'בדוק הרשאת התראות בהגדרות הטלפון.', 'warn');
+          }
+          return;
+        }
         const val = document.getElementById('input-onesignal-appid').value.trim();
         state.oneSignalAppId = val;
         saveState();
@@ -8020,7 +8068,7 @@ function jsonOut(obj) {
       });
 
       // Repairs
-      // Unified Floating Green + FABs (v2.2.13)
+      // Unified Floating Green + FABs (v2.2.14)
       document.getElementById('btn-finance-fab')?.addEventListener('click', () => {
         const fcPanel = document.getElementById('fin-panel-forecast');
         if (fcPanel && !fcPanel.classList.contains('hidden')) {
@@ -8054,10 +8102,14 @@ function jsonOut(obj) {
       });
       document.getElementById('btn-personal-fab')?.addEventListener('click', () => {
         document.getElementById('form-personal')?.reset();
+        const _now = new Date(Date.now() + 2 * 60000);
         const _pd = document.getElementById('personal-date');
-        if (_pd && !_pd.value) {
-          const _now = new Date();
+        if (_pd) {
           _pd.value = _now.getFullYear() + '-' + String(_now.getMonth() + 1).padStart(2, '0') + '-' + String(_now.getDate()).padStart(2, '0');
+        }
+        const _pt = document.getElementById('personal-time');
+        if (_pt) {
+          _pt.value = String(_now.getHours()).padStart(2, '0') + ':' + String(_now.getMinutes()).padStart(2, '0');
         }
         if (typeof window.togglePersonalReminderFields === 'function') window.togglePersonalReminderFields();
         openModal('modal-personal-add');
@@ -8065,7 +8117,7 @@ function jsonOut(obj) {
       document.getElementById('btn-reminders-fab')?.addEventListener('click', () => {
         openModal('modal-reminder');
       });
-      // Personal AI Assistant handlers (v2.2.13)
+      // Personal AI Assistant handlers (v2.2.14)
       document.getElementById('btn-header-ai')?.addEventListener('click', () => {
         openModal('modal-personal-ai');
         setTimeout(() => document.getElementById('ai-chat-input')?.focus(), 100);
@@ -8589,14 +8641,15 @@ function jsonOut(obj) {
       document.addEventListener('touchstart', armBackGuard, { once: true, passive: true });
       document.addEventListener('keydown', armBackGuard, { once: true, passive: true });
 
-      window.addEventListener('popstate', () => {
+      // v2.2.14: Unified back handler for browser popstate + Capacitor Android backButton
+      window.handleForMeBackPress = function(fromNativeCap) {
         isHandlingPopState = true;
         try {
-          const openModals = Array.from(document.querySelectorAll('.fixed.inset-0')).filter(m => !m.classList.contains('hidden'));
+          const openModals = Array.from(document.querySelectorAll('.fixed.inset-0')).filter(m => !m.classList.contains('hidden') && m.id !== 'bio-lock-screen');
           if (openModals.length > 0) {
             closeModal(openModals[openModals.length - 1].id);
-            try { history.pushState({ guard: true, view: state.activeView, torahTab: state.torahTab }, ''); } catch (e) {}
-            return;
+            if (!fromNativeCap) { try { history.pushState({ guard: true, view: state.activeView, torahTab: state.torahTab }, ''); } catch (e) {} }
+            return true;
           }
           if (navStack.length > 0) {
             const target = navStack.pop();
@@ -8610,37 +8663,43 @@ function jsonOut(obj) {
             } else {
               openMainView(target.view || 'home', true);
             }
-            try { history.pushState({ guard: true, view: state.activeView, torahTab: state.torahTab }, ''); } catch (e) {}
-            return;
+            if (!fromNativeCap) { try { history.pushState({ guard: true, view: state.activeView, torahTab: state.torahTab }, ''); } catch (e) {} }
+            return true;
           }
           if (state.activeView === 'torah' && state.torahTab === 'book-view') {
             switchTorahTab('books', true);
-            try { history.pushState({ guard: true, view: 'torah', torahTab: 'books' }, ''); } catch (e) {}
-            return;
+            if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'torah', torahTab: 'books' }, ''); } catch (e) {} }
+            return true;
           }
           if (state.activeView === 'torah' && state.torahTab && state.torahTab !== 'selector') {
             switchTorahTab('selector', true);
-            try { history.pushState({ guard: true, view: 'torah', torahTab: 'selector' }, ''); } catch (e) {}
-            return;
+            if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'torah', torahTab: 'selector' }, ''); } catch (e) {} }
+            return true;
           }
           if (state.activeView && state.activeView !== 'home') {
             openMainView('home', true);
-            try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {}
-            return;
+            if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {} }
+            return true;
           }
-          const now = Date.now();
-          if (now - lastBackExitTime < 2500) {
-            lastBackExitTime = 0;
-            exitAppImmediately();
-            return;
-          }
-          lastBackExitTime = now;
-          try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {}
-          showToast('יציאה מהאפליקציה', 'לחץ שוב על חזור כדי לצאת מהאפליקציה.', 'info');
+          // On home screen: exit cleanly on single Back (or stop background)
+          exitAppImmediately();
+          return false;
         } finally {
           isHandlingPopState = false;
         }
-      });
+      };
+
+      window.addEventListener('popstate', () => window.handleForMeBackPress(false));
+
+      // Bind native Android hardware/gesture Back button in Capacitor
+      try {
+        const capApp = getCapPlugin('App');
+        if (capApp && typeof capApp.addListener === 'function') {
+          capApp.addListener('backButton', () => {
+            window.handleForMeBackPress(true);
+          });
+        }
+      } catch (e) {}
     });
   </script>
 
@@ -8899,10 +8958,34 @@ function jsonOut(obj) {
               }
             });
           };
+          const runWithPerm = () => {
+            if (typeof capNotif.checkPermissions === 'function' && typeof capNotif.requestPermissions === 'function') {
+              capNotif.checkPermissions().then(st => {
+                if (st && st.display !== 'granted') {
+                  return capNotif.requestPermissions().then(runWithPerm).catch(runWithPerm);
+                }
+                return run();
+              }).catch(run);
+            } else {
+              run();
+            }
+          };
+          const runP = () => {
+            if (typeof capNotif.checkPermissions === 'function' && typeof capNotif.requestPermissions === 'function') {
+              capNotif.checkPermissions().then(st => {
+                if (st && st.display !== 'granted') {
+                  return capNotif.requestPermissions().then(doSchedule).catch(doSchedule);
+                }
+                return doSchedule();
+              }).catch(doSchedule);
+            } else {
+              doSchedule();
+            }
+          };
           if (typeof capNotif.cancel === 'function') {
-            capNotif.cancel({ notifications: [{ id: nid }] }).then(run).catch(run);
+            capNotif.cancel({ notifications: [{ id: nid }] }).then(runP).catch(runP);
           } else {
-            run();
+            runP();
           }
         } catch (e) {}
       };
@@ -8956,10 +9039,15 @@ function jsonOut(obj) {
             return;
           }
           const target = computeNextPersonalItemDate(item);
-          if (!target) return;
+          if (!target) {
+            if (showConfirm && typeof showToast === 'function') {
+              showToast('השעה כבר עברה', 'בחר שעה עתידית כדי שההתראה תתוזמן במכשיר.', 'warn');
+            }
+            return;
+          }
           window.ensureForMeNotifSetup(capNotif);
           const nid = getStableRemNotifId({ id: 'p_' + item.id });
-          const run = () => {
+          const doSchedule = () => {
             capNotif.schedule({
               notifications: [{
                 id: nid,
