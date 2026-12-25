@@ -590,7 +590,7 @@
     }
 
 
-    /* ===== Royal Luxury 3D Bookshelf (v2.2.104) ===== */
+    /* ===== Royal Luxury 3D Bookshelf (v2.2.107) ===== */
     #torah-panel-books[data-books-style="royal"] #books-header-card {
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #064e3b 100%);
       border: 1px solid rgba(251, 191, 36, 0.35);
@@ -663,8 +663,8 @@
       font-weight: 800;
     }
   
-    /* v2.2.104: Dark Glass Add Book, Bottom Sheet Update Modal & WhatsApp-style FAB */
-    /* v2.2.104: Hard Android WebView / Mobile Frame Lock (same proven pattern as book-view-locked) */
+    /* v2.2.107: Dark Glass Add Book, Bottom Sheet Update Modal & WhatsApp-style FAB */
+    /* v2.2.107: Hard Android WebView / Mobile Frame Lock (same proven pattern as book-view-locked) */
     html {
       position: fixed !important;
       inset: 0 !important;
@@ -724,7 +724,7 @@
       min-height: 0;
       -webkit-overflow-scrolling: touch;
     }
-    /* v2.2.104: #6 Quick Capture ("רשום בשנייה") */
+    /* v2.2.107: #6 Quick Capture ("רשום בשנייה") */
     #fm-qc-fab {
       position: fixed;
       left: 1.15rem;
@@ -929,7 +929,7 @@
   
     .no-scrollbar::-webkit-scrollbar { display: none; }
   
-    /* v2.2.104: True Fixed Viewport Lock for Single Book View (only #chat-messages-area scrolls!) */
+    /* v2.2.107: True Fixed Viewport Lock for Single Book View (only #chat-messages-area scrolls!) */
     html.book-view-locked,
     body.book-view-locked {
       overflow: hidden !important;
@@ -970,7 +970,7 @@
       touch-action: pan-y !important;
     }
   
-    /* v2.2.104: Banner Photo Display Modes (Enlarged Large 142x84 + Full Banner Subtle Transparency) */
+    /* v2.2.107: Banner Photo Display Modes (Enlarged Large 142x84 + Full Banner Subtle Transparency) */
     #home-photo-slider-box.fm-mode-large {
       min-width: 136px !important;
       width: 142px !important;
@@ -1000,7 +1000,7 @@
       display: none !important;
     }
   
-    /* v2.2.104: Dark Glass Luxury Settings + Live Search Bar */
+    /* v2.2.107: Dark Glass Luxury Settings + Live Search Bar */
     #view-settings {
       background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
       border-radius: 26px;
@@ -1032,7 +1032,7 @@
     #view-settings > details #backup-last-status { color: #cbd5e1 !important; }
     #view-settings > details .text-emerald-950,
     #view-settings > details .text-sky-950 { color: #f1f5f9 !important; }
-    /* v2.2.104: Unified Dark Glass Luxury across ALL #view-settings cards & accordions */
+    /* v2.2.107: Unified Dark Glass Luxury across ALL #view-settings cards & accordions */
     #view-settings > div.bg-white,
     #view-settings > div.bg-gradient-to-l,
     #view-settings > div.bg-gradient-to-br,
@@ -1259,9 +1259,9 @@
         </div>
 
         <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-lg px-1 py-0.5 shrink-0">
-          <button id="btn-go-home" type="button" class="flex items-center gap-1 px-1.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-medium transition whitespace-nowrap shrink-0" title="חלון ראשי">
+          <button id="btn-go-home" type="button" class="flex items-center gap-1 px-2 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-100 text-[10.5px] font-bold transition whitespace-nowrap shrink-0" title="חלון ראשי (מאפס היסטוריה)">
             <i data-lucide="home" class="w-3.5 h-3.5 text-amber-300"></i>
-            <span class="hidden sm:inline">ראשי</span>
+            <span>ראשי</span>
           </button>
           <button id="btn-sound-toggle" type="button" class="flex items-center gap-1 px-1.5 py-1 rounded-md hover:bg-white/10 text-[10px] transition" title="צליל">
             <i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-300" id="sound-icon"></i>
@@ -1366,7 +1366,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[9px] font-mono text-amber-200/85 bg-white/10 px-1.5 py-0 rounded-full whitespace-nowrap shrink-0">v2.2.104</span>
+        <span id="app-version-badge" class="text-[9px] font-mono text-amber-200/85 bg-white/10 px-1.5 py-0 rounded-full whitespace-nowrap shrink-0">v2.2.107</span>
       </div>
     </div>
   </header>
@@ -1376,7 +1376,7 @@
 
     <!-- ==================== HOME DASHBOARD (חלון ראשי) ==================== -->
     <section id="view-home" class="main-view space-y-1.5">
-      <!-- v2.2.104: Today Live Focus Strip + 1-tap Weekly Summary -->
+      <!-- v2.2.107: Today Live Focus Strip + 1-tap Weekly Summary -->
       <div id="fm-home-focus-strip" class="rounded-2xl px-3 py-2 text-white border border-amber-400/35 shadow-md flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 65%,#064e3b 100%);">
         <div class="flex items-center gap-2.5 min-w-0 text-[11px] font-bold">
           <div class="flex items-center gap-1 whitespace-nowrap"><span class="text-amber-300">בוקר</span><span id="fh-m" class="font-black text-white">0/0</span></div>
@@ -1388,7 +1388,7 @@
         <button type="button" onclick="window.forMeCopyWeeklyDigest()" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10.5px] font-black transition whitespace-nowrap">📋 סיכום</button>
       </div>
       <!-- Weekly WhatsApp Summary Banner (when due) -->
-      <!-- v2.2.104: Global Search + Daily Goal Quick Strip + 1-Tap Motzaei Shabbat WhatsApp Summary -->
+      <!-- v2.2.107: Global Search + Daily Goal Quick Strip + 1-Tap Motzaei Shabbat WhatsApp Summary -->
       <div class="space-y-1.5 pb-0.5">
         <div class="relative">
           <input type="text" id="fm-global-search" placeholder="🔎 חפש ספר, קופון, קנייה, תזכורת או הוצאה..." autocomplete="off"
@@ -1753,7 +1753,7 @@
 
       <!-- TORAH SUBTAB: SELECTOR (סדר יום קודש עבור אליהו היקר) -->
       <div id="torah-panel-selector" class="torah-panel space-y-2">
-        <!-- v2.2.104: Compact Dark Glass Luxury Hero Card (#2) so all 3 cards fit without scrolling -->
+        <!-- v2.2.107: Compact Dark Glass Luxury Hero Card (#2) so all 3 cards fit without scrolling -->
         <div id="selector-dg-hero" class="relative overflow-hidden rounded-2xl px-3 py-2.5 text-white shadow-lg border border-amber-400/40" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 65%,#312e81 100%);">
           <div class="pointer-events-none absolute -left-8 -top-8 w-24 h-24 rounded-full" style="background:radial-gradient(circle,rgba(251,191,36,0.22),transparent 70%);"></div>
           <div class="relative z-10 flex items-center justify-between gap-2">
@@ -1850,9 +1850,9 @@
           <button id="btn-open-add-book" type="button" class="hidden">+ הוסף ספר</button>
         </div>
 
-        <!-- v2.2.104 Step 1: Full-Screen Category Graph Hub + iPhone-style Swipe-Up Bar -->
+        <!-- v2.2.107 Step 1: Full-Screen Category Graph Hub + iPhone-style Swipe-Up Bar -->
         <div id="books-hub-screen" class="hub-full space-y-3">
-          <!-- v2.2.104: Integrated Dark Glass nav row inside full-screen graph -->
+          <!-- v2.2.107: Integrated Dark Glass nav row inside full-screen graph -->
           <div id="books-hub-top-pills" class="flex items-center justify-between gap-1.5 pb-1">
             <div class="flex items-center gap-1 overflow-x-auto" style="scrollbar-width:none;">
               <button type="button" onclick="if(typeof switchTorahTab==='function')switchTorahTab('selector');else document.querySelector('[data-torah-tab=selector]')?.click();"
@@ -1892,7 +1892,7 @@
           </div>
         </div>
 
-        <!-- v2.2.104 Step 2: Clean Compact Books List Screen (with categories: הלכה, תנ"ך, גמרא, משניות...) -->
+        <!-- v2.2.107 Step 2: Clean Compact Books List Screen (with categories: הלכה, תנ"ך, גמרא, משניות...) -->
         <div id="books-list-screen" class="hidden space-y-2 anim-fade-up">
           <div id="books-drawer-handle" class="w-12 h-1.5 rounded-full bg-slate-300 mx-auto my-0.5 cursor-pointer" title="החלק למטה או לחץ לחזרה לגרף" onclick="window.forMeOpenBooksList(false)"></div>
           <div class="flex items-center justify-between gap-2 px-0.5">
@@ -2129,7 +2129,7 @@
             </div>
           </div>
         </div>
-        <!-- v2.2.104: Floating bottom-left '+' button to update study progress -->
+        <!-- v2.2.107: Floating bottom-left '+' button to update study progress -->
         <button id="btn-fab-update-study" type="button" title="עדכן לימוד" aria-label="עדכן לימוד"
           onclick="if(typeof openModal==='function'){openModal('modal-book-update-sheet');setTimeout(()=>document.getElementById('fast-reached-input')?.focus(),120);}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
@@ -2259,14 +2259,14 @@
         <button id="btn-reset-defaults" type="button" class="px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 text-xs font-medium">שחזר ברירת מחדל</button>
       </div>
 
-      <!-- v2.2.104: Live Settings Search Bar (from #5) -->
+      <!-- v2.2.107: Live Settings Search Bar (from #5) -->
       <div class="relative">
         <input type="text" id="settings-search-input" placeholder="🔎 חפש הגדרה..." autocomplete="off"
           class="w-full px-4 py-2.5 pl-9 rounded-2xl bg-slate-900/75 border border-amber-300/35 text-white placeholder-slate-400 text-sm font-semibold focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20" />
         <button type="button" id="btn-settings-search-clear" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/15 text-amber-200 text-xs font-bold flex items-center justify-center">✕</button>
       </div>
 
-      <!-- v2.2.104: Dark Glass Quick Rows (from #2) -->
+      <!-- v2.2.107: Dark Glass Quick Rows (from #2) -->
       <div id="dg-quick-settings" class="space-y-3">
         <div>
           <div class="text-[11px] font-extrabold text-amber-300 mb-1.5 px-1">אבטחה, מראה ושאלונים</div>
@@ -2315,7 +2315,7 @@
               <span class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center text-base shrink-0">🔄</span>
               <div class="flex-1 min-w-0">
                 <div class="text-[13px] font-extrabold text-amber-100">בדוק ועדכן גרסה</div>
-                <div id="dg-update-sub" class="text-[10.5px] text-slate-300">גרסה נוכחית: v2.2.104 • עדכון חי בלי חנות</div>
+                <div id="dg-update-sub" class="text-[10.5px] text-slate-300">גרסה נוכחית: v2.2.107 • עדכון חי בלי חנות</div>
               </div>
               <span id="dg-update-badge" class="text-[10px] font-extrabold text-emerald-300 shrink-0">בדוק</span>
             </div>
@@ -2711,10 +2711,12 @@
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 text-[11px] text-slate-700">
               <div class="font-bold text-slate-900">היסטוריית גרסאות</div>
-              <div><b>v2.2.104</b> — אחסון תמונות בבאנר עבר ל־IndexedDB (ללא מגבלת 20 — תומך עד 500 תמונות, דחיסת Blob חסכונית, טעינה עצלה והעברה אוטומטית מהאחסון הישן).</div>
-              <div><b>v2.2.104</b> — עיצוב #4 שולחן לימוד (Focus Study Desk) למסך ספר בודד: כותרת ירוקה נעולה, כרטיס סימנייה בולט להמשך, וטופס עדכון מרכזי ללא קפיצות מסך.</div>
-              <div><b>v2.2.104</b> — תיקון מלא ליציאה בלחיצת חזור (הוספת @capacitor/app + ברירת מחדל ליציאה מיידית), הגדלה וריווח של השורות במסך הבית, ועיצוב ספרייה יוקרתי תלת־ממדי למסך ספרי לימוד.</div>
-              <div><b>v2.2.104</b> — תוקן באג תזכורות הקופונים: תזכורת חד־פעמית עם תאריך (למשל קופון עם 1,000 יום תוקף) תופעל אך ורק 7 ימים לפני הפקיעה ולא כל יום ב־10:00.</div>
+              <div><b>v2.2.107</b> — כפתור "ראשי" בולט וזמין תמיד בכותרת העליונה: קופץ מיד לחלון הראשי ומאפס את היסטוריית המסכים, כך שלחיצה על חזור מהראשי יוצאת ישר מהאפליקציה.</div>
+              <div><b>v2.2.107</b> — טאב "מזונות וילדים" חדש בפיננסי: סכום חודשי, יום תשלום, חלוקה לילדים, ירידת תשלום אוטומטית בגיל 18 עם ספירה לאחור (שנים, ימים ודקות), ורישום תשלומים נוספים שנכנסים ישר לארנק.</div>
+              <div><b>v2.2.107</b> — אחסון תמונות בבאנר עבר ל־IndexedDB (ללא מגבלת 20 — תומך עד 500 תמונות, דחיסת Blob חסכונית, טעינה עצלה והעברה אוטומטית מהאחסון הישן).</div>
+              <div><b>v2.2.107</b> — עיצוב #4 שולחן לימוד (Focus Study Desk) למסך ספר בודד: כותרת ירוקה נעולה, כרטיס סימנייה בולט להמשך, וטופס עדכון מרכזי ללא קפיצות מסך.</div>
+              <div><b>v2.2.107</b> — תיקון מלא ליציאה בלחיצת חזור (הוספת @capacitor/app + ברירת מחדל ליציאה מיידית), הגדלה וריווח של השורות במסך הבית, ועיצוב ספרייה יוקרתי תלת־ממדי למסך ספרי לימוד.</div>
+              <div><b>v2.2.107</b> — תוקן באג תזכורות הקופונים: תזכורת חד־פעמית עם תאריך (למשל קופון עם 1,000 יום תוקף) תופעל אך ורק 7 ימים לפני הפקיעה ולא כל יום ב־10:00.</div>
               <div><b>v2.2.28</b> — 4 עיצובים מתחלפים לחלון ספרי לימוד: 1. בית מדרש קלאסי, 2. שורות בא"ח כפיר, 3. מינימליזם iOS נקי, 6. זכוכית חלבית (Glass).</div>
               <div><b>v2.2.27</b> — סטודיו עיצוב ותצוגה מלא בהגדרות (ערכות צבע, מצב כהה, גודל טקסט, שורות/קוביות, צפיפות, פינות) + אפקטים וצורות לחלון התמונות (5/10/15/30ש׳, דעיכה/זום/החלקה, מלבני/עגול/רחב).</div>
               <div><b>v2.2.26</b> — הוסרו המעלות בהדר ובמקומן נוסף חלון תמונות מתחלפות (העלאת מספר תמונות, בחירת 10 או 15 שניות, שמירה מקומית).</div>
@@ -2940,10 +2942,11 @@
         </div>
       </div>
 
-      <!-- Compact Sub-Tabs: תנועות בפועל | תחזית עתידית -->
+      <!-- Compact Sub-Tabs: תנועות בפועל | תחזית עתידית | מזונות וילדים -->
       <div class="flex gap-1.5 bg-white border border-stone-200 rounded-xl p-1.5 shadow-2xs">
-        <button type="button" data-fin-tab="actual" class="fin-subtab flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white transition">תנועות שוטפות (בפועל)</button>
-        <button type="button" data-fin-tab="forecast" class="fin-subtab flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-stone-100 transition">חישוב ותחזית עתידית</button>
+        <button type="button" data-fin-tab="actual" class="fin-subtab flex-1 py-2 px-1 rounded-lg text-[11px] sm:text-sm font-bold bg-slate-900 text-white transition whitespace-nowrap">תנועות בפועל</button>
+        <button type="button" data-fin-tab="forecast" class="fin-subtab flex-1 py-2 px-1 rounded-lg text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-stone-100 transition whitespace-nowrap">תחזית ותקציב</button>
+        <button type="button" data-fin-tab="alimony" class="fin-subtab flex-1 py-2 px-1 rounded-lg text-[11px] sm:text-sm font-bold text-slate-600 hover:bg-stone-100 transition whitespace-nowrap">מזונות וילדים</button>
       </div>
 
       <!-- Sub-Panel 1: Actual Transactions -->
@@ -2951,10 +2954,15 @@
         <div id="finance-list" class="space-y-2"></div>
       </div>
 
-      <!-- Sub-Panel 2: Future Forecast (v2.2.104 Interactive Monthly Budget & Debt Planner) -->
+      <!-- Sub-Panel 2: Future Forecast (v2.2.107 Interactive Monthly Budget & Debt Planner) -->
       <div id="fin-panel-forecast" class="hidden space-y-3.5">
         <div id="fm-budget-planner-root" class="space-y-3.5"></div>
         <div id="forecast-monthly-summary" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Sub-Panel 3: Alimony, Children Age-18 Countdown & Extra Wallet Payments (v2.2.107) -->
+      <div id="fin-panel-alimony" class="hidden space-y-3.5">
+        <div id="fm-alimony-root" class="space-y-3.5"></div>
       </div>
     </section>
 
@@ -3410,7 +3418,7 @@
           </div>
         </div>
 
-        <!-- TEFILLIN FIELDS (v2.2.104) -->
+        <!-- TEFILLIN FIELDS (v2.2.107) -->
         <div id="smart-fields-tefillin_rt" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">האם הנחת תפילין היום?</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -3423,7 +3431,7 @@
           </div>
         </div>
 
-        <!-- TEHILLIM FIELDS (v2.2.104) -->
+        <!-- TEHILLIM FIELDS (v2.2.107) -->
         <div id="smart-fields-tehillim" class="hidden space-y-3">
           <div id="smart-tehillim-prompt" class="text-xs font-bold text-slate-700">קראת את יום התהילים היום?</div>
           <div class="grid grid-cols-1 gap-2">
@@ -3437,7 +3445,7 @@
           </div>
         </div>
 
-        <!-- KORBANOT FIELDS (v2.2.104) -->
+        <!-- KORBANOT FIELDS (v2.2.107) -->
         <div id="smart-fields-korbanot" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">אמירת קורבנות היום:</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -3497,7 +3505,7 @@
           </div>
         </div>
 
-        <!-- AFTER SHACHARIT PRAYERS (v2.2.104) -->
+        <!-- AFTER SHACHARIT PRAYERS (v2.2.107) -->
         <div id="smart-fields-after_shacharit" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">אמירת תפילות לאחר תפילת שחרית:</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -5703,6 +5711,7 @@ function jsonOut(obj) {
     }
 
     function openMainView(viewName, skipHistory = false) {
+      if (viewName && viewName !== 'home') window._forMeFreshHome = false;
       const prevSnap = { view: state.activeView || 'home', torahTab: state.torahTab || 'selector', bookId: currentViewedBookId || null };
       const changed = state.activeView !== viewName;
       if (!skipHistory && changed) recordNavStep(prevSnap);
@@ -6170,7 +6179,7 @@ function jsonOut(obj) {
       const rawItems = Array.isArray(state.morningItems) ? state.morningItems : [];
       updateRingBanner('morning', rawItems);
 
-      // Smart Auto-Order (v2.2.104): unfilled FIRST, ANY filled (done or smartMeta answered) drops BELOW
+      // Smart Auto-Order (v2.2.107): unfilled FIRST, ANY filled (done or smartMeta answered) drops BELOW
       const isFilledM = (it) => Boolean(it && (it.done || (it.smartMeta && (it.smartMeta.summary || it.smartMeta.negative || it.smartMeta.status))));
       const ordered = [...rawItems].sort((a, b) => {
         const doneDiff = Number(isFilledM(a)) - Number(isFilledM(b));
@@ -6336,7 +6345,7 @@ function jsonOut(obj) {
         }
       }
 
-      // Smart Auto-Order (v2.2.104): unfilled FIRST, filled drops BELOW; order: mincha -> arvit -> shema_bedtime -> others -> tikkun_chatzot LAST
+      // Smart Auto-Order (v2.2.107): unfilled FIRST, filled drops BELOW; order: mincha -> arvit -> shema_bedtime -> others -> tikkun_chatzot LAST
       const isFilledE = (it) => Boolean(it && (it.done || (it.smartMeta && (it.smartMeta.summary || it.smartMeta.negative || it.smartMeta.status))));
       const eveningRank = (it) => {
         if (!it) return 50;
@@ -6834,7 +6843,7 @@ function jsonOut(obj) {
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.2.104';
+    const APP_VERSION = 'v2.2.107';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -9395,8 +9404,22 @@ function jsonOut(obj) {
 
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('hebrew-date-label').textContent = formatHebrewDate();
-      document.getElementById('btn-go-home').addEventListener('click', () => openMainView('home'));
-      document.getElementById('btn-go-home-logo').addEventListener('click', () => openMainView('home'));
+      window.forMeGoHomeFresh = function() {
+        try {
+          document.querySelectorAll('.fixed.inset-0').forEach(m => {
+            if (m.id !== 'bio-lock-screen' && !m.classList.contains('hidden')) {
+              if (typeof closeModal === 'function') closeModal(m.id);
+              else { m.classList.add('hidden'); m.classList.remove('flex'); }
+            }
+          });
+        } catch (e) {}
+        try { if (Array.isArray(navStack)) navStack.length = 0; } catch (e) {}
+        window._forMeFreshHome = true;
+        openMainView('home', true);
+        try { history.replaceState({ guard: true, view: 'home', freshHome: true }, ''); } catch (e) {}
+      };
+      document.getElementById('btn-go-home').addEventListener('click', () => window.forMeGoHomeFresh());
+      document.getElementById('btn-go-home-logo').addEventListener('click', () => window.forMeGoHomeFresh());
       document.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-open-module]');
         if (btn) openMainView(btn.dataset.openModule);
@@ -10714,7 +10737,10 @@ function jsonOut(obj) {
           const t = btn.dataset.finTab;
           document.getElementById('fin-panel-actual').classList.toggle('hidden', t !== 'actual');
           document.getElementById('fin-panel-forecast').classList.toggle('hidden', t !== 'forecast');
+          const alPanel = document.getElementById('fin-panel-alimony');
+          if (alPanel) alPanel.classList.toggle('hidden', t !== 'alimony');
           if (t === 'forecast' && typeof window.forMeRenderBudgetPlanner === 'function') window.forMeRenderBudgetPlanner();
+          if (t === 'alimony' && typeof window.forMeRenderAlimony === 'function') window.forMeRenderAlimony();
           document.querySelectorAll('.fin-subtab').forEach(b => {
             if (b.dataset.finTab === t) { b.classList.add('bg-slate-900', 'text-white'); b.classList.remove('text-slate-600', 'hover:bg-stone-100'); }
             else { b.classList.remove('bg-slate-900', 'text-white'); b.classList.add('text-slate-600', 'hover:bg-stone-100'); }
@@ -11867,11 +11893,22 @@ function jsonOut(obj) {
             return true;
           }
           if (visView !== 'home') {
+            window._forMeFreshHome = false;
             openMainView('home', true);
             if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {} }
             return true;
           }
-          // On home screen: apply user's backExitMode preference (v2.2.104 default: immediate clean exit)
+          // v2.2.107: If user jumped here via top "ראשי" button, Back exits immediately without restoring previous screens
+          if (window._forMeFreshHome) {
+            window._forMeFreshHome = false;
+            try { if (Array.isArray(navStack)) navStack.length = 0; } catch (e) {}
+            exitAppImmediately();
+            if (!fromNativeCap) {
+              try { if (window.history.length > 1) window.history.go(-window.history.length); } catch (e) {}
+            }
+            return false;
+          }
+          // On home screen: apply user's backExitMode preference (v2.2.107 default: immediate clean exit)
           const savedV2 = localStorage.getItem('for_me_back_exit_mode_v2');
           const exitMode = savedV2 || (state && state.backExitMode_v2) || 'double';
           if (exitMode === 'immediate') {
@@ -12570,7 +12607,7 @@ window.getCapPlugin = function(name) {
       </div>
 
       <div class="p-4 space-y-3 overflow-y-auto flex-1">
-        <!-- v2.2.104: Banner Display Mode + Transparency Slider -->
+        <!-- v2.2.107: Banner Display Mode + Transparency Slider -->
         <div class="bg-gradient-to-l from-indigo-950 to-slate-900 text-white border border-amber-400/35 rounded-2xl p-3 space-y-2.5">
           <div class="text-xs font-extrabold text-amber-200">🖼️ תצוגת התמונה בבאנר הראשי:</div>
           <div class="grid grid-cols-2 gap-1.5">
@@ -12581,7 +12618,7 @@ window.getCapPlugin = function(name) {
             <span class="text-[11px] font-bold text-amber-100 whitespace-nowrap">שקיפות הרקע: <strong id="bp-opacity-val">38%</strong></span>
             <input type="range" id="bp-opacity-slider" min="5" max="100" value="38" class="flex-1 accent-amber-400" />
           </div>
-          <!-- v2.2.104: Smart Photo Focus/Fit by Image Dimensions -->
+          <!-- v2.2.107: Smart Photo Focus/Fit by Image Dimensions -->
           <div class="space-y-1 pt-1 border-t border-white/10">
             <div class="text-[11px] font-bold text-amber-100">מיקוד והתאמת תמונה:</div>
             <div id="bp-fit-modes" class="grid grid-cols-3 gap-1.5">
@@ -12590,7 +12627,7 @@ window.getCapPlugin = function(name) {
               <button type="button" data-bp-fit="center" class="px-2 py-1.5 rounded-xl text-[10.5px] font-extrabold border border-white/15 bg-white/10 text-slate-200 transition">מרכז מלא</button>
             </div>
           </div>
-          <!-- v2.2.104: 8 Cinematic Photo Transition Effects + Random Cycle -->
+          <!-- v2.2.107: 8 Cinematic Photo Transition Effects + Random Cycle -->
           <div class="space-y-1.5 pt-2 border-t border-white/10">
             <div class="text-[11px] font-bold text-amber-100">✨ אפקט מעבר בין תמונות:</div>
             <div id="bp-fx-modes" class="grid grid-cols-3 gap-1.5">
@@ -13313,7 +13350,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.104: Customizable Progress Tags Settings Modal (פרק, סימן, סעיף...) -->
+  <!-- v2.2.107: Customizable Progress Tags Settings Modal (פרק, סימן, סעיף...) -->
   <div id="modal-progress-tags-settings" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-[60] hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
       <div class="px-4 py-3 bg-[#064e3b] text-white flex items-center justify-between">
@@ -13664,7 +13701,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.104: Multi-Step Questionnaire Editor Modal -->
+  <!-- v2.2.107: Multi-Step Questionnaire Editor Modal -->
   <div id="modal-questionnaire-editor" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-[65] hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
       <div class="px-4 py-3.5 bg-[#0f172a] text-white flex items-center justify-between shrink-0">
@@ -13690,7 +13727,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.104: Dynamic Multi-Step Questionnaire Runner Modal -->
+  <!-- v2.2.107: Dynamic Multi-Step Questionnaire Runner Modal -->
   <div id="modal-dynamic-questionnaire" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-[65] hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
       <div class="px-4 py-3.5 bg-[#064e3b] text-white flex items-center justify-between shrink-0">
@@ -13905,7 +13942,7 @@ window.getCapPlugin = function(name) {
         });
         body.appendChild(grid);
 
-        // v2.2.104: One-tap negative / missed button (marks item NOT done + negative status + closes modal)
+        // v2.2.107: One-tap negative / missed button (marks item NOT done + negative status + closes modal)
         const itemsNow = getListItems(dqState.listKey);
         const curItem = itemsNow.find(i => String(i.id) === dqState.itemId);
         const isMikveh = curItem && (curItem.smartType === 'mikveh' || (curItem.title || '').includes('מקווה'));
@@ -14134,7 +14171,7 @@ window.getCapPlugin = function(name) {
         const today = getLocalDayKey();
         if (!forceToday && state.lastDailySederResetDate === today) return false;
 
-        // One-time fix for v2.2.104: clear accidental Monday->Tuesday (2026-12-22) carryover
+        // One-time fix for v2.2.107: clear accidental Monday->Tuesday (2026-12-22) carryover
         const fixKey = 'for_me_v2240_tue_reset_fixed';
         if (!localStorage.getItem(fixKey) && today === '2026-12-22') {
           try { localStorage.setItem(fixKey, '1'); } catch (e) {}
@@ -14221,7 +14258,7 @@ window.getCapPlugin = function(name) {
           if (window.__fmV2240BackAttached) return true;
           window.__fmV2240BackAttached = true;
 
-          // v2.2.104: Also return to Home main window when reopening app from background
+          // v2.2.107: Also return to Home main window when reopening app from background
           appPlugin.addListener('appStateChange', (st) => {
             if (st && st.isActive && typeof window.forMeReturnToHomeOnResume === 'function') {
               window.forMeReturnToHomeOnResume();
@@ -14238,7 +14275,14 @@ window.getCapPlugin = function(name) {
               else { top.classList.add('hidden'); top.classList.remove('flex'); }
               return;
             }
-            // 2. If not on home view, navigate back home
+            // 2. If user clicked top "ראשי" and is still on home, exit immediately
+            if (window._forMeFreshHome && typeof state === 'object' && state && state.activeView === 'home') {
+              window._forMeFreshHome = false;
+              if (typeof exitAppImmediately === 'function') exitAppImmediately();
+              else if (appPlugin && typeof appPlugin.exitApp === 'function') appPlugin.exitApp();
+              return;
+            }
+            // 3. If not on home view, navigate back home
             if (typeof state === 'object' && state && state.activeView && state.activeView !== 'home') {
               if (state.activeView === 'torah' && state.torahTab === 'book-view' && typeof switchTorahTab === 'function') {
                 switchTorahTab('books', true);
@@ -14307,7 +14351,7 @@ window.getCapPlugin = function(name) {
       }
     })();
   
-      // v2.2.104: Keep Dark Glass bio row status synced with hidden #settings-bio-status
+      // v2.2.107: Keep Dark Glass bio row status synced with hidden #settings-bio-status
       (function syncDgBioStatus() {
         const srcEl = document.getElementById('settings-bio-status');
         const dstEl = document.getElementById('dg-bio-status-text');
@@ -14330,7 +14374,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Sync Dark Glass Selector Hero 3 live counters (בוקר / לימוד / ערב) */
+  /* v2.2.107: Sync Dark Glass Selector Hero 3 live counters (בוקר / לימוד / ערב) */
   (function initSelectorDgStats() {
     function updateSelectorDgStats() {
       const mEl = document.getElementById('sel-dg-morning');
@@ -14365,7 +14409,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: One-time clean data wipe (money, coupons, prayers history, books, lists) while keeping settings & auth */
+  /* v2.2.107: One-time clean data wipe (money, coupons, prayers history, books, lists) while keeping settings & auth */
   window.forMeCleanDataReset = function(skipConfirm) {
     if (!skipConfirm) {
       if (!confirm('למחוק את כל הנתונים (כסף, מעשר, קופונים, ספרים, היסטוריית תפילות, רשימות ותיקונים) ולהשאיר את כל ההגדרות, טביעת האצבע והעיצוב?')) return;
@@ -14434,7 +14478,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Category Study Share Report (counts by category only across 6 timeframes) */
+  /* v2.2.107: Category Study Share Report (counts by category only across 6 timeframes) */
   (function initBooksCategoryReport() {
     let activeDays = 30;
     const COLORS = ['#fbbf24', '#34d399', '#60a5fa', '#c084fc', '#fb7185', '#2dd4bf', '#f97316'];
@@ -14529,7 +14573,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Toggle between Books Hub (Graph + entry bar) and Clean Compact Books List */
+  /* v2.2.107: Toggle between Books Hub (Graph + entry bar) and Clean Compact Books List */
   window.forMeOpenBooksList = function(showList) {
     const hub = document.getElementById('books-hub-screen');
     const list = document.getElementById('books-list-screen');
@@ -14559,7 +14603,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: iPhone-style swipe-up/down gestures for Books Hub <-> Books List */
+  /* v2.2.107: iPhone-style swipe-up/down gestures for Books Hub <-> Books List */
   document.addEventListener('DOMContentLoaded', function() {
     const f = document.getElementById('books-swipe-footer');
     if (f) {
@@ -14583,7 +14627,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Keep white #torah-sub-nav hidden while #torah-panel-books is active so dark graph fills the screen */
+  /* v2.2.107: Keep white #torah-sub-nav hidden while #torah-panel-books is active so dark graph fills the screen */
   document.addEventListener('DOMContentLoaded', function() {
     const booksPanel = document.getElementById('torah-panel-books');
     const subNav = document.getElementById('torah-sub-nav');
@@ -14598,7 +14642,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Force window scroll to 0 and reset inner scroll when switching tabs */
+  /* v2.2.107: Force window scroll to 0 and reset inner scroll when switching tabs */
   (function lockOuterScroll() {
     window.addEventListener('scroll', () => { if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0); }, { passive: true });
     document.addEventListener('DOMContentLoaded', () => { window.scrollTo(0, 0); });
@@ -14606,7 +14650,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Smart aspect-ratio photo focus/fit for Home banner & preview slider */
+  /* v2.2.107: Smart aspect-ratio photo focus/fit for Home banner & preview slider */
   (function initBannerSmartFocus() {
     const FIT_KEY = 'for_me_banner_photo_fit_v1';
     let fitMode = localStorage.getItem(FIT_KEY) || 'smart'; // 'smart' | 'top' | 'center'
@@ -14675,7 +14719,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Global Search + Daily Goal Strip + Weekly Motzaei Shabbat WhatsApp Summary */
+  /* v2.2.107: Global Search + Daily Goal Strip + Weekly Motzaei Shabbat WhatsApp Summary */
   window.forMeSendWeeklySummaryWA = function() {
     try {
       const s = (typeof state === 'object' && state) ? state : {};
@@ -14807,7 +14851,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-  <!-- v2.2.104: #6 Quick Capture ("רשום בשנייה") -->
+  <!-- v2.2.107: #6 Quick Capture ("רשום בשנייה") -->
   <div id="fm-qc-overlay"></div>
   <div id="fm-qc-menu">
     <button type="button" class="fm-qc-opt" data-qc-type="expense"><span>💰</span><span>הוצאה / מעשר</span></button>
@@ -14954,7 +14998,7 @@ window.getCapPlugin = function(name) {
     })();
   </script>
 
-  <!-- v2.2.104: Live Notifications & Connection Status Diagnostics Modal -->
+  <!-- v2.2.107: Live Notifications & Connection Status Diagnostics Modal -->
   <div id="modal-push-diag" dir="rtl" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl p-4 sm:p-5 text-white border border-amber-400/40 shadow-2xl space-y-3" style="background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="flex items-center justify-between gap-2">
@@ -15088,7 +15132,7 @@ window.getCapPlugin = function(name) {
   <canvas id="fm-celebration-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
   <div id="fm-celebration-badge" dir="rtl" style="position:fixed;top:17%;left:50%;transform:translateX(-50%) scale(0.72);z-index:10000;pointer-events:none;opacity:0;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1),opacity 0.32s ease;background:linear-gradient(145deg,rgba(15,23,42,0.94),rgba(30,27,75,0.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(251,191,36,0.58);box-shadow:0 20px 50px rgba(2,6,23,0.52),0 0 0 1px rgba(255,255,255,0.08) inset,0 0 28px rgba(251,191,36,0.16);color:#fffbeb;padding:14px 26px 13px;border-radius:22px;overflow:hidden;max-width:86vw;min-width:225px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;"></div>
   <script>
-    /* v2.2.104: Full 22-Effect Celebration Engine (no repeats until cycle ends!) */
+    /* v2.2.107: Full 22-Effect Celebration Engine (no repeats until cycle ends!) */
     (function initV2263StudyCelebration() {
       const COLORS = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#c084fc', '#fb7185', '#fde68a', '#2dd4bf', '#f97316', '#ffffff'];
       const GOLD = ['#fde68a', '#fbbf24', '#f59e0b', '#d97706', '#fffbeb'];
@@ -15296,7 +15340,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 <script>
-  /* v2.2.104: Exact edge-to-edge sizing for full-screen Books Hub between header & bottom ticker */
+  /* v2.2.107: Exact edge-to-edge sizing for full-screen Books Hub between header & bottom ticker */
   (function syncHubEdgeToEdge() {
     function measure() {
       const hdr = document.getElementById('main-app-header');
@@ -15314,7 +15358,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: In-App Live Update Checker (GitHub Pages version.json + cache refresh) */
+  /* v2.2.107: In-App Live Update Checker (GitHub Pages version.json + cache refresh) */
   (function initFmOtaUpdater() {
     const CURRENT_VER = '2.2.86';
     const REMOTE_VER_URL = 'https://eliyahu-elkaslassi.github.io/For-me/version.json';
@@ -15409,7 +15453,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Live Reminders Split Bar (Countdown | Elapsed count-up) */
+  /* v2.2.107: Live Reminders Split Bar (Countdown | Elapsed count-up) */
   (function initFmReminderTimers() {
     function pad2(n) { return String(Math.floor(Math.max(0, n))).padStart(2, '0'); }
 
@@ -15477,7 +15521,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Ensure 'קראתי יום התהילים' item exists in Morning Seder */
+  /* v2.2.107: Ensure 'קראתי יום התהילים' item exists in Morning Seder */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       if (typeof state === 'object' && state && Array.isArray(state.morningItems)) {
@@ -15501,7 +15545,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Ensure Mincha & Arvit exist in Evening Seder and shorten Tehillim note */
+  /* v2.2.107: Ensure Mincha & Arvit exist in Evening Seder and shorten Tehillim note */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       let changed = false;
@@ -15549,7 +15593,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Ensure 'אמירת קורבנות' exists in Morning Seder */
+  /* v2.2.107: Ensure 'אמירת קורבנות' exists in Morning Seder */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       if (typeof state === 'object' && state && Array.isArray(state.morningItems)) {
@@ -15572,7 +15616,7 @@ window.getCapPlugin = function(name) {
   });
 </script>
 
-  <!-- v2.2.104: Driving Detection & Tefilat Haderech Settings Modal -->
+  <!-- v2.2.107: Driving Detection & Tefilat Haderech Settings Modal -->
   <div id="modal-driving-tefila" dir="rtl" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl p-4 sm:p-5 text-white border border-amber-400/40 shadow-2xl space-y-3.5" style="background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="flex items-center justify-between gap-2">
@@ -15606,7 +15650,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.104: Tefilat Haderech Popup (Said / Snooze 15 / Snooze 20) -->
+  <!-- v2.2.107: Tefilat Haderech Popup (Said / Snooze 15 / Snooze 20) -->
   <div id="modal-tefilat-haderech-popup" dir="rtl" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-xs rounded-3xl p-5 text-white border border-amber-400/60 shadow-2xl space-y-4 text-center" style="background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="text-4xl">🚗</div>
@@ -15626,7 +15670,7 @@ window.getCapPlugin = function(name) {
   </div>
 
 <script>
-  /* v2.2.104: Driving Detection & Tefilat Haderech Reminder Engine */
+  /* v2.2.107: Driving Detection & Tefilat Haderech Reminder Engine */
   (function initDrivingTefila() {
     const PREF_KEY = 'for_me_driving_tefila_v1';
     let timerId = null;
@@ -15753,7 +15797,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: Korbanot live counter report & clear-all checks */
+  /* v2.2.107: Korbanot live counter report & clear-all checks */
   window.forMeUpdateKorbanotReport = function() {
     const ids = ['all','noam','patach','hineni','zohar','chana','ribon','adon'];
     let c = 0;
@@ -15777,7 +15821,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.104: After-Shacharit Prayers report counter, clear-all, and auto-ensure item */
+  /* v2.2.107: After-Shacharit Prayers report counter, clear-all, and auto-ensure item */
   (function() {
     const KEYS = ['vayomer','ledavid','ikarim','zechirot','lashon','avot','bereshit','ramban','haman','yirah','tshuva','bakashot','banim','batzug','parnasa','shira','nesiim','ishmael'];
     window.forMeUpdateAfterShacharitReport = function() {
@@ -15822,7 +15866,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-  <!-- v2.2.104: תפלה קודם הלימוד (shown before Books Graph until confirmed today) -->
+  <!-- v2.2.107: תפלה קודם הלימוד (shown before Books Graph until confirmed today) -->
   <div id="modal-tefila-before-study" dir="rtl" class="hidden fixed inset-0 z-[72] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-amber-400/55 shadow-2xl" style="background:linear-gradient(165deg,#0f172a 0%,#1e1b4b 60%,#090d16 100%);">
       <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#fbbf24,#fef08a,#f59e0b,transparent);"></div>
@@ -15842,7 +15886,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.104: תפלה לאחר הלימוד (shown when leaving Evening Seder until confirmed today) -->
+  <!-- v2.2.107: תפלה לאחר הלימוד (shown when leaving Evening Seder until confirmed today) -->
   <div id="modal-tefila-after-study" dir="rtl" class="hidden fixed inset-0 z-[72] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-emerald-400/55 shadow-2xl" style="background:linear-gradient(165deg,#052e16 0%,#0f172a 60%,#090d16 100%);">
       <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#34d399,#fde68a,#10b981,transparent);"></div>
@@ -15863,7 +15907,7 @@ window.getCapPlugin = function(name) {
   </div>
 
 <script>
-  /* v2.2.104: Tefila Before Study (on entering Books) & After Study (on leaving Evening Seder) */
+  /* v2.2.107: Tefila Before Study (on entering Books) & After Study (on leaving Evening Seder) */
   (function initStudyTefilot() {
     function todayKey() {
       return new Date().toISOString().slice(0, 10);
@@ -15955,6 +15999,587 @@ window.getCapPlugin = function(name) {
     });
   })();
 </script>
+
+  <!-- v2.2.107: Alimony & Children Age-18 Countdown + Extra Payments to Wallet -->
+  <script>
+    (function initAlimonyModule() {
+      const AL_STORAGE_KEY = 'for_me_alimony_v1';
+      let extraRelated = true;
+      let tickTimer = null;
+
+      function ensureAlimonyState() {
+        if (typeof state !== 'undefined' && state) {
+          if (!state.alimony || typeof state.alimony !== 'object') {
+            try {
+              const saved = localStorage.getItem(AL_STORAGE_KEY);
+              state.alimony = saved ? JSON.parse(saved) : null;
+            } catch (e) { state.alimony = null; }
+          }
+          if (!state.alimony || typeof state.alimony !== 'object') {
+            state.alimony = {
+              monthlyTotal: 0,
+              dueDay: 10,
+              splitMode: 'equal',
+              children: [],
+              paidMonths: {},
+              extraPayments: []
+            };
+          }
+          if (!Array.isArray(state.alimony.children)) state.alimony.children = [];
+          if (!state.alimony.paidMonths || typeof state.alimony.paidMonths !== 'object') state.alimony.paidMonths = {};
+          if (!Array.isArray(state.alimony.extraPayments)) state.alimony.extraPayments = [];
+          if (!['equal', 'custom'].includes(state.alimony.splitMode)) state.alimony.splitMode = 'equal';
+          if (!state.alimony.dueDay || state.alimony.dueDay < 1 || state.alimony.dueDay > 31) state.alimony.dueDay = 10;
+          return state.alimony;
+        }
+        return { monthlyTotal: 0, dueDay: 10, splitMode: 'equal', children: [], paidMonths: {}, extraPayments: [] };
+      }
+
+      function persistAlimony() {
+        const al = ensureAlimonyState();
+        try { localStorage.setItem(AL_STORAGE_KEY, JSON.stringify(al)); } catch (e) {}
+        if (typeof saveState === 'function') {
+          try { saveState(); } catch (e) {}
+        }
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function fmtMoney(n) {
+        const val = Math.round((Number(n) || 0) * 100) / 100;
+        return '₪' + val.toLocaleString('he-IL', { maximumFractionDigits: 2 });
+      }
+
+      function parseLocalDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d, 0, 0, 0, 0);
+      }
+
+      function fmtDateHe(dt) {
+        if (!dt) return '';
+        return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
+      }
+
+      function get18thBirthday(birthIso) {
+        const bd = parseLocalDate(birthIso);
+        if (!bd) return null;
+        return new Date(bd.getFullYear() + 18, bd.getMonth(), bd.getDate(), 0, 0, 0, 0);
+      }
+
+      function calcCountdownYDM(targetDate, now) {
+        if (!targetDate) return null;
+        const diffMs = targetDate.getTime() - now.getTime();
+        if (diffMs <= 0) return { done: true, years: 0, days: 0, minutes: 0 };
+
+        // Calendar-aware years
+        let years = targetDate.getFullYear() - now.getFullYear();
+        let anchor = new Date(now.getFullYear() + years, now.getMonth(), now.getDate(), now.getHours(), now.getMinutes(), 0, 0);
+        if (anchor.getTime() > targetDate.getTime()) {
+          years--;
+          anchor = new Date(now.getFullYear() + years, now.getMonth(), now.getDate(), now.getHours(), now.getMinutes(), 0, 0);
+        }
+        if (years < 0) years = 0;
+
+        let remMs = targetDate.getTime() - anchor.getTime();
+        if (remMs < 0) remMs = 0;
+        const days = Math.floor(remMs / 86400000);
+        const minutes = Math.floor((remMs % 86400000) / 60000);
+        return { done: false, years, days, minutes };
+      }
+
+      function formatYDM(cd) {
+        if (!cd || cd.done) return 'הגיע לגיל 18 ✓';
+        const parts = [];
+        if (cd.years > 0) parts.push(cd.years === 1 ? 'שנה אחת' : `${cd.years} שנים`);
+        parts.push(cd.days === 1 ? 'יום אחד' : `${cd.days} ימים`);
+        parts.push(`${cd.minutes.toLocaleString('he-IL')} דקות`);
+        return parts.join(', ');
+      }
+
+      function getNextDueDate(dueDay, now) {
+        const d = Math.min(Math.max(1, Number(dueDay) || 10), 31);
+        const lastThisMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        let candidate = new Date(now.getFullYear(), now.getMonth(), Math.min(d, lastThisMonth), 23, 59, 0, 0);
+        if (candidate.getTime() < now.getTime()) {
+          const nmYear = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+          const nmMonth = (now.getMonth() + 1) % 12;
+          const lastNext = new Date(nmYear, nmMonth + 1, 0).getDate();
+          candidate = new Date(nmYear, nmMonth, Math.min(d, lastNext), 23, 59, 0, 0);
+        }
+        return candidate;
+      }
+
+      function getCurrentMonthKey(now) {
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function computeAlimonyStats(al, now) {
+        const enriched = al.children.map(c => {
+          const b18 = get18thBirthday(c.birthDate);
+          const isUnder18 = b18 ? b18.getTime() > now.getTime() : true;
+          return Object.assign({}, c, {
+            b18,
+            isUnder18,
+            countdown: calcCountdownYDM(b18, now)
+          });
+        }).sort((a, b) => (a.b18 ? a.b18.getTime() : 9e15) - (b.b18 ? b.b18.getTime() : 9e15));
+
+        const activeChildren = enriched.filter(c => c.isUnder18);
+        const activeCount = activeChildren.length;
+
+        let currentMonthly = 0;
+        let perChildBase = 0;
+
+        if (al.splitMode === 'custom') {
+          currentMonthly = activeChildren.reduce((s, c) => s + (Number(c.customAmount) || 0), 0);
+          perChildBase = activeCount > 0 ? currentMonthly / activeCount : 0;
+        } else {
+          const enteredTotal = Number(al.monthlyTotal) || 0;
+          if (activeCount > 0) {
+            perChildBase = enteredTotal / activeCount;
+            currentMonthly = enteredTotal;
+          } else {
+            perChildBase = 0;
+            currentMonthly = enriched.length > 0 ? 0 : enteredTotal;
+          }
+        }
+
+        // Assign share per child
+        enriched.forEach(c => {
+          if (!c.isUnder18) c.share = 0;
+          else if (al.splitMode === 'custom') c.share = Number(c.customAmount) || 0;
+          else c.share = perChildBase;
+        });
+
+        // Build step-down timeline for upcoming 18th birthdays
+        const milestones = [];
+        let remainingSet = activeChildren.slice();
+        for (const child of activeChildren) {
+          if (!child.b18) continue;
+          remainingSet = remainingSet.filter(x => x.id !== child.id);
+          const newTotal = al.splitMode === 'custom'
+            ? remainingSet.reduce((s, x) => s + (Number(x.customAmount) || 0), 0)
+            : remainingSet.length * perChildBase;
+          milestones.push({
+            childName: child.name,
+            date: child.b18,
+            droppedAmount: child.share,
+            remainingCount: remainingSet.length,
+            newMonthlyTotal: newTotal,
+            countdown: calcCountdownYDM(child.b18, now)
+          });
+        }
+
+        return { enriched, activeChildren, activeCount, currentMonthly, perChildBase, milestones };
+      }
+
+      function setToggleBtnStyle(btn, active, activeBg, activeText) {
+        if (!btn) return;
+        if (active) {
+          btn.style.backgroundColor = activeBg;
+          btn.style.color = activeText;
+          btn.style.borderColor = activeBg;
+        } else {
+          btn.style.backgroundColor = '#ffffff';
+          btn.style.color = '#334155';
+          btn.style.borderColor = '#cbd5e1';
+        }
+      }
+
+      function pushToWallet(entry) {
+        if (typeof state === 'undefined' || !state) return null;
+        if (!Array.isArray(state.financeEntries)) state.financeEntries = [];
+        const id = Date.now() + Math.floor(Math.random() * 1000);
+        state.financeEntries.unshift({
+          id,
+          type: 'expense',
+          cat: entry.cat,
+          desc: entry.desc,
+          amount: Number(entry.amount) || 0,
+          date: entry.date
+        });
+        return id;
+      }
+
+      function removeFromWallet(walletEntryId) {
+        if (!walletEntryId || typeof state === 'undefined' || !state || !Array.isArray(state.financeEntries)) return;
+        state.financeEntries = state.financeEntries.filter(x => String(x.id) !== String(walletEntryId));
+      }
+
+      function renderAlimony() {
+        const root = document.getElementById('fm-alimony-root');
+        if (!root) return;
+        const al = ensureAlimonyState();
+        const now = new Date();
+        const monthKey = getCurrentMonthKey(now);
+        const paidInfo = al.paidMonths[monthKey] || null;
+        const stats = computeAlimonyStats(al, now);
+        const nextDue = getNextDueDate(al.dueDay, now);
+        const dueCd = calcCountdownYDM(nextDue, now);
+
+        const extraAlimonySum = al.extraPayments.filter(p => p.relatedToAlimony).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const extraOtherSum = al.extraPayments.filter(p => !p.relatedToAlimony).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+
+        const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        // Preserve focus if typing in settings
+        const activeId = document.activeElement ? document.activeElement.id : null;
+        const selStart = (document.activeElement && typeof document.activeElement.selectionStart === 'number') ? document.activeElement.selectionStart : null;
+
+        const childOptionsHtml = al.children.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+
+        const childrenListHtml = stats.enriched.length === 0
+          ? `<div class="text-xs text-slate-400 text-center py-3 bg-stone-50 rounded-xl border border-dashed border-stone-200">עדיין לא הוספת ילדים. הוסף שם ותאריך לידה כדי לחשב חלק לכל ילד וספירה לאחור לגיל 18.</div>`
+          : stats.enriched.map(c => {
+              const badge = c.isUnder18
+                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">פעיל • משולם</span>`
+                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 border border-slate-300">עבר גיל 18 • הופסק</span>`;
+              const cdText = c.b18 ? formatYDM(c.countdown) : 'לא הוזן תאריך לידה';
+              return `
+                <div class="rounded-2xl border ${c.isUnder18 ? 'border-indigo-100 bg-white' : 'border-stone-200 bg-stone-50 opacity-80'} p-3 space-y-1.5 shadow-2xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                      <span class="font-extrabold text-sm text-slate-800 break-words">${esc(c.name)}</span>
+                      ${badge}
+                    </div>
+                    <button type="button" data-al-del-child="${esc(c.id)}" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-2 py-1 rounded-lg bg-rose-50 border border-rose-100 shrink-0">מחק</button>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-xs flex-wrap">
+                    <span class="text-slate-600">חלק חודשי: <strong class="${c.isUnder18 ? 'text-indigo-900' : 'text-slate-500'}">${fmtMoney(c.share)}</strong></span>
+                    <span class="text-slate-500">גיל 18 בתאריך: <strong class="text-slate-700">${c.b18 ? fmtDateHe(c.b18) : '—'}</strong></span>
+                  </div>
+                  ${c.isUnder18 && c.b18 ? `
+                    <div class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+                      <span>⏳</span>
+                      <span>ספירה לאחור לגיל 18: ${esc(cdText)}</span>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('');
+
+        const timelineHtml = stats.milestones.length === 0
+          ? `<div class="text-xs text-slate-400 text-center py-2">אין אבני דרך עתידיות (הוסף ילדים מתחת לגיל 18 כדי לראות ירידת תשלום עתידית).</div>`
+          : stats.milestones.map(m => `
+              <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs">
+                <span class="text-base leading-none mt-0.5">${m.remainingCount === 0 ? '🎉' : '📉'}</span>
+                <div class="space-y-0.5 flex-1 min-w-0">
+                  <div class="font-bold text-slate-800">
+                    ${fmtDateHe(m.date)} — <span class="text-indigo-900">${esc(m.childName)}</span> מגיע/ה לגיל 18
+                    <span class="text-[10px] text-rose-700 font-bold">(-${fmtMoney(m.droppedAmount)}/חודש)</span>
+                  </div>
+                  <div class="text-slate-600">
+                    ${m.remainingCount === 0
+                      ? '<strong class="text-emerald-700">סיום תשלומי המזונות לחלוטין (₪0 לחודש).</strong>'
+                      : `מאז משלמים <strong class="text-emerald-800">${fmtMoney(m.newMonthlyTotal)}</strong> לחודש על <strong>${m.remainingCount}</strong> הילדים הנותרים.`}
+                  </div>
+                  <div class="text-[10.5px] text-slate-500">⏳ עוד ${esc(formatYDM(m.countdown))}</div>
+                </div>
+              </div>
+            `).join('');
+
+        const extraListHtml = al.extraPayments.length === 0
+          ? `<div class="text-xs text-slate-400 text-center py-3 bg-stone-50 rounded-xl border border-dashed border-stone-200">אין עדיין תשלומים נוספים רשומים.</div>`
+          : al.extraPayments.map(p => `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-stone-200 text-xs">
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.relatedToAlimony ? 'bg-indigo-100 text-indigo-800' : 'bg-stone-100 text-slate-700'}">
+                      ${p.relatedToAlimony ? 'קשור למזונות' : 'ללא קשר למזונות'}
+                    </span>
+                    ${p.childName ? `<span class="text-[10px] text-slate-500">(${esc(p.childName)})</span>` : ''}
+                    <strong class="text-slate-800 break-words">${esc(p.reason)}</strong>
+                  </div>
+                  <div class="text-[10.5px] text-slate-400">${esc(p.date)} • נכנס לארנק</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <strong class="text-rose-700">-${fmtMoney(p.amount)}</strong>
+                  <button type="button" data-al-del-extra="${esc(p.id)}" class="text-rose-500 hover:text-rose-700 text-[11px] font-bold px-1.5 py-0.5 rounded bg-rose-50">מחק</button>
+                </div>
+              </div>
+            `).join('');
+
+        root.innerHTML = `
+          <!-- Dark Glass Summary Hero -->
+          <div class="rounded-3xl p-4 text-white shadow-lg space-y-3" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 58%,#312e81 100%);border:1px solid rgba(251,191,36,0.28);">
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-[10.5px] font-bold text-amber-300/90">👨‍👩‍👧‍👦 ניהול וחישוב מזונות</div>
+                <div class="text-2xl font-black tracking-tight mt-0.5">${fmtMoney(stats.currentMonthly)}<span class="text-xs font-semibold text-slate-300 mr-1">/ לחודש</span></div>
+              </div>
+              <div class="text-left bg-white/10 border border-white/15 rounded-2xl px-3 py-1.5">
+                <div class="text-[10px] text-slate-300">חלק לילד פעיל</div>
+                <div class="text-sm font-black text-amber-200">${stats.activeCount > 0 ? fmtMoney(stats.perChildBase) : '—'}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-white/10 border border-white/10 rounded-2xl px-3 py-2 text-xs flex-wrap">
+              <span>📅 תשלום לאמא עד ה־<strong class="text-amber-200">${al.dueDay} לחודש</strong></span>
+              <span class="text-emerald-200 font-bold">⏳ לתשלום הבא: ${dueCd.days} ימים ו־${dueCd.minutes.toLocaleString('he-IL')} דקות</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              ${paidInfo
+                ? `<div class="flex items-center justify-between w-full gap-2">
+                     <span class="text-xs font-extrabold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-3 py-2 rounded-xl">✓ שולם החודש (${esc(paidInfo.paidAt)} • ${fmtMoney(paidInfo.amount)})</span>
+                     <button type="button" id="al-btn-unpay-month" class="text-[11px] font-bold text-rose-200 bg-rose-900/50 border border-rose-400/30 px-2.5 py-2 rounded-xl">בטל סימון</button>
+                   </div>`
+                : `<button type="button" id="al-btn-pay-month" class="w-full py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition shadow" style="background:#10b981;color:#ffffff;">✓ סמן ששילמתי החודש (${fmtMoney(stats.currentMonthly)}) והכנס לארנק</button>`
+              }
+            </div>
+          </div>
+
+          <!-- Settings Card -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 space-y-3 shadow-2xs">
+            <div class="font-extrabold text-sm text-slate-800">הגדרות תשלום חודשי</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="block space-y-1">
+                <span class="text-[11px] font-bold text-slate-600">סכום חודשי כולל (₪)</span>
+                <input id="al-input-total" type="number" min="0" step="1" value="${al.monthlyTotal || ''}" placeholder="למשל 4500"
+                  class="w-full min-w-0 rounded-xl border border-stone-300 px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" ${al.splitMode === 'custom' ? 'disabled style="background:#f1f5f9;opacity:0.7;"' : ''} />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-[11px] font-bold text-slate-600">עד איזה יום משלמים לאמא מזונות</span>
+                <input id="al-input-dueday" type="number" min="1" max="31" value="${al.dueDay}"
+                  class="w-full min-w-0 rounded-xl border border-stone-300 px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="al-mode-equal" class="flex-1 py-2 rounded-xl border text-xs font-extrabold transition">חלוקה שווה בין הילדים</button>
+              <button type="button" id="al-mode-custom" class="flex-1 py-2 rounded-xl border text-xs font-extrabold transition">סכום מותאם לכל ילד</button>
+            </div>
+            ${al.splitMode === 'custom'
+              ? `<div class="text-[11px] text-indigo-800 bg-indigo-50 border border-indigo-100 rounded-xl px-2.5 py-1.5">במצב סכום מותאם, הסכום החודשי מחושב אוטומטית מסך הילדים מתחת לגיל 18.</div>`
+              : `<div class="text-[11px] text-slate-500">מחלק את הסכום שווה בשווה בין הילדים מתחת לגיל 18. כשילד מגיע לגיל 18, חלקו יורד אוטומטית מהתשלום.</div>`}
+          </div>
+
+          <!-- Children & Age-18 Countdown -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 space-y-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-sm text-slate-800">ילדים וספירה לאחור לגיל 18</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-100">${stats.activeCount} פעילים / ${stats.enriched.length} סה״כ</span>
+            </div>
+
+            <form id="al-form-add-child" class="bg-stone-50 border border-stone-200 rounded-2xl p-2.5 space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="al-child-name" type="text" required placeholder="שם הילד/ה" class="w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold" />
+                <input id="al-child-dob" type="date" required class="w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold" />
+              </div>
+              ${al.splitMode === 'custom' ? `<input id="al-child-custom" type="number" min="0" step="1" placeholder="סכום חודשי לילד/ה זה (₪)" class="w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold" />` : ''}
+              <button type="submit" class="w-full py-2 rounded-xl text-xs font-extrabold transition" style="background:#1e1b4b;color:#fde68a;">➕ הוסף ילד/ה</button>
+            </form>
+
+            <div class="space-y-2">${childrenListHtml}</div>
+          </div>
+
+          <!-- Step-Down Timeline -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 space-y-2.5 shadow-2xs">
+            <div class="font-extrabold text-sm text-slate-800">📉 ציר ירידת תשלומים בגיל 18</div>
+            <div class="space-y-2">${timelineHtml}</div>
+          </div>
+
+          <!-- Additional Payments -> Wallet -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 space-y-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-extrabold text-sm text-slate-800">💳 תשלומים נוספים (נכנס אוטומטית לארנק)</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="rounded-xl bg-indigo-50 border border-indigo-100 p-2">
+                <div class="text-[10px] font-bold text-indigo-700">נוספים קשורים למזונות</div>
+                <div class="text-sm font-black text-indigo-950">${fmtMoney(extraAlimonySum)}</div>
+              </div>
+              <div class="rounded-xl bg-stone-50 border border-stone-200 p-2">
+                <div class="text-[10px] font-bold text-slate-600">ללא קשר למזונות</div>
+                <div class="text-sm font-black text-slate-800">${fmtMoney(extraOtherSum)}</div>
+              </div>
+            </div>
+
+            <form id="al-form-extra" class="bg-stone-50 border border-stone-200 rounded-2xl p-2.5 space-y-2">
+              <div class="flex items-center gap-2">
+                <button type="button" id="al-extra-rel-yes" class="flex-1 py-1.5 rounded-xl border text-xs font-extrabold transition">קשור למזונות</button>
+                <button type="button" id="al-extra-rel-no" class="flex-1 py-1.5 rounded-xl border text-xs font-extrabold transition">ללא קשר למזונות</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="al-extra-amount" type="number" min="1" step="0.01" required placeholder="סכום (₪)" class="w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold" />
+                <input id="al-extra-date" type="date" value="${todayIso}" required class="w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold" />
+              </div>
+              <input id="al-extra-reason" type="text" required placeholder="על מה התשלום? (למשל: חוג, ביגוד, תרופות...)" class="w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold" />
+              ${extraRelated && al.children.length > 0 ? `
+                <select id="al-extra-child" class="w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold">
+                  <option value="">עבור כל הילדים / ללא שיוך ספציפי</option>
+                  ${childOptionsHtml}
+                </select>
+              ` : ''}
+              <button type="submit" class="w-full py-2 rounded-xl text-xs font-extrabold transition" style="background:#059669;color:#ffffff;">➕ רשום תשלום והכנס לארנק</button>
+            </form>
+
+            <div class="space-y-2">${extraListHtml}</div>
+          </div>
+        `;
+
+        // Apply crisp inline button colors
+        setToggleBtnStyle(document.getElementById('al-mode-equal'), al.splitMode === 'equal', '#1e1b4b', '#fde68a');
+        setToggleBtnStyle(document.getElementById('al-mode-custom'), al.splitMode === 'custom', '#1e1b4b', '#fde68a');
+        setToggleBtnStyle(document.getElementById('al-extra-rel-yes'), extraRelated, '#4f46e5', '#ffffff');
+        setToggleBtnStyle(document.getElementById('al-extra-rel-no'), !extraRelated, '#334155', '#ffffff');
+
+        // Wire events
+        document.getElementById('al-input-total')?.addEventListener('input', (e) => {
+          al.monthlyTotal = parseFloat(e.target.value) || 0;
+          persistAlimony();
+        });
+        document.getElementById('al-input-total')?.addEventListener('change', () => {
+          renderAlimony();
+        });
+        document.getElementById('al-input-dueday')?.addEventListener('change', (e) => {
+          const v = Math.min(31, Math.max(1, parseInt(e.target.value, 10) || 10));
+          al.dueDay = v;
+          persistAlimony();
+          renderAlimony();
+        });
+
+        document.getElementById('al-mode-equal')?.addEventListener('click', () => {
+          al.splitMode = 'equal';
+          persistAlimony();
+          renderAlimony();
+        });
+        document.getElementById('al-mode-custom')?.addEventListener('click', () => {
+          al.splitMode = 'custom';
+          persistAlimony();
+          renderAlimony();
+        });
+
+        document.getElementById('al-btn-pay-month')?.addEventListener('click', () => {
+          const amt = Math.round(stats.currentMonthly * 100) / 100;
+          const stamp = typeof formatNowStamp === 'function' ? formatNowStamp() : todayIso;
+          const walletId = pushToWallet({
+            cat: 'מזונות',
+            desc: `תשלום מזונות לאמא (${monthKey})`,
+            amount: amt,
+            date: stamp
+          });
+          al.paidMonths[monthKey] = { paidAt: stamp, amount: amt, walletEntryId: walletId };
+          persistAlimony();
+          if (typeof renderAll === 'function') renderAll();
+          renderAlimony();
+        });
+
+        document.getElementById('al-btn-unpay-month')?.addEventListener('click', () => {
+          const info = al.paidMonths[monthKey];
+          if (info && info.walletEntryId) removeFromWallet(info.walletEntryId);
+          delete al.paidMonths[monthKey];
+          persistAlimony();
+          if (typeof renderAll === 'function') renderAll();
+          renderAlimony();
+        });
+
+        document.getElementById('al-form-add-child')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('al-child-name')?.value || '').trim();
+          const dob = document.getElementById('al-child-dob')?.value || '';
+          const customEl = document.getElementById('al-child-custom');
+          const customAmount = customEl ? (parseFloat(customEl.value) || 0) : 0;
+          if (!name || !dob) return;
+          al.children.push({ id: 'ch_' + Date.now(), name, birthDate: dob, customAmount });
+          persistAlimony();
+          renderAlimony();
+        });
+
+        root.querySelectorAll('[data-al-del-child]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.alDelChild;
+            al.children = al.children.filter(c => c.id !== id);
+            persistAlimony();
+            renderAlimony();
+          });
+        });
+
+        document.getElementById('al-extra-rel-yes')?.addEventListener('click', () => {
+          extraRelated = true;
+          renderAlimony();
+        });
+        document.getElementById('al-extra-rel-no')?.addEventListener('click', () => {
+          extraRelated = false;
+          renderAlimony();
+        });
+
+        document.getElementById('al-form-extra')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const amount = parseFloat(document.getElementById('al-extra-amount')?.value) || 0;
+          const date = document.getElementById('al-extra-date')?.value || todayIso;
+          const reason = (document.getElementById('al-extra-reason')?.value || '').trim();
+          const childName = (document.getElementById('al-extra-child')?.value || '').trim();
+          if (amount <= 0 || !reason) return;
+          const cat = extraRelated ? 'מזונות (נוסף)' : 'תשלום נוסף';
+          const desc = childName ? `${reason} (${childName})` : reason;
+          const walletId = pushToWallet({ cat, desc, amount, date });
+          al.extraPayments.unshift({
+            id: 'ex_' + Date.now(),
+            date,
+            amount,
+            reason,
+            relatedToAlimony: extraRelated,
+            childName,
+            walletEntryId: walletId
+          });
+          persistAlimony();
+          if (typeof renderAll === 'function') renderAll();
+          renderAlimony();
+        });
+
+        root.querySelectorAll('[data-al-del-extra]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.alDelExtra;
+            const target = al.extraPayments.find(p => p.id === id);
+            if (target && target.walletEntryId) removeFromWallet(target.walletEntryId);
+            al.extraPayments = al.extraPayments.filter(p => p.id !== id);
+            persistAlimony();
+            if (typeof renderAll === 'function') renderAll();
+            renderAlimony();
+          });
+        });
+
+        // Restore focus if needed
+        if (activeId && ['al-input-total', 'al-input-dueday'].includes(activeId)) {
+          const el = document.getElementById(activeId);
+          if (el) {
+            el.focus();
+            if (selStart !== null && el.setSelectionRange) {
+              try { el.setSelectionRange(selStart, selStart); } catch (err) {}
+            }
+          }
+        }
+      }
+
+      window.forMeRenderAlimony = renderAlimony;
+
+      // Refresh countdown every 60s (no seconds needed) only while visible
+      function startMinuteTicker() {
+        if (tickTimer) clearInterval(tickTimer);
+        tickTimer = setInterval(() => {
+          const p = document.getElementById('fin-panel-alimony');
+          if (p && !p.classList.contains('hidden')) {
+            const ae = document.activeElement;
+            if (!ae || !p.contains(ae) || ae.tagName !== 'INPUT') {
+              renderAlimony();
+            }
+          }
+        }, 60000);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startMinuteTicker);
+      } else {
+        startMinuteTicker();
+      }
+    })();
+  </script>
+
 </body>
 
   <script>
@@ -16196,7 +16821,7 @@ window.getCapPlugin = function(name) {
     });
   </script>
 
-<!-- v2.2.104: אמירת תיקון הכללי בסדר בוקר עם מעבר אוטומטי לסדר ערב ב-13:00 אם לא סומן -->
+<!-- v2.2.107: אמירת תיקון הכללי בסדר בוקר עם מעבר אוטומטי לסדר ערב ב-13:00 אם לא סומן -->
 <script>
   (function initTikkunHaklaliRollover() {
     const TIKKUN_ID = 'm_smart_tikkun_haklali';
@@ -16334,7 +16959,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.104: תכנון תקציבי לעתיד — הכנסות, הוצאות, חישוב חי בזמן הקלדה וניהול כיסוי חוב חודש-אחרי-חודש -->
+<!-- v2.2.107: תכנון תקציבי לעתיד — הכנסות, הוצאות, חישוב חי בזמן הקלדה וניהול כיסוי חוב חודש-אחרי-חודש -->
 <script>
   (function initFutureBudgetPlanner() {
     const HE_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -16792,7 +17417,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.104: קריאת שמע על המיטה (כולל מילוי על אתמול) -->
+<!-- v2.2.107: קריאת שמע על המיטה (כולל מילוי על אתמול) -->
 <div id="modal-shema-bedtime" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-indigo-400/50 shadow-2xl" style="background:linear-gradient(165deg,#1e1b4b 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#818cf8,#fde68a,#34d399,transparent);"></div>
@@ -16850,7 +17475,7 @@ window.getCapPlugin = function(name) {
   </div>
 </div>
 
-<!-- v2.2.104: אמירת תיקון חצות לאחר חצות (רשות — לא נכלל בגרף) -->
+<!-- v2.2.107: אמירת תיקון חצות לאחר חצות (רשות — לא נכלל בגרף) -->
 <div id="modal-tikkun-chatzot" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-purple-400/50 shadow-2xl" style="background:linear-gradient(165deg,#2e1065 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#c084fc,#fde68a,#818cf8,transparent);"></div>
@@ -16891,7 +17516,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.104: קריאת שמע על המיטה (היום/אתמול) ותיקון חצות (רשות, לא בגרף) */
+  /* v2.2.107: קריאת שמע על המיטה (היום/אתמול) ותיקון חצות (רשות, לא בגרף) */
   (function initEveningBedtimeItems() {
     const SB_ID = 'e_smart_shema_bedtime';
     const TC_ID = 'e_smart_tikkun_chatzot';
@@ -17183,7 +17808,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.104: הדלקת נרות לצדיקים (יום ההילולה) — עם מעבר אוטומטי לערב ב-13:00 -->
+<!-- v2.2.107: הדלקת נרות לצדיקים (יום ההילולה) — עם מעבר אוטומטי לערב ב-13:00 -->
 <div id="modal-tzaddik-candles" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-amber-400/55 shadow-2xl" style="background:linear-gradient(165deg,#451a03 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#fbbf24,#fde68a,#f59e0b,transparent);"></div>
@@ -17231,7 +17856,7 @@ window.getCapPlugin = function(name) {
   </div>
 </div>
 
-<!-- v2.2.104: היסטוריה ומעקב רצף לתפילות ולסדר היום (שבועי / חודשי) -->
+<!-- v2.2.107: היסטוריה ומעקב רצף לתפילות ולסדר היום (שבועי / חודשי) -->
 <div id="modal-prayer-history" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-lg rounded-3xl overflow-hidden text-white border border-sky-400/45 shadow-2xl max-h-[88vh] flex flex-col" style="background:linear-gradient(165deg,#0c4a6e 0%,#0f172a 55%,#090d16 100%);">
     <div class="h-1 w-full shrink-0" style="background:linear-gradient(90deg,transparent,#38bdf8,#fde68a,#34d399,transparent);"></div>
@@ -17262,7 +17887,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.104: נרות לצדיקים (עם מעבר אוטומטי ב-13:00 לערב) + היסטוריית תפילות שבועית/חודשית */
+  /* v2.2.107: נרות לצדיקים (עם מעבר אוטומטי ב-13:00 לערב) + היסטוריית תפילות שבועית/חודשית */
   (function initV2298Features() {
     const TZC_ID = 'm_smart_tzaddik_candles';
     const TZC_TITLE = 'הדלקת נרות לצדיקים (יום ההילולה)';
@@ -17598,7 +18223,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.104: רשימת ספרים ללימוד בהמשך (בלי התקדמות — עם העברה בלחיצה לספרי הלימוד) -->
+<!-- v2.2.107: רשימת ספרים ללימוד בהמשך (בלי התקדמות — עם העברה בלחיצה לספרי הלימוד) -->
 <div id="modal-books-wishlist" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-sky-400/50 shadow-2xl max-h-[88vh] flex flex-col" style="background:linear-gradient(165deg,#082f49 0%,#0f172a 55%,#090d16 100%);">
     <div class="h-1 w-full shrink-0" style="background:linear-gradient(90deg,transparent,#38bdf8,#fde68a,#34d399,transparent);"></div>
@@ -17636,7 +18261,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.104: ספרים ללימוד בהמשך + העברה בלחיצה ישירה לספרי הלימוד */
+  /* v2.2.107: ספרים ללימוד בהמשך + העברה בלחיצה ישירה לספרי הלימוד */
   (function initBooksWishlist() {
     function ensureWL() {
       if (typeof state !== 'object' || !state) return [];
@@ -17778,7 +18403,7 @@ window.getCapPlugin = function(name) {
   }
 </style>
 <script>
-  /* v2.2.104: Main Screens Visual Polish (Home Focus Strip, Weekly Digest, Next-Item Glow, Book Spine Colors, Debt Payoff Timeline) */
+  /* v2.2.107: Main Screens Visual Polish (Home Focus Strip, Weekly Digest, Next-Item Glow, Book Spine Colors, Debt Payoff Timeline) */
   (function initV22101Polish() {
     const HE_M = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 
@@ -17937,7 +18562,7 @@ window.getCapPlugin = function(name) {
   .fm-pfx-spin { animation: fmFxSpin 0.75s cubic-bezier(.2,.8,.3,1) both !important; }
 </style>
 <script>
-  /* v2.2.104: 8 Cinematic Photo Transitions + Random Non-Repeating Cycle */
+  /* v2.2.107: 8 Cinematic Photo Transitions + Random Non-Repeating Cycle */
   (function initV22103PhotoFx() {
     const FX_KEY = 'fm_photo_fx_mode';
     const ALL_FX = ['fade', 'slide', 'zoom', 'flip', 'blur', 'wipe', 'glow', 'spin'];
