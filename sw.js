@@ -1,5 +1,5 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
-const CACHE_NAME = 'personal-system-v2.2.15';
+const CACHE_NAME = 'personal-system-v2.2.104';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -16,11 +16,9 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || e.request.url.includes('script.google.com')) return;
+  if (e.request.method !== 'GET' || e.request.url.includes('script.google.com') || e.request.url.includes('hebcal.com')) return;
   e.respondWith(
     fetch(e.request).catch(() => caches.match(e.request))
   );
 });
 
-// Skip caching live Hebcal API calls
-self.addEventListener('fetch', (e) => { if (e.request.url.includes('hebcal.com')) return; });
