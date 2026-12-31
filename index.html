@@ -590,7 +590,7 @@
     }
 
 
-    /* ===== Royal Luxury 3D Bookshelf (v2.2.138) ===== */
+    /* ===== Royal Luxury 3D Bookshelf (v2.2.139) ===== */
     #torah-panel-books[data-books-style="royal"] #books-header-card {
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #064e3b 100%);
       border: 1px solid rgba(251, 191, 36, 0.35);
@@ -663,8 +663,8 @@
       font-weight: 800;
     }
   
-    /* v2.2.138: Dark Glass Add Book, Bottom Sheet Update Modal & WhatsApp-style FAB */
-    /* v2.2.138: Hard Android WebView / Mobile Frame Lock (same proven pattern as book-view-locked) */
+    /* v2.2.139: Dark Glass Add Book, Bottom Sheet Update Modal & WhatsApp-style FAB */
+    /* v2.2.139: Hard Android WebView / Mobile Frame Lock (same proven pattern as book-view-locked) */
     html {
       position: fixed !important;
       inset: 0 !important;
@@ -724,7 +724,7 @@
       min-height: 0;
       -webkit-overflow-scrolling: touch;
     }
-    /* v2.2.138: #6 Quick Capture ("רשום בשנייה") */
+    /* v2.2.139: #6 Quick Capture ("רשום בשנייה") */
     #fm-qc-fab {
       position: fixed;
       left: 1.15rem;
@@ -929,7 +929,7 @@
   
     .no-scrollbar::-webkit-scrollbar { display: none; }
   
-    /* v2.2.138: True Fixed Viewport Lock for Single Book View (only #chat-messages-area scrolls!) */
+    /* v2.2.139: True Fixed Viewport Lock for Single Book View (only #chat-messages-area scrolls!) */
     html.book-view-locked,
     body.book-view-locked {
       overflow: hidden !important;
@@ -977,7 +977,7 @@
       touch-action: pan-y !important;
     }
   
-    /* v2.2.138: Banner Photo Display Modes (Enlarged Large 142x84 + Full Banner Subtle Transparency) */
+    /* v2.2.139: Banner Photo Display Modes (Enlarged Large 142x84 + Full Banner Subtle Transparency) */
     #home-photo-slider-box.fm-mode-large {
       min-width: 136px !important;
       width: 142px !important;
@@ -1007,7 +1007,7 @@
       display: none !important;
     }
   
-    /* v2.2.138: Dark Glass Luxury Settings + Live Search Bar */
+    /* v2.2.139: Dark Glass Luxury Settings + Live Search Bar */
     #view-settings {
       background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
       border-radius: 26px;
@@ -1039,7 +1039,7 @@
     #view-settings > details #backup-last-status { color: #cbd5e1 !important; }
     #view-settings > details .text-emerald-950,
     #view-settings > details .text-sky-950 { color: #f1f5f9 !important; }
-    /* v2.2.138: Unified Dark Glass Luxury across ALL #view-settings cards & accordions */
+    /* v2.2.139: Unified Dark Glass Luxury across ALL #view-settings cards & accordions */
     #view-settings > div.bg-white,
     #view-settings > div.bg-gradient-to-l,
     #view-settings > div.bg-gradient-to-br,
@@ -1186,7 +1186,7 @@
     })();
   </script>
 <script>
-  /* v2.2.138: Live Thousands Comma Formatting for all money inputs */
+  /* v2.2.139: Live Thousands Comma Formatting for all money inputs */
   window.forMeFmtCommaStr = function(val) {
     if (val === null || val === undefined) return '';
     let s = String(val).replace(/[^0-9.]/g, '');
@@ -1409,7 +1409,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[9px] font-mono text-amber-200/85 bg-white/10 px-1.5 py-0 rounded-full whitespace-nowrap shrink-0">v2.2.138</span>
+        <span id="app-version-badge" class="text-[9px] font-mono text-amber-200/85 bg-white/10 px-1.5 py-0 rounded-full whitespace-nowrap shrink-0">v2.2.139</span>
       </div>
     </div>
   </header>
@@ -1419,7 +1419,7 @@
 
     <!-- ==================== HOME DASHBOARD (חלון ראשי) ==================== -->
     <section id="view-home" class="main-view space-y-1.5">
-      <!-- v2.2.138: Today Live Focus Strip + 1-tap Weekly Summary -->
+      <!-- v2.2.139: Today Live Focus Strip + 1-tap Weekly Summary -->
       <div id="fm-home-focus-strip" class="rounded-2xl px-3 py-2 text-white border border-amber-400/35 shadow-md flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 65%,#064e3b 100%);">
         <div class="flex items-center gap-2.5 min-w-0 text-[11px] font-bold">
           <div class="flex items-center gap-1 whitespace-nowrap"><span class="text-amber-300">בוקר</span><span id="fh-m" class="font-black text-white">0/0</span></div>
@@ -1431,7 +1431,7 @@
         <button type="button" onclick="window.forMeCopyWeeklyDigest()" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10.5px] font-black transition whitespace-nowrap">📋 סיכום</button>
       </div>
       <!-- Weekly WhatsApp Summary Banner (when due) -->
-      <!-- v2.2.138: Global Search + Daily Goal Quick Strip + 1-Tap Motzaei Shabbat WhatsApp Summary -->
+      <!-- v2.2.139: Global Search + Daily Goal Quick Strip + 1-Tap Motzaei Shabbat WhatsApp Summary -->
       <div class="space-y-1.5 pb-0.5">
         <div class="relative">
           <input type="text" id="fm-global-search" placeholder="🔎 חפש ספר, קופון, קנייה, תזכורת או הוצאה..." autocomplete="off"
@@ -1601,7 +1601,7 @@
           </div>
         </button>
 
-        <!-- 8. ניהול חשבונות וסיסמאות (v2.2.138) -->
+        <!-- 8. ניהול חשבונות וסיסמאות (v2.2.139) -->
         <button type="button" data-open-module="accounts" class="group w-full bg-gradient-to-l from-slate-100/90 via-white to-indigo-50/40 border border-slate-300/80 hover:border-indigo-400 rounded-2xl px-4 py-3.5 min-h-[72px] shadow-sm hover:shadow-md active:scale-[0.99] transition-all flex items-center justify-between gap-3 text-right">
           <div class="flex items-center gap-3 min-w-0 flex-1">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-800 to-indigo-900 text-amber-300 flex items-center justify-center shadow-sm shrink-0">
@@ -1622,7 +1622,7 @@
 
     </section>
 
-    <!-- ==================== MODULE: ACCOUNTS & PASSWORDS VAULT (v2.2.138) ==================== -->
+    <!-- ==================== MODULE: ACCOUNTS & PASSWORDS VAULT (v2.2.139) ==================== -->
     <section id="view-accounts" class="main-view hidden space-y-3.5 anim-fade-up pb-20">
       <div id="fm-accounts-root" class="space-y-3.5"></div>
     </section>
@@ -1818,7 +1818,7 @@
 
       <!-- TORAH SUBTAB: SELECTOR (סדר יום קודש עבור אליהו היקר) -->
       <div id="torah-panel-selector" class="torah-panel space-y-2">
-        <!-- v2.2.138: Compact Dark Glass Luxury Hero Card (#2) so all 3 cards fit without scrolling -->
+        <!-- v2.2.139: Compact Dark Glass Luxury Hero Card (#2) so all 3 cards fit without scrolling -->
         <div id="selector-dg-hero" class="relative overflow-hidden rounded-2xl px-3 py-2.5 text-white shadow-lg border border-amber-400/40" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 65%,#312e81 100%);">
           <div class="pointer-events-none absolute -left-8 -top-8 w-24 h-24 rounded-full" style="background:radial-gradient(circle,rgba(251,191,36,0.22),transparent 70%);"></div>
           <div class="relative z-10 flex items-center justify-between gap-2">
@@ -1918,9 +1918,9 @@
           <button id="btn-open-add-book" type="button" class="hidden">+ הוסף ספר</button>
         </div>
 
-        <!-- v2.2.138 Step 1: Full-Screen Category Graph Hub + iPhone-style Swipe-Up Bar -->
+        <!-- v2.2.139 Step 1: Full-Screen Category Graph Hub + iPhone-style Swipe-Up Bar -->
         <div id="books-hub-screen" class="hub-full space-y-3">
-          <!-- v2.2.138: Integrated Dark Glass nav row inside full-screen graph -->
+          <!-- v2.2.139: Integrated Dark Glass nav row inside full-screen graph -->
           <div id="books-hub-top-pills" class="flex items-center justify-between gap-1.5 pb-1">
             <div class="flex items-center gap-1 overflow-x-auto" style="scrollbar-width:none;">
               <button type="button" onclick="if(typeof switchTorahTab==='function')switchTorahTab('selector');else document.querySelector('[data-torah-tab=selector]')?.click();"
@@ -1960,7 +1960,7 @@
           </div>
         </div>
 
-        <!-- v2.2.138 Step 2: Clean Compact Books List Screen (with categories: הלכה, תנ"ך, גמרא, משניות...) -->
+        <!-- v2.2.139 Step 2: Clean Compact Books List Screen (with categories: הלכה, תנ"ך, גמרא, משניות...) -->
         <div id="books-list-screen" class="hidden space-y-2 anim-fade-up">
           <div id="books-drawer-handle" class="w-12 h-1.5 rounded-full bg-slate-300 mx-auto my-0.5 cursor-pointer" title="החלק למטה או לחץ לחזרה לגרף" onclick="window.forMeOpenBooksList(false)"></div>
           <div class="flex items-center justify-between gap-2 px-0.5">
@@ -2197,7 +2197,7 @@
             </div>
           </div>
         </div>
-        <!-- v2.2.138: Floating bottom-left '+' button to update study progress -->
+        <!-- v2.2.139: Floating bottom-left '+' button to update study progress -->
         <button id="btn-fab-update-study" type="button" title="עדכן לימוד" aria-label="עדכן לימוד"
           onclick="if(typeof openModal==='function'){openModal('modal-book-update-sheet');setTimeout(()=>document.getElementById('fast-reached-input')?.focus(),120);}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
@@ -2327,14 +2327,14 @@
         <button id="btn-reset-defaults" type="button" class="px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 text-xs font-medium">שחזר ברירת מחדל</button>
       </div>
 
-      <!-- v2.2.138: Live Settings Search Bar (from #5) -->
+      <!-- v2.2.139: Live Settings Search Bar (from #5) -->
       <div class="relative">
         <input type="text" id="settings-search-input" placeholder="🔎 חפש הגדרה..." autocomplete="off"
           class="w-full px-4 py-2.5 pl-9 rounded-2xl bg-slate-900/75 border border-amber-300/35 text-white placeholder-slate-400 text-sm font-semibold focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20" />
         <button type="button" id="btn-settings-search-clear" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/15 text-amber-200 text-xs font-bold flex items-center justify-center">✕</button>
       </div>
 
-      <!-- v2.2.138: Dark Glass Quick Rows (from #2) -->
+      <!-- v2.2.139: Dark Glass Quick Rows (from #2) -->
       <div id="dg-quick-settings" class="space-y-3">
         <div>
           <div class="text-[11px] font-extrabold text-amber-300 mb-1.5 px-1">אבטחה, מראה ושאלונים</div>
@@ -2383,7 +2383,7 @@
               <span class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center text-base shrink-0">🔄</span>
               <div class="flex-1 min-w-0">
                 <div class="text-[13px] font-extrabold text-amber-100">בדוק ועדכן גרסה</div>
-                <div id="dg-update-sub" class="text-[10.5px] text-slate-300">גרסה נוכחית: v2.2.138 • עדכון חי בלי חנות</div>
+                <div id="dg-update-sub" class="text-[10.5px] text-slate-300">גרסה נוכחית: v2.2.139 • עדכון חי בלי חנות</div>
               </div>
               <span id="dg-update-badge" class="text-[10px] font-extrabold text-emerald-300 shrink-0">בדוק</span>
             </div>
@@ -2787,12 +2787,12 @@
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 text-[11px] text-slate-700">
               <div class="font-bold text-slate-900">היסטוריית גרסאות</div>
-              <div><b>v2.2.138</b> — כפתור "ראשי" בולט וזמין תמיד בכותרת העליונה: קופץ מיד לחלון הראשי ומאפס את היסטוריית המסכים, כך שלחיצה על חזור מהראשי יוצאת ישר מהאפליקציה.</div>
-              <div><b>v2.2.138</b> — טאב "מזונות וילדים" חדש בפיננסי: סכום חודשי, יום תשלום, חלוקה לילדים, ירידת תשלום אוטומטית בגיל 18 עם ספירה לאחור (שנים, ימים ודקות), ורישום תשלומים נוספים שנכנסים ישר לארנק.</div>
-              <div><b>v2.2.138</b> — אחסון תמונות בבאנר עבר ל־IndexedDB (ללא מגבלת 20 — תומך עד 500 תמונות, דחיסת Blob חסכונית, טעינה עצלה והעברה אוטומטית מהאחסון הישן).</div>
-              <div><b>v2.2.138</b> — עיצוב #4 שולחן לימוד (Focus Study Desk) למסך ספר בודד: כותרת ירוקה נעולה, כרטיס סימנייה בולט להמשך, וטופס עדכון מרכזי ללא קפיצות מסך.</div>
-              <div><b>v2.2.138</b> — תיקון מלא ליציאה בלחיצת חזור (הוספת @capacitor/app + ברירת מחדל ליציאה מיידית), הגדלה וריווח של השורות במסך הבית, ועיצוב ספרייה יוקרתי תלת־ממדי למסך ספרי לימוד.</div>
-              <div><b>v2.2.138</b> — תוקן באג תזכורות הקופונים: תזכורת חד־פעמית עם תאריך (למשל קופון עם 1,000 יום תוקף) תופעל אך ורק 7 ימים לפני הפקיעה ולא כל יום ב־10:00.</div>
+              <div><b>v2.2.139</b> — כפתור "ראשי" בולט וזמין תמיד בכותרת העליונה: קופץ מיד לחלון הראשי ומאפס את היסטוריית המסכים, כך שלחיצה על חזור מהראשי יוצאת ישר מהאפליקציה.</div>
+              <div><b>v2.2.139</b> — טאב "מזונות וילדים" חדש בפיננסי: סכום חודשי, יום תשלום, חלוקה לילדים, ירידת תשלום אוטומטית בגיל 18 עם ספירה לאחור (שנים, ימים ודקות), ורישום תשלומים נוספים שנכנסים ישר לארנק.</div>
+              <div><b>v2.2.139</b> — אחסון תמונות בבאנר עבר ל־IndexedDB (ללא מגבלת 20 — תומך עד 500 תמונות, דחיסת Blob חסכונית, טעינה עצלה והעברה אוטומטית מהאחסון הישן).</div>
+              <div><b>v2.2.139</b> — עיצוב #4 שולחן לימוד (Focus Study Desk) למסך ספר בודד: כותרת ירוקה נעולה, כרטיס סימנייה בולט להמשך, וטופס עדכון מרכזי ללא קפיצות מסך.</div>
+              <div><b>v2.2.139</b> — תיקון מלא ליציאה בלחיצת חזור (הוספת @capacitor/app + ברירת מחדל ליציאה מיידית), הגדלה וריווח של השורות במסך הבית, ועיצוב ספרייה יוקרתי תלת־ממדי למסך ספרי לימוד.</div>
+              <div><b>v2.2.139</b> — תוקן באג תזכורות הקופונים: תזכורת חד־פעמית עם תאריך (למשל קופון עם 1,000 יום תוקף) תופעל אך ורק 7 ימים לפני הפקיעה ולא כל יום ב־10:00.</div>
               <div><b>v2.2.28</b> — 4 עיצובים מתחלפים לחלון ספרי לימוד: 1. בית מדרש קלאסי, 2. שורות בא"ח כפיר, 3. מינימליזם iOS נקי, 6. זכוכית חלבית (Glass).</div>
               <div><b>v2.2.27</b> — סטודיו עיצוב ותצוגה מלא בהגדרות (ערכות צבע, מצב כהה, גודל טקסט, שורות/קוביות, צפיפות, פינות) + אפקטים וצורות לחלון התמונות (5/10/15/30ש׳, דעיכה/זום/החלקה, מלבני/עגול/רחב).</div>
               <div><b>v2.2.26</b> — הוסרו המעלות בהדר ובמקומן נוסף חלון תמונות מתחלפות (העלאת מספר תמונות, בחירת 10 או 15 שניות, שמירה מקומית).</div>
@@ -3033,13 +3033,13 @@
         <div id="finance-list" class="space-y-2"></div>
       </div>
 
-      <!-- Sub-Panel 2: Future Forecast (v2.2.138 Interactive Monthly Budget & Debt Planner) -->
+      <!-- Sub-Panel 2: Future Forecast (v2.2.139 Interactive Monthly Budget & Debt Planner) -->
       <div id="fin-panel-forecast" class="hidden space-y-3.5">
         <div id="fm-budget-planner-root" class="space-y-3.5"></div>
         <div id="forecast-monthly-summary" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Sub-Panel 3: Alimony, Children Age-18 Countdown & Extra Wallet Payments (v2.2.138) -->
+      <!-- Sub-Panel 3: Alimony, Children Age-18 Countdown & Extra Wallet Payments (v2.2.139) -->
       <div id="fin-panel-alimony" class="hidden space-y-3.5">
         <div id="fm-alimony-root" class="space-y-3.5"></div>
       </div>
@@ -3497,7 +3497,7 @@
           </div>
         </div>
 
-        <!-- TEFILLIN FIELDS (v2.2.138) -->
+        <!-- TEFILLIN FIELDS (v2.2.139) -->
         <div id="smart-fields-tefillin_rt" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">האם הנחת תפילין היום?</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -3510,7 +3510,7 @@
           </div>
         </div>
 
-        <!-- TEHILLIM FIELDS (v2.2.138) -->
+        <!-- TEHILLIM FIELDS (v2.2.139) -->
         <div id="smart-fields-tehillim" class="hidden space-y-3">
           <div id="smart-tehillim-prompt" class="text-xs font-bold text-slate-700">קראת את יום התהילים היום?</div>
           <div class="grid grid-cols-1 gap-2">
@@ -3524,7 +3524,7 @@
           </div>
         </div>
 
-        <!-- KORBANOT FIELDS (v2.2.138) -->
+        <!-- KORBANOT FIELDS (v2.2.139) -->
         <div id="smart-fields-korbanot" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">אמירת קורבנות היום:</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -3584,7 +3584,7 @@
           </div>
         </div>
 
-        <!-- AFTER SHACHARIT PRAYERS (v2.2.138) -->
+        <!-- AFTER SHACHARIT PRAYERS (v2.2.139) -->
         <div id="smart-fields-after_shacharit" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">אמירת תפילות לאחר תפילת שחרית:</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -6283,7 +6283,7 @@ function jsonOut(obj) {
         : rawItemsAll;
       updateRingBanner('morning', rawItems);
 
-      // Smart Auto-Order (v2.2.138): unfilled FIRST, ANY filled (done or smartMeta answered) drops BELOW
+      // Smart Auto-Order (v2.2.139): unfilled FIRST, ANY filled (done or smartMeta answered) drops BELOW
       const isFilledM = (it) => Boolean(it && it.done);
       const ordered = [...rawItems].sort((a, b) => {
         const doneDiff = Number(isFilledM(a)) - Number(isFilledM(b));
@@ -6480,7 +6480,7 @@ function jsonOut(obj) {
         }
       }
 
-      // Smart Auto-Order (v2.2.138): unfilled FIRST, filled drops BELOW; order: mincha -> arvit -> shema_bedtime -> others -> tikkun_chatzot LAST
+      // Smart Auto-Order (v2.2.139): unfilled FIRST, filled drops BELOW; order: mincha -> arvit -> shema_bedtime -> others -> tikkun_chatzot LAST
       const isFilledE = (it) => Boolean(it && it.done);
       const eveningRank = (it) => {
         if (!it) return 50;
@@ -6976,7 +6976,7 @@ function jsonOut(obj) {
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.2.138';
+    const APP_VERSION = 'v2.2.139';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -8395,7 +8395,7 @@ function jsonOut(obj) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async () => {
-        // v2.2.138: Faster upload payload (960px / 0.68 quality cuts size ~65% while keeping text sharp)
+        // v2.2.139: Faster upload payload (960px / 0.68 quality cuts size ~65% while keeping text sharp)
         const compressed = await compressCouponImageDataUrl(String(reader.result || ''), 960, 0.68);
         showCouponAiImageThumb(compressed, '📎 ' + (file.name || 'צילום קופון'));
         analyzeCouponImageWithAI(compressed);
@@ -12076,6 +12076,15 @@ function jsonOut(obj) {
           }
           const visSection = document.querySelector('.main-view:not(.hidden)');
           const visView = visSection ? visSection.id.replace(/^view-/, '') : (state.activeView || 'home');
+          // Always return from a single book to the Books List FIRST (before unwinding navStack to selector/home)
+          if (visView === 'torah' && state.torahTab === 'book-view') {
+            switchTorahTab('books', true);
+            if (typeof window.forMeOpenBooksList === 'function') window.forMeOpenBooksList(true);
+            while (navStack.length > 0 && navStack[navStack.length - 1].torahTab === 'book-view') navStack.pop();
+            if (navStack.length > 0 && navStack[navStack.length - 1].torahTab === 'books') navStack.pop();
+            if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'torah', torahTab: 'books' }, ''); } catch (e) {} }
+            return true;
+          }
           if (navStack.length > 0) {
             const target = navStack.pop();
             if (target.view === 'torah') {
@@ -12107,7 +12116,7 @@ function jsonOut(obj) {
             if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {} }
             return true;
           }
-          // v2.2.138: If user jumped here via top "ראשי" button, Back exits immediately without restoring previous screens
+          // v2.2.139: If user jumped here via top "ראשי" button, Back exits immediately without restoring previous screens
           if (window._forMeFreshHome) {
             window._forMeFreshHome = false;
             try { if (Array.isArray(navStack)) navStack.length = 0; } catch (e) {}
@@ -12117,7 +12126,7 @@ function jsonOut(obj) {
             }
             return false;
           }
-          // On home screen: apply user's backExitMode preference (v2.2.138 default: immediate clean exit)
+          // On home screen: apply user's backExitMode preference (v2.2.139 default: immediate clean exit)
           const savedV2 = localStorage.getItem('for_me_back_exit_mode_v2');
           const exitMode = savedV2 || (state && state.backExitMode_v2) || 'double';
           if (exitMode === 'immediate') {
@@ -12828,7 +12837,7 @@ window.getCapPlugin = function(name) {
       </div>
 
       <div class="p-4 space-y-3 overflow-y-auto flex-1">
-        <!-- v2.2.138: Banner Display Mode + Transparency Slider -->
+        <!-- v2.2.139: Banner Display Mode + Transparency Slider -->
         <div class="bg-gradient-to-l from-indigo-950 to-slate-900 text-white border border-amber-400/35 rounded-2xl p-3 space-y-2.5">
           <div class="text-xs font-extrabold text-amber-200">🖼️ תצוגת התמונה בבאנר הראשי:</div>
           <div class="grid grid-cols-2 gap-1.5">
@@ -12839,7 +12848,7 @@ window.getCapPlugin = function(name) {
             <span class="text-[11px] font-bold text-amber-100 whitespace-nowrap">שקיפות הרקע: <strong id="bp-opacity-val">38%</strong></span>
             <input type="range" id="bp-opacity-slider" min="5" max="100" value="38" class="flex-1 accent-amber-400" />
           </div>
-          <!-- v2.2.138: Smart Photo Focus/Fit by Image Dimensions -->
+          <!-- v2.2.139: Smart Photo Focus/Fit by Image Dimensions -->
           <div class="space-y-1 pt-1 border-t border-white/10">
             <div class="text-[11px] font-bold text-amber-100">מיקוד והתאמת תמונה:</div>
             <div id="bp-fit-modes" class="grid grid-cols-3 gap-1.5">
@@ -12848,7 +12857,7 @@ window.getCapPlugin = function(name) {
               <button type="button" data-bp-fit="center" class="px-2 py-1.5 rounded-xl text-[10.5px] font-extrabold border border-white/15 bg-white/10 text-slate-200 transition">מרכז מלא</button>
             </div>
           </div>
-          <!-- v2.2.138: 8 Cinematic Photo Transition Effects + Random Cycle -->
+          <!-- v2.2.139: 8 Cinematic Photo Transition Effects + Random Cycle -->
           <div class="space-y-1.5 pt-2 border-t border-white/10">
             <div class="text-[11px] font-bold text-amber-100">✨ אפקט מעבר בין תמונות:</div>
             <div id="bp-fx-modes" class="grid grid-cols-3 gap-1.5">
@@ -13571,7 +13580,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.138: Customizable Progress Tags Settings Modal (פרק, סימן, סעיף...) -->
+  <!-- v2.2.139: Customizable Progress Tags Settings Modal (פרק, סימן, סעיף...) -->
   <div id="modal-progress-tags-settings" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-[60] hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
       <div class="px-4 py-3 bg-[#064e3b] text-white flex items-center justify-between">
@@ -13922,7 +13931,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.138: Multi-Step Questionnaire Editor Modal -->
+  <!-- v2.2.139: Multi-Step Questionnaire Editor Modal -->
   <div id="modal-questionnaire-editor" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-[65] hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
       <div class="px-4 py-3.5 bg-[#0f172a] text-white flex items-center justify-between shrink-0">
@@ -13948,7 +13957,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.138: Dynamic Multi-Step Questionnaire Runner Modal -->
+  <!-- v2.2.139: Dynamic Multi-Step Questionnaire Runner Modal -->
   <div id="modal-dynamic-questionnaire" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-[65] hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
       <div class="px-4 py-3.5 bg-[#064e3b] text-white flex items-center justify-between shrink-0">
@@ -14163,7 +14172,7 @@ window.getCapPlugin = function(name) {
         });
         body.appendChild(grid);
 
-        // v2.2.138: One-tap negative / missed button (marks item NOT done + negative status + closes modal)
+        // v2.2.139: One-tap negative / missed button (marks item NOT done + negative status + closes modal)
         const itemsNow = getListItems(dqState.listKey);
         const curItem = itemsNow.find(i => String(i.id) === dqState.itemId);
         const isMikveh = curItem && (curItem.smartType === 'mikveh' || (curItem.title || '').includes('מקווה'));
@@ -14392,7 +14401,7 @@ window.getCapPlugin = function(name) {
         const today = getLocalDayKey();
         if (!forceToday && state.lastDailySederResetDate === today) return false;
 
-        // One-time fix for v2.2.138: clear accidental Monday->Tuesday (2026-12-22) carryover
+        // One-time fix for v2.2.139: clear accidental Monday->Tuesday (2026-12-22) carryover
         const fixKey = 'for_me_v2240_tue_reset_fixed';
         if (!localStorage.getItem(fixKey) && today === '2026-12-22') {
           try { localStorage.setItem(fixKey, '1'); } catch (e) {}
@@ -14479,7 +14488,7 @@ window.getCapPlugin = function(name) {
           if (window.__fmV2240BackAttached) return true;
           window.__fmV2240BackAttached = true;
 
-          // v2.2.138: Also return to Home main window when reopening app from background
+          // v2.2.139: Also return to Home main window when reopening app from background
           appPlugin.addListener('appStateChange', (st) => {
             if (st && st.isActive && typeof window.forMeReturnToHomeOnResume === 'function') {
               window.forMeReturnToHomeOnResume();
@@ -14572,7 +14581,7 @@ window.getCapPlugin = function(name) {
       }
     })();
   
-      // v2.2.138: Keep Dark Glass bio row status synced with hidden #settings-bio-status
+      // v2.2.139: Keep Dark Glass bio row status synced with hidden #settings-bio-status
       (function syncDgBioStatus() {
         const srcEl = document.getElementById('settings-bio-status');
         const dstEl = document.getElementById('dg-bio-status-text');
@@ -14595,7 +14604,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Sync Dark Glass Selector Hero 3 live counters (בוקר / לימוד / ערב) */
+  /* v2.2.139: Sync Dark Glass Selector Hero 3 live counters (בוקר / לימוד / ערב) */
   (function initSelectorDgStats() {
     function updateSelectorDgStats() {
       const mEl = document.getElementById('sel-dg-morning');
@@ -14630,7 +14639,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: One-time clean data wipe (money, coupons, prayers history, books, lists) while keeping settings & auth */
+  /* v2.2.139: One-time clean data wipe (money, coupons, prayers history, books, lists) while keeping settings & auth */
   window.forMeCleanDataReset = function(skipConfirm) {
     if (!skipConfirm) {
       if (!confirm('למחוק את כל הנתונים (כסף, מעשר, קופונים, ספרים, היסטוריית תפילות, רשימות ותיקונים) ולהשאיר את כל ההגדרות, טביעת האצבע והעיצוב?')) return;
@@ -14699,7 +14708,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Category Study Share Report (counts by category only across 6 timeframes) */
+  /* v2.2.139: Category Study Share Report (counts by category only across 6 timeframes) */
   (function initBooksCategoryReport() {
     let activeDays = 30;
     const COLORS = ['#fbbf24', '#34d399', '#60a5fa', '#c084fc', '#fb7185', '#2dd4bf', '#f97316'];
@@ -14794,7 +14803,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Toggle between Books Hub (Graph + entry bar) and Clean Compact Books List */
+  /* v2.2.139: Toggle between Books Hub (Graph + entry bar) and Clean Compact Books List */
   window.forMeOpenBooksList = function(showList) {
     const hub = document.getElementById('books-hub-screen');
     const list = document.getElementById('books-list-screen');
@@ -14824,7 +14833,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: iPhone-style swipe-up/down gestures for Books Hub <-> Books List */
+  /* v2.2.139: iPhone-style swipe-up/down gestures for Books Hub <-> Books List */
   document.addEventListener('DOMContentLoaded', function() {
     const f = document.getElementById('books-swipe-footer');
     if (f) {
@@ -14848,7 +14857,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Keep white #torah-sub-nav hidden while #torah-panel-books is active so dark graph fills the screen */
+  /* v2.2.139: Keep white #torah-sub-nav hidden while #torah-panel-books is active so dark graph fills the screen */
   document.addEventListener('DOMContentLoaded', function() {
     const booksPanel = document.getElementById('torah-panel-books');
     const subNav = document.getElementById('torah-sub-nav');
@@ -14863,7 +14872,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Force window scroll to 0 and reset inner scroll when switching tabs */
+  /* v2.2.139: Force window scroll to 0 and reset inner scroll when switching tabs */
   (function lockOuterScroll() {
     window.addEventListener('scroll', () => { if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0); }, { passive: true });
     document.addEventListener('DOMContentLoaded', () => { window.scrollTo(0, 0); });
@@ -14871,7 +14880,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Smart aspect-ratio photo focus/fit for Home banner & preview slider */
+  /* v2.2.139: Smart aspect-ratio photo focus/fit for Home banner & preview slider */
   (function initBannerSmartFocus() {
     const FIT_KEY = 'for_me_banner_photo_fit_v1';
     let fitMode = localStorage.getItem(FIT_KEY) || 'smart'; // 'smart' | 'top' | 'center'
@@ -14940,7 +14949,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Global Search + Daily Goal Strip + Weekly Motzaei Shabbat WhatsApp Summary */
+  /* v2.2.139: Global Search + Daily Goal Strip + Weekly Motzaei Shabbat WhatsApp Summary */
   window.forMeSendWeeklySummaryWA = function() {
     try {
       const s = (typeof state === 'object' && state) ? state : {};
@@ -15072,7 +15081,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-  <!-- v2.2.138: #6 Quick Capture ("רשום בשנייה") -->
+  <!-- v2.2.139: #6 Quick Capture ("רשום בשנייה") -->
   <div id="fm-qc-overlay"></div>
   <div id="fm-qc-menu">
     <button type="button" class="fm-qc-opt" data-qc-type="expense"><span>💰</span><span>הוצאה / מעשר</span></button>
@@ -15208,7 +15217,7 @@ window.getCapPlugin = function(name) {
     })();
   </script>
 
-  <!-- v2.2.138: Live Notifications & Connection Status Diagnostics Modal -->
+  <!-- v2.2.139: Live Notifications & Connection Status Diagnostics Modal -->
   <div id="modal-push-diag" dir="rtl" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl p-4 sm:p-5 text-white border border-amber-400/40 shadow-2xl space-y-3" style="background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="flex items-center justify-between gap-2">
@@ -15342,7 +15351,7 @@ window.getCapPlugin = function(name) {
   <canvas id="fm-celebration-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
   <div id="fm-celebration-badge" dir="rtl" style="position:fixed;top:17%;left:50%;transform:translateX(-50%) scale(0.72);z-index:10000;pointer-events:none;opacity:0;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1),opacity 0.32s ease;background:linear-gradient(145deg,rgba(15,23,42,0.94),rgba(30,27,75,0.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(251,191,36,0.58);box-shadow:0 20px 50px rgba(2,6,23,0.52),0 0 0 1px rgba(255,255,255,0.08) inset,0 0 28px rgba(251,191,36,0.16);color:#fffbeb;padding:14px 26px 13px;border-radius:22px;overflow:hidden;max-width:86vw;min-width:225px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;"></div>
   <script>
-    /* v2.2.138: Full 22-Effect Celebration Engine (no repeats until cycle ends!) */
+    /* v2.2.139: Full 22-Effect Celebration Engine (no repeats until cycle ends!) */
     (function initV2263StudyCelebration() {
       const COLORS = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#c084fc', '#fb7185', '#fde68a', '#2dd4bf', '#f97316', '#ffffff'];
       const GOLD = ['#fde68a', '#fbbf24', '#f59e0b', '#d97706', '#fffbeb'];
@@ -15550,7 +15559,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 <script>
-  /* v2.2.138: Exact edge-to-edge sizing for full-screen Books Hub between header & bottom ticker */
+  /* v2.2.139: Exact edge-to-edge sizing for full-screen Books Hub between header & bottom ticker */
   (function syncHubEdgeToEdge() {
     function measure() {
       const hdr = document.getElementById('main-app-header');
@@ -15568,7 +15577,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: In-App Live Update Checker (GitHub Pages version.json + cache refresh) */
+  /* v2.2.139: In-App Live Update Checker (GitHub Pages version.json + cache refresh) */
   (function initFmOtaUpdater() {
     const CURRENT_VER = '2.2.86';
     const REMOTE_VER_URL = 'https://eliyahu-elkaslassi.github.io/For-me/version.json';
@@ -15663,7 +15672,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Live Reminders Split Bar (Countdown | Elapsed count-up) */
+  /* v2.2.139: Live Reminders Split Bar (Countdown | Elapsed count-up) */
   (function initFmReminderTimers() {
     function pad2(n) { return String(Math.floor(Math.max(0, n))).padStart(2, '0'); }
 
@@ -15731,7 +15740,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Ensure 'קראתי יום התהילים' item exists in Morning Seder */
+  /* v2.2.139: Ensure 'קראתי יום התהילים' item exists in Morning Seder */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       if (typeof state === 'object' && state && Array.isArray(state.morningItems)) {
@@ -15755,7 +15764,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Ensure Mincha & Arvit exist in Evening Seder and shorten Tehillim note */
+  /* v2.2.139: Ensure Mincha & Arvit exist in Evening Seder and shorten Tehillim note */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       let changed = false;
@@ -15803,7 +15812,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Ensure 'אמירת קורבנות' exists in Morning Seder */
+  /* v2.2.139: Ensure 'אמירת קורבנות' exists in Morning Seder */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       if (typeof state === 'object' && state && Array.isArray(state.morningItems)) {
@@ -15826,7 +15835,7 @@ window.getCapPlugin = function(name) {
   });
 </script>
 
-  <!-- v2.2.138: Driving Detection & Tefilat Haderech Settings Modal -->
+  <!-- v2.2.139: Driving Detection & Tefilat Haderech Settings Modal -->
   <div id="modal-driving-tefila" dir="rtl" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl p-4 sm:p-5 text-white border border-amber-400/40 shadow-2xl space-y-3.5" style="background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="flex items-center justify-between gap-2">
@@ -15860,7 +15869,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.138: Tefilat Haderech Popup (Said / Snooze 15 / Snooze 20) -->
+  <!-- v2.2.139: Tefilat Haderech Popup (Said / Snooze 15 / Snooze 20) -->
   <div id="modal-tefilat-haderech-popup" dir="rtl" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-xs rounded-3xl p-5 text-white border border-amber-400/60 shadow-2xl space-y-4 text-center" style="background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="text-4xl">🚗</div>
@@ -15880,7 +15889,7 @@ window.getCapPlugin = function(name) {
   </div>
 
 <script>
-  /* v2.2.138: Driving Detection & Tefilat Haderech Reminder Engine */
+  /* v2.2.139: Driving Detection & Tefilat Haderech Reminder Engine */
   (function initDrivingTefila() {
     const PREF_KEY = 'for_me_driving_tefila_v1';
     let timerId = null;
@@ -16007,7 +16016,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: Korbanot live counter report & clear-all checks */
+  /* v2.2.139: Korbanot live counter report & clear-all checks */
   window.forMeUpdateKorbanotReport = function() {
     const ids = ['all','noam','patach','hineni','zohar','chana','ribon','adon'];
     let c = 0;
@@ -16031,7 +16040,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.138: After-Shacharit Prayers report counter, clear-all, and auto-ensure item */
+  /* v2.2.139: After-Shacharit Prayers report counter, clear-all, and auto-ensure item */
   (function() {
     const KEYS = ['vayomer','ledavid','ikarim','zechirot','lashon','avot','bereshit','ramban','haman','yirah','tshuva','bakashot','banim','batzug','parnasa','shira','nesiim','ishmael'];
     window.forMeUpdateAfterShacharitReport = function() {
@@ -16076,7 +16085,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-  <!-- v2.2.138: תפלה קודם הלימוד (shown before Books Graph until confirmed today) -->
+  <!-- v2.2.139: תפלה קודם הלימוד (shown before Books Graph until confirmed today) -->
   <div id="modal-tefila-before-study" dir="rtl" class="hidden fixed inset-0 z-[72] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-amber-400/55 shadow-2xl" style="background:linear-gradient(165deg,#0f172a 0%,#1e1b4b 60%,#090d16 100%);">
       <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#fbbf24,#fef08a,#f59e0b,transparent);"></div>
@@ -16096,7 +16105,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.138: תפלה לאחר הלימוד (shown when leaving Evening Seder until confirmed today) -->
+  <!-- v2.2.139: תפלה לאחר הלימוד (shown when leaving Evening Seder until confirmed today) -->
   <div id="modal-tefila-after-study" dir="rtl" class="hidden fixed inset-0 z-[72] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-emerald-400/55 shadow-2xl" style="background:linear-gradient(165deg,#052e16 0%,#0f172a 60%,#090d16 100%);">
       <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#34d399,#fde68a,#10b981,transparent);"></div>
@@ -16117,7 +16126,7 @@ window.getCapPlugin = function(name) {
   </div>
 
 <script>
-  /* v2.2.138: Tefila Before Study (on entering Books) & After Study (on leaving Evening Seder) */
+  /* v2.2.139: Tefila Before Study (on entering Books) & After Study (on leaving Evening Seder) */
   (function initStudyTefilot() {
     function todayKey() {
       return new Date().toISOString().slice(0, 10);
@@ -16210,7 +16219,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-  <!-- v2.2.138: Alimony & Children Age-18 Countdown + Extra Payments to Wallet -->
+  <!-- v2.2.139: Alimony & Children Age-18 Countdown + Extra Payments to Wallet -->
   <script>
     (function initAlimonyModule() {
       const AL_STORAGE_KEY = 'for_me_alimony_v1';
@@ -16835,7 +16844,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.138: Local Accounts & Passwords Vault -->
+  <!-- v2.2.139: Local Accounts & Passwords Vault -->
   <script>
     (function initAccountsVault() {
       const VAULT_KEY = 'for_me_accounts_vault_v1';
@@ -17206,7 +17215,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.138: Weekend Catch-Up (Friday & Saturday completion until Sunday 00:00 / end of Sunday) -->
+  <!-- v2.2.139: Weekend Catch-Up (Friday & Saturday completion until Sunday 00:00 / end of Sunday) -->
   <script>
     (function initWeekendCatchup() {
       let curDayKey = null;     // 'YYYY-MM-DD'
@@ -17542,7 +17551,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.138: Evening "One Good Thing That Happened Today" Journal Row -->
+  <!-- v2.2.139: Evening "One Good Thing That Happened Today" Journal Row -->
   <script>
     (function initGoodThingToday() {
       let showHistory = false;
@@ -17643,7 +17652,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-<!-- v2.2.138: High-Capacity IndexedDB State Mirror + Live Storage Meter Modal -->
+<!-- v2.2.139: High-Capacity IndexedDB State Mirror + Live Storage Meter Modal -->
 <div id="modal-storage-info" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4" style="z-index:94;">
   <div class="w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl border border-indigo-400/35 text-white" style="background:linear-gradient(155deg,#0f172a 0%,#1e1b4b 100%);">
     <div class="flex items-center justify-between gap-2">
@@ -18178,7 +18187,7 @@ window.getCapPlugin = function(name) {
     });
   </script>
 
-<!-- v2.2.138: אמירת תיקון הכללי בסדר בוקר עם מעבר אוטומטי לסדר ערב ב-13:00 אם לא סומן -->
+<!-- v2.2.139: אמירת תיקון הכללי בסדר בוקר עם מעבר אוטומטי לסדר ערב ב-13:00 אם לא סומן -->
 <script>
   (function initTikkunHaklaliRollover() {
     const TIKKUN_ID = 'm_smart_tikkun_haklali';
@@ -18316,7 +18325,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.138: תכנון תקציבי לעתיד — הכנסות, הוצאות, חישוב חי בזמן הקלדה וניהול כיסוי חוב חודש-אחרי-חודש -->
+<!-- v2.2.139: תכנון תקציבי לעתיד — הכנסות, הוצאות, חישוב חי בזמן הקלדה וניהול כיסוי חוב חודש-אחרי-חודש -->
 <script>
   (function initFutureBudgetPlanner() {
     const HE_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -18949,7 +18958,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.138: קריאת שמע על המיטה (כולל מילוי על אתמול) -->
+<!-- v2.2.139: קריאת שמע על המיטה (כולל מילוי על אתמול) -->
 <div id="modal-shema-bedtime" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-indigo-400/50 shadow-2xl" style="background:linear-gradient(165deg,#1e1b4b 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#818cf8,#fde68a,#34d399,transparent);"></div>
@@ -19007,7 +19016,7 @@ window.getCapPlugin = function(name) {
   </div>
 </div>
 
-<!-- v2.2.138: אמירת תיקון חצות לאחר חצות (רשות — לא נכלל בגרף) -->
+<!-- v2.2.139: אמירת תיקון חצות לאחר חצות (רשות — לא נכלל בגרף) -->
 <div id="modal-tikkun-chatzot" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-purple-400/50 shadow-2xl" style="background:linear-gradient(165deg,#2e1065 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#c084fc,#fde68a,#818cf8,transparent);"></div>
@@ -19048,7 +19057,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.138: קריאת שמע על המיטה (היום/אתמול) ותיקון חצות (רשות, לא בגרף) */
+  /* v2.2.139: קריאת שמע על המיטה (היום/אתמול) ותיקון חצות (רשות, לא בגרף) */
   (function initEveningBedtimeItems() {
     const SB_ID = 'e_smart_shema_bedtime';
     const TC_ID = 'e_smart_tikkun_chatzot';
@@ -19340,7 +19349,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.138: הדלקת נרות לצדיקים (יום ההילולה) — עם מעבר אוטומטי לערב ב-13:00 -->
+<!-- v2.2.139: הדלקת נרות לצדיקים (יום ההילולה) — עם מעבר אוטומטי לערב ב-13:00 -->
 <div id="modal-tzaddik-candles" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-amber-400/55 shadow-2xl" style="background:linear-gradient(165deg,#451a03 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#fbbf24,#fde68a,#f59e0b,transparent);"></div>
@@ -19388,7 +19397,7 @@ window.getCapPlugin = function(name) {
   </div>
 </div>
 
-<!-- v2.2.138: היסטוריה ומעקב רצף לתפילות ולסדר היום (שבועי / חודשי) -->
+<!-- v2.2.139: היסטוריה ומעקב רצף לתפילות ולסדר היום (שבועי / חודשי) -->
 <div id="modal-prayer-history" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-lg rounded-3xl overflow-hidden text-white border border-sky-400/45 shadow-2xl max-h-[88vh] flex flex-col" style="background:linear-gradient(165deg,#0c4a6e 0%,#0f172a 55%,#090d16 100%);">
     <div class="h-1 w-full shrink-0" style="background:linear-gradient(90deg,transparent,#38bdf8,#fde68a,#34d399,transparent);"></div>
@@ -19419,7 +19428,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.138: נרות לצדיקים (עם מעבר אוטומטי ב-13:00 לערב) + היסטוריית תפילות שבועית/חודשית */
+  /* v2.2.139: נרות לצדיקים (עם מעבר אוטומטי ב-13:00 לערב) + היסטוריית תפילות שבועית/חודשית */
   (function initV2298Features() {
     const TZC_ID = 'm_smart_tzaddik_candles';
     const TZC_TITLE = 'הדלקת נרות לצדיקים (יום ההילולה)';
@@ -19755,7 +19764,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.138: רשימת ספרים ללימוד בהמשך (בלי התקדמות — עם העברה בלחיצה לספרי הלימוד) -->
+<!-- v2.2.139: רשימת ספרים ללימוד בהמשך (בלי התקדמות — עם העברה בלחיצה לספרי הלימוד) -->
 <div id="modal-books-wishlist" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-sky-400/50 shadow-2xl max-h-[88vh] flex flex-col" style="background:linear-gradient(165deg,#082f49 0%,#0f172a 55%,#090d16 100%);">
     <div class="h-1 w-full shrink-0" style="background:linear-gradient(90deg,transparent,#38bdf8,#fde68a,#34d399,transparent);"></div>
@@ -19793,7 +19802,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.138: ספרים ללימוד בהמשך + העברה בלחיצה ישירה לספרי הלימוד */
+  /* v2.2.139: ספרים ללימוד בהמשך + העברה בלחיצה ישירה לספרי הלימוד */
   (function initBooksWishlist() {
     function ensureWL() {
       if (typeof state !== 'object' || !state) return [];
@@ -19935,7 +19944,7 @@ window.getCapPlugin = function(name) {
   }
 </style>
 <script>
-  /* v2.2.138: Main Screens Visual Polish (Home Focus Strip, Weekly Digest, Next-Item Glow, Book Spine Colors, Debt Payoff Timeline) */
+  /* v2.2.139: Main Screens Visual Polish (Home Focus Strip, Weekly Digest, Next-Item Glow, Book Spine Colors, Debt Payoff Timeline) */
   (function initV22101Polish() {
     const HE_M = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 
@@ -20094,7 +20103,7 @@ window.getCapPlugin = function(name) {
   .fm-pfx-spin { animation: fmFxSpin 0.75s cubic-bezier(.2,.8,.3,1) both !important; }
 </style>
 <script>
-  /* v2.2.138: 8 Cinematic Photo Transitions + Random Non-Repeating Cycle */
+  /* v2.2.139: 8 Cinematic Photo Transitions + Random Non-Repeating Cycle */
   (function initV22103PhotoFx() {
     const FX_KEY = 'fm_photo_fx_mode';
     const ALL_FX = ['fade', 'slide', 'zoom', 'flip', 'blur', 'wipe', 'glow', 'spin'];
