@@ -590,7 +590,7 @@
     }
 
 
-    /* ===== Royal Luxury 3D Bookshelf (v2.2.140) ===== */
+    /* ===== Royal Luxury 3D Bookshelf (v2.2.144) ===== */
     #torah-panel-books[data-books-style="royal"] #books-header-card {
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #064e3b 100%);
       border: 1px solid rgba(251, 191, 36, 0.35);
@@ -663,8 +663,8 @@
       font-weight: 800;
     }
   
-    /* v2.2.140: Dark Glass Add Book, Bottom Sheet Update Modal & WhatsApp-style FAB */
-    /* v2.2.140: Hard Android WebView / Mobile Frame Lock (same proven pattern as book-view-locked) */
+    /* v2.2.144: Dark Glass Add Book, Bottom Sheet Update Modal & WhatsApp-style FAB */
+    /* v2.2.144: Hard Android WebView / Mobile Frame Lock (same proven pattern as book-view-locked) */
     html {
       position: fixed !important;
       inset: 0 !important;
@@ -724,7 +724,7 @@
       min-height: 0;
       -webkit-overflow-scrolling: touch;
     }
-    /* v2.2.140: #6 Quick Capture ("רשום בשנייה") */
+    /* v2.2.144: #6 Quick Capture ("רשום בשנייה") */
     #fm-qc-fab {
       position: fixed;
       left: 1.15rem;
@@ -929,7 +929,7 @@
   
     .no-scrollbar::-webkit-scrollbar { display: none; }
   
-    /* v2.2.140: True Fixed Viewport Lock for Single Book View (only #chat-messages-area scrolls!) */
+    /* v2.2.144: True Fixed Viewport Lock for Single Book View (only #chat-messages-area scrolls!) */
     html.book-view-locked,
     body.book-view-locked {
       overflow: hidden !important;
@@ -977,7 +977,7 @@
       touch-action: pan-y !important;
     }
   
-    /* v2.2.140: Banner Photo Display Modes (Enlarged Large 142x84 + Full Banner Subtle Transparency) */
+    /* v2.2.144: Banner Photo Display Modes (Enlarged Large 142x84 + Full Banner Subtle Transparency) */
     #home-photo-slider-box.fm-mode-large {
       min-width: 136px !important;
       width: 142px !important;
@@ -1007,7 +1007,7 @@
       display: none !important;
     }
   
-    /* v2.2.140: Dark Glass Luxury Settings + Live Search Bar */
+    /* v2.2.144: Dark Glass Luxury Settings + Live Search Bar */
     #view-settings {
       background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
       border-radius: 26px;
@@ -1039,7 +1039,7 @@
     #view-settings > details #backup-last-status { color: #cbd5e1 !important; }
     #view-settings > details .text-emerald-950,
     #view-settings > details .text-sky-950 { color: #f1f5f9 !important; }
-    /* v2.2.140: Unified Dark Glass Luxury across ALL #view-settings cards & accordions */
+    /* v2.2.144: Unified Dark Glass Luxury across ALL #view-settings cards & accordions */
     #view-settings > div.bg-white,
     #view-settings > div.bg-gradient-to-l,
     #view-settings > div.bg-gradient-to-br,
@@ -1186,7 +1186,7 @@
     })();
   </script>
 <script>
-  /* v2.2.140: Live Thousands Comma Formatting for all money inputs */
+  /* v2.2.144: Live Thousands Comma Formatting for all money inputs */
   window.forMeFmtCommaStr = function(val) {
     if (val === null || val === undefined) return '';
     let s = String(val).replace(/[^0-9.]/g, '');
@@ -1415,7 +1415,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>מסונכרן מקומית • מוכן לענן</span>
         </div>
-        <span id="app-version-badge" class="text-[9px] font-mono text-amber-200/85 bg-white/10 px-1.5 py-0 rounded-full whitespace-nowrap shrink-0">v2.2.140</span>
+        <span id="app-version-badge" class="text-[9px] font-mono text-amber-200/85 bg-white/10 px-1.5 py-0 rounded-full whitespace-nowrap shrink-0">v2.2.144</span>
       </div>
     </div>
   </header>
@@ -1425,7 +1425,7 @@
 
     <!-- ==================== HOME DASHBOARD (חלון ראשי) ==================== -->
     <section id="view-home" class="main-view space-y-1.5">
-      <!-- v2.2.140: Today Live Focus Strip + 1-tap Weekly Summary -->
+      <!-- v2.2.144: Today Live Focus Strip + 1-tap Weekly Summary -->
       <div id="fm-home-focus-strip" class="rounded-2xl px-3 py-2 text-white border border-amber-400/35 shadow-md flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 65%,#064e3b 100%);">
         <div class="flex items-center gap-2.5 min-w-0 text-[11px] font-bold">
           <div class="flex items-center gap-1 whitespace-nowrap"><span class="text-amber-300">בוקר</span><span id="fh-m" class="font-black text-white">0/0</span></div>
@@ -1437,7 +1437,7 @@
         <button type="button" onclick="window.forMeCopyWeeklyDigest()" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10.5px] font-black transition whitespace-nowrap">📋 סיכום</button>
       </div>
       <!-- Weekly WhatsApp Summary Banner (when due) -->
-      <!-- v2.2.140: Global Search + Daily Goal Quick Strip + 1-Tap Motzaei Shabbat WhatsApp Summary -->
+      <!-- v2.2.144: Global Search + Daily Goal Quick Strip + 1-Tap Motzaei Shabbat WhatsApp Summary -->
       <div class="space-y-1.5 pb-0.5">
         <div class="relative">
           <input type="text" id="fm-global-search" placeholder="🔎 חפש ספר, קופון, קנייה, תזכורת או הוצאה..." autocomplete="off"
@@ -1607,7 +1607,7 @@
           </div>
         </button>
 
-        <!-- 8. ניהול חשבונות וסיסמאות (v2.2.140) -->
+        <!-- 8. ניהול חשבונות וסיסמאות (v2.2.144) -->
         <button type="button" data-open-module="accounts" class="group w-full bg-gradient-to-l from-slate-100/90 via-white to-indigo-50/40 border border-slate-300/80 hover:border-indigo-400 rounded-2xl px-4 py-3.5 min-h-[72px] shadow-sm hover:shadow-md active:scale-[0.99] transition-all flex items-center justify-between gap-3 text-right">
           <div class="flex items-center gap-3 min-w-0 flex-1">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-800 to-indigo-900 text-amber-300 flex items-center justify-center shadow-sm shrink-0">
@@ -1628,7 +1628,7 @@
 
     </section>
 
-    <!-- ==================== MODULE: ACCOUNTS & PASSWORDS VAULT (v2.2.140) ==================== -->
+    <!-- ==================== MODULE: ACCOUNTS & PASSWORDS VAULT (v2.2.144) ==================== -->
     <section id="view-accounts" class="main-view hidden space-y-3.5 anim-fade-up pb-20">
       <div id="fm-accounts-root" class="space-y-3.5"></div>
     </section>
@@ -1824,7 +1824,7 @@
 
       <!-- TORAH SUBTAB: SELECTOR (סדר יום קודש עבור אליהו היקר) -->
       <div id="torah-panel-selector" class="torah-panel space-y-2">
-        <!-- v2.2.140: Compact Dark Glass Luxury Hero Card (#2) so all 3 cards fit without scrolling -->
+        <!-- v2.2.144: Compact Dark Glass Luxury Hero Card (#2) so all 3 cards fit without scrolling -->
         <div id="selector-dg-hero" class="relative overflow-hidden rounded-2xl px-3 py-2.5 text-white shadow-lg border border-amber-400/40" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 65%,#312e81 100%);">
           <div class="pointer-events-none absolute -left-8 -top-8 w-24 h-24 rounded-full" style="background:radial-gradient(circle,rgba(251,191,36,0.22),transparent 70%);"></div>
           <div class="relative z-10 flex items-center justify-between gap-2">
@@ -1924,9 +1924,9 @@
           <button id="btn-open-add-book" type="button" class="hidden">+ הוסף ספר</button>
         </div>
 
-        <!-- v2.2.140 Step 1: Full-Screen Category Graph Hub + iPhone-style Swipe-Up Bar -->
+        <!-- v2.2.144 Step 1: Full-Screen Category Graph Hub + iPhone-style Swipe-Up Bar -->
         <div id="books-hub-screen" class="hub-full space-y-3">
-          <!-- v2.2.140: Integrated Dark Glass nav row inside full-screen graph -->
+          <!-- v2.2.144: Integrated Dark Glass nav row inside full-screen graph -->
           <div id="books-hub-top-pills" class="flex items-center justify-between gap-1.5 pb-1">
             <div class="flex items-center gap-1 overflow-x-auto" style="scrollbar-width:none;">
               <button type="button" onclick="if(typeof switchTorahTab==='function')switchTorahTab('selector');else document.querySelector('[data-torah-tab=selector]')?.click();"
@@ -1966,7 +1966,7 @@
           </div>
         </div>
 
-        <!-- v2.2.140 Step 2: Clean Compact Books List Screen (with categories: הלכה, תנ"ך, גמרא, משניות...) -->
+        <!-- v2.2.144 Step 2: Clean Compact Books List Screen (with categories: הלכה, תנ"ך, גמרא, משניות...) -->
         <div id="books-list-screen" class="hidden space-y-2 anim-fade-up">
           <div id="books-drawer-handle" class="w-12 h-1.5 rounded-full bg-slate-300 mx-auto my-0.5 cursor-pointer" title="החלק למטה או לחץ לחזרה לגרף" onclick="window.forMeOpenBooksList(false)"></div>
           <div class="flex items-center justify-between gap-2 px-0.5">
@@ -2101,8 +2101,8 @@
           <div id="chat-messages-area" class="flex-1 overflow-y-auto p-3 sm:p-4 pb-24 space-y-2"></div>
 
           <!-- Centered Update Modal Sheet (Design #4 — zero screen jumping!) -->
-          <div id="modal-book-update-sheet" style="z-index:85 !important;" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bs-panel bg-white max-w-md w-full shadow-2xl overflow-hidden max-h-[88dvh] flex flex-col">
+          <div id="modal-book-update-sheet" style="z-index:85 !important;transition:padding-bottom 0.16s ease-out;" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
+            <div id="book-update-sheet-panel" class="bs-panel bg-white max-w-md w-full shadow-2xl overflow-hidden max-h-[88dvh] flex flex-col" style="transition:max-height 0.16s ease-out;">
               <div class="pt-2.5 pb-1 flex justify-center bg-white shrink-0">
                 <div class="w-11 h-1.5 rounded-full bg-slate-300"></div>
               </div>
@@ -2113,7 +2113,7 @@
                   <button type="button" data-close-modal="modal-book-update-sheet" class="p-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
               </div>
-              <div class="overflow-y-auto flex-1">
+              <div id="book-update-sheet-scroll" class="overflow-y-auto flex-1" style="-webkit-overflow-scrolling:touch;scroll-padding-bottom:28px;overscroll-behavior:contain;">
           <div id="chat-pending-photo-bar" class="hidden bg-stone-100 border-t border-stone-200 px-4 py-2 flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2">
               <img id="chat-pending-photo-img" src="" alt="תצוגה" class="w-10 h-10 object-cover rounded-lg border border-stone-300" />
@@ -2203,7 +2203,7 @@
             </div>
           </div>
         </div>
-        <!-- v2.2.140: Floating bottom-left '+' button to update study progress -->
+        <!-- v2.2.144: Floating bottom-left '+' button to update study progress -->
         <button id="btn-fab-update-study" type="button" title="עדכן לימוד" aria-label="עדכן לימוד"
           onclick="if(typeof openModal==='function'){openModal('modal-book-update-sheet');setTimeout(()=>document.getElementById('fast-reached-input')?.focus(),120);}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
@@ -2333,14 +2333,14 @@
         <button id="btn-reset-defaults" type="button" class="px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 text-xs font-medium">שחזר ברירת מחדל</button>
       </div>
 
-      <!-- v2.2.140: Live Settings Search Bar (from #5) -->
+      <!-- v2.2.144: Live Settings Search Bar (from #5) -->
       <div class="relative">
         <input type="text" id="settings-search-input" placeholder="🔎 חפש הגדרה..." autocomplete="off"
           class="w-full px-4 py-2.5 pl-9 rounded-2xl bg-slate-900/75 border border-amber-300/35 text-white placeholder-slate-400 text-sm font-semibold focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20" />
         <button type="button" id="btn-settings-search-clear" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/15 text-amber-200 text-xs font-bold flex items-center justify-center">✕</button>
       </div>
 
-      <!-- v2.2.140: Dark Glass Quick Rows (from #2) -->
+      <!-- v2.2.144: Dark Glass Quick Rows (from #2) -->
       <div id="dg-quick-settings" class="space-y-3">
         <div>
           <div class="text-[11px] font-extrabold text-amber-300 mb-1.5 px-1">אבטחה, מראה ושאלונים</div>
@@ -2389,7 +2389,7 @@
               <span class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center text-base shrink-0">🔄</span>
               <div class="flex-1 min-w-0">
                 <div class="text-[13px] font-extrabold text-amber-100">בדוק ועדכן גרסה</div>
-                <div id="dg-update-sub" class="text-[10.5px] text-slate-300">גרסה נוכחית: v2.2.140 • עדכון חי בלי חנות</div>
+                <div id="dg-update-sub" class="text-[10.5px] text-slate-300">גרסה נוכחית: v2.2.144 • עדכון חי בלי חנות</div>
               </div>
               <span id="dg-update-badge" class="text-[10px] font-extrabold text-emerald-300 shrink-0">בדוק</span>
             </div>
@@ -2793,12 +2793,12 @@
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 text-[11px] text-slate-700">
               <div class="font-bold text-slate-900">היסטוריית גרסאות</div>
-              <div><b>v2.2.140</b> — כפתור "ראשי" בולט וזמין תמיד בכותרת העליונה: קופץ מיד לחלון הראשי ומאפס את היסטוריית המסכים, כך שלחיצה על חזור מהראשי יוצאת ישר מהאפליקציה.</div>
-              <div><b>v2.2.140</b> — טאב "מזונות וילדים" חדש בפיננסי: סכום חודשי, יום תשלום, חלוקה לילדים, ירידת תשלום אוטומטית בגיל 18 עם ספירה לאחור (שנים, ימים ודקות), ורישום תשלומים נוספים שנכנסים ישר לארנק.</div>
-              <div><b>v2.2.140</b> — אחסון תמונות בבאנר עבר ל־IndexedDB (ללא מגבלת 20 — תומך עד 500 תמונות, דחיסת Blob חסכונית, טעינה עצלה והעברה אוטומטית מהאחסון הישן).</div>
-              <div><b>v2.2.140</b> — עיצוב #4 שולחן לימוד (Focus Study Desk) למסך ספר בודד: כותרת ירוקה נעולה, כרטיס סימנייה בולט להמשך, וטופס עדכון מרכזי ללא קפיצות מסך.</div>
-              <div><b>v2.2.140</b> — תיקון מלא ליציאה בלחיצת חזור (הוספת @capacitor/app + ברירת מחדל ליציאה מיידית), הגדלה וריווח של השורות במסך הבית, ועיצוב ספרייה יוקרתי תלת־ממדי למסך ספרי לימוד.</div>
-              <div><b>v2.2.140</b> — תוקן באג תזכורות הקופונים: תזכורת חד־פעמית עם תאריך (למשל קופון עם 1,000 יום תוקף) תופעל אך ורק 7 ימים לפני הפקיעה ולא כל יום ב־10:00.</div>
+              <div><b>v2.2.144</b> — כפתור "ראשי" בולט וזמין תמיד בכותרת העליונה: קופץ מיד לחלון הראשי ומאפס את היסטוריית המסכים, כך שלחיצה על חזור מהראשי יוצאת ישר מהאפליקציה.</div>
+              <div><b>v2.2.144</b> — טאב "מזונות וילדים" חדש בפיננסי: סכום חודשי, יום תשלום, חלוקה לילדים, ירידת תשלום אוטומטית בגיל 18 עם ספירה לאחור (שנים, ימים ודקות), ורישום תשלומים נוספים שנכנסים ישר לארנק.</div>
+              <div><b>v2.2.144</b> — אחסון תמונות בבאנר עבר ל־IndexedDB (ללא מגבלת 20 — תומך עד 500 תמונות, דחיסת Blob חסכונית, טעינה עצלה והעברה אוטומטית מהאחסון הישן).</div>
+              <div><b>v2.2.144</b> — עיצוב #4 שולחן לימוד (Focus Study Desk) למסך ספר בודד: כותרת ירוקה נעולה, כרטיס סימנייה בולט להמשך, וטופס עדכון מרכזי ללא קפיצות מסך.</div>
+              <div><b>v2.2.144</b> — תיקון מלא ליציאה בלחיצת חזור (הוספת @capacitor/app + ברירת מחדל ליציאה מיידית), הגדלה וריווח של השורות במסך הבית, ועיצוב ספרייה יוקרתי תלת־ממדי למסך ספרי לימוד.</div>
+              <div><b>v2.2.144</b> — תוקן באג תזכורות הקופונים: תזכורת חד־פעמית עם תאריך (למשל קופון עם 1,000 יום תוקף) תופעל אך ורק 7 ימים לפני הפקיעה ולא כל יום ב־10:00.</div>
               <div><b>v2.2.28</b> — 4 עיצובים מתחלפים לחלון ספרי לימוד: 1. בית מדרש קלאסי, 2. שורות בא"ח כפיר, 3. מינימליזם iOS נקי, 6. זכוכית חלבית (Glass).</div>
               <div><b>v2.2.27</b> — סטודיו עיצוב ותצוגה מלא בהגדרות (ערכות צבע, מצב כהה, גודל טקסט, שורות/קוביות, צפיפות, פינות) + אפקטים וצורות לחלון התמונות (5/10/15/30ש׳, דעיכה/זום/החלקה, מלבני/עגול/רחב).</div>
               <div><b>v2.2.26</b> — הוסרו המעלות בהדר ובמקומן נוסף חלון תמונות מתחלפות (העלאת מספר תמונות, בחירת 10 או 15 שניות, שמירה מקומית).</div>
@@ -3039,13 +3039,13 @@
         <div id="finance-list" class="space-y-2"></div>
       </div>
 
-      <!-- Sub-Panel 2: Future Forecast (v2.2.140 Interactive Monthly Budget & Debt Planner) -->
+      <!-- Sub-Panel 2: Future Forecast (v2.2.144 Interactive Monthly Budget & Debt Planner) -->
       <div id="fin-panel-forecast" class="hidden space-y-3.5">
         <div id="fm-budget-planner-root" class="space-y-3.5"></div>
         <div id="forecast-monthly-summary" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Sub-Panel 3: Alimony, Children Age-18 Countdown & Extra Wallet Payments (v2.2.140) -->
+      <!-- Sub-Panel 3: Alimony, Children Age-18 Countdown & Extra Wallet Payments (v2.2.144) -->
       <div id="fin-panel-alimony" class="hidden space-y-3.5">
         <div id="fm-alimony-root" class="space-y-3.5"></div>
       </div>
@@ -3503,7 +3503,7 @@
           </div>
         </div>
 
-        <!-- TEFILLIN FIELDS (v2.2.140) -->
+        <!-- TEFILLIN FIELDS (v2.2.144) -->
         <div id="smart-fields-tefillin_rt" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">האם הנחת תפילין היום?</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -3516,7 +3516,7 @@
           </div>
         </div>
 
-        <!-- TEHILLIM FIELDS (v2.2.140) -->
+        <!-- TEHILLIM FIELDS (v2.2.144) -->
         <div id="smart-fields-tehillim" class="hidden space-y-3">
           <div id="smart-tehillim-prompt" class="text-xs font-bold text-slate-700">קראת את יום התהילים היום?</div>
           <div class="grid grid-cols-1 gap-2">
@@ -3530,7 +3530,7 @@
           </div>
         </div>
 
-        <!-- KORBANOT FIELDS (v2.2.140) -->
+        <!-- KORBANOT FIELDS (v2.2.144) -->
         <div id="smart-fields-korbanot" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">אמירת קורבנות היום:</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -3590,7 +3590,7 @@
           </div>
         </div>
 
-        <!-- AFTER SHACHARIT PRAYERS (v2.2.140) -->
+        <!-- AFTER SHACHARIT PRAYERS (v2.2.144) -->
         <div id="smart-fields-after_shacharit" class="hidden space-y-3">
           <div class="text-xs font-bold text-slate-700">אמירת תפילות לאחר תפילת שחרית:</div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -6289,7 +6289,7 @@ function jsonOut(obj) {
         : rawItemsAll;
       updateRingBanner('morning', rawItems);
 
-      // Smart Auto-Order (v2.2.140): unfilled FIRST, ANY filled (done or smartMeta answered) drops BELOW
+      // Smart Auto-Order (v2.2.144): unfilled FIRST, ANY filled (done or smartMeta answered) drops BELOW
       const isFilledM = (it) => Boolean(it && it.done);
       const ordered = [...rawItems].sort((a, b) => {
         const doneDiff = Number(isFilledM(a)) - Number(isFilledM(b));
@@ -6486,7 +6486,7 @@ function jsonOut(obj) {
         }
       }
 
-      // Smart Auto-Order (v2.2.140): unfilled FIRST, filled drops BELOW; order: mincha -> arvit -> shema_bedtime -> others -> tikkun_chatzot LAST
+      // Smart Auto-Order (v2.2.144): unfilled FIRST, filled drops BELOW; order: mincha -> arvit -> shema_bedtime -> others -> tikkun_chatzot LAST
       const isFilledE = (it) => Boolean(it && it.done);
       const eveningRank = (it) => {
         if (!it) return 50;
@@ -6852,9 +6852,10 @@ function jsonOut(obj) {
         el.style.backgroundColor = colors[i % colors.length];
         el.style.left = `${15 + Math.random() * 70}%`;
         el.style.top = `${25 + Math.random() * 35}%`;
-        el.style.animationDelay = `${Math.random() * 0.25}s`;
+        el.style.animationDelay = `${Math.random() * 1.1}s`;
+        el.style.animationDuration = `${6.4 + Math.random() * 1.8}s`;
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 4200);
+        setTimeout(() => el.remove(), 9200);
       }
     }
 
@@ -6982,7 +6983,7 @@ function jsonOut(obj) {
       renderSederCharts();
     }
 
-    const APP_VERSION = 'v2.2.140';
+    const APP_VERSION = 'v2.2.144';
     function escapeAttr(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -8401,7 +8402,7 @@ function jsonOut(obj) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async () => {
-        // v2.2.140: Faster upload payload (960px / 0.68 quality cuts size ~65% while keeping text sharp)
+        // v2.2.144: Faster upload payload (960px / 0.68 quality cuts size ~65% while keeping text sharp)
         const compressed = await compressCouponImageDataUrl(String(reader.result || ''), 960, 0.68);
         showCouponAiImageThumb(compressed, '📎 ' + (file.name || 'צילום קופון'));
         analyzeCouponImageWithAI(compressed);
@@ -8866,14 +8867,16 @@ function jsonOut(obj) {
         const qParam = encodeURIComponent(hasCoords ? gpsClean.replace(/\s+/g, '') : `${k.name} ${k.location || ''} ${k.country || ''} ${k.note || ''}`.trim());
         const mapUrl = `https://www.google.com/maps?q=${qParam}`;
         const wazeUrl = hasCoords ? `https://waze.com/ul?ll=${encodeURIComponent(gpsClean.replace(/\s+/g, ''))}&navigate=yes` : `https://waze.com/ul?q=${qParam}&navigate=yes`;
-        return `<div class="bg-white border ${isWish ? 'border-sky-200' : 'border-emerald-200'} rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
+        const jCount = Array.isArray(k.journal) ? k.journal.length : ((k.note ? 1 : 0) + (k.gps ? 1 : 0) + (k.photo ? 1 : 0));
+        return `<div data-open-kever-journal="${k.id}" class="bg-white border ${isWish ? 'border-sky-200' : 'border-emerald-200'} rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs cursor-pointer active:scale-[0.99] transition hover:border-emerald-400">
           <div class="flex justify-between items-start gap-3">
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${isWish ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-800'}">${isWish ? '★ רוצה להיות' : '✓ הייתי'}</span>
                 ${k.isHilula ? '<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-semibold">🕯️ ביום ההילולה</span>' : ''}
+                <span class="text-[10.5px] px-2 py-0.5 rounded-full font-bold bg-lime-100 text-emerald-900 border border-lime-300">💬 יומן (${jCount})</span>
               </div>
-              <div class="font-bold text-slate-900 text-base mt-1.5">${escapeHtml(k.name)}</div>
+              <div class="font-bold text-slate-900 text-base mt-1.5 flex items-center gap-1.5">${escapeHtml(k.name)} <span class="text-xs text-emerald-600 font-normal">‹</span></div>
               ${(k.country || k.location) ? `<div class="text-xs font-semibold text-indigo-800 mt-0.5">🌍 ${escapeHtml([k.location, k.country].filter(Boolean).join(', '))}</div>` : ''}
               ${k.note ? `<div class="text-xs text-slate-600 mt-0.5">${escapeHtml(k.note)}</div>` : ''}
               ${gpsClean ? `<div class="text-[11px] text-emerald-700 font-mono mt-1">📍 ${escapeHtml(gpsClean)}</div>` : ''}
@@ -11269,7 +11272,10 @@ function jsonOut(obj) {
         const d = e.target.closest('[data-del-kever]');
         if (d) { state.kivreiTzadikim = (state.kivreiTzadikim || []).filter(x => String(x.id) !== d.dataset.delKever); renderAll(); return; }
         const z = e.target.closest('[data-action="zoom-kever-photo"]');
-        if (z) { document.getElementById('btn-zoom-edit-cover').classList.add('hidden'); document.getElementById('zoomed-photo-img').src = z.dataset.src; openModal('modal-photo-zoom'); }
+        if (z) { document.getElementById('btn-zoom-edit-cover').classList.add('hidden'); document.getElementById('zoomed-photo-img').src = z.dataset.src; openModal('modal-photo-zoom'); return; }
+        if (e.target.closest('a, button')) return;
+        const j = e.target.closest('[data-open-kever-journal]');
+        if (j && typeof window.openKeverJournal === 'function') { window.openKeverJournal(j.dataset.openKeverJournal); }
       });
 
       const fitDateInp = document.getElementById('fit-date');
@@ -12165,7 +12171,7 @@ function jsonOut(obj) {
             if (!fromNativeCap) { try { history.pushState({ guard: true, view: 'home' }, ''); } catch (e) {} }
             return true;
           }
-          // v2.2.140: If user jumped here via top "ראשי" button, Back exits immediately without restoring previous screens
+          // v2.2.144: If user jumped here via top "ראשי" button, Back exits immediately without restoring previous screens
           if (window._forMeFreshHome) {
             window._forMeFreshHome = false;
             try { if (Array.isArray(navStack)) navStack.length = 0; } catch (e) {}
@@ -12175,7 +12181,7 @@ function jsonOut(obj) {
             }
             return false;
           }
-          // On home screen: apply user's backExitMode preference (v2.2.140 default: immediate clean exit)
+          // On home screen: apply user's backExitMode preference (v2.2.144 default: immediate clean exit)
           const savedV2 = localStorage.getItem('for_me_back_exit_mode_v2');
           const exitMode = savedV2 || (state && state.backExitMode_v2) || 'double';
           if (exitMode === 'immediate') {
@@ -12886,7 +12892,7 @@ window.getCapPlugin = function(name) {
       </div>
 
       <div class="p-4 space-y-3 overflow-y-auto flex-1">
-        <!-- v2.2.140: Banner Display Mode + Transparency Slider -->
+        <!-- v2.2.144: Banner Display Mode + Transparency Slider -->
         <div class="bg-gradient-to-l from-indigo-950 to-slate-900 text-white border border-amber-400/35 rounded-2xl p-3 space-y-2.5">
           <div class="text-xs font-extrabold text-amber-200">🖼️ תצוגת התמונה בבאנר הראשי:</div>
           <div class="grid grid-cols-2 gap-1.5">
@@ -12897,7 +12903,7 @@ window.getCapPlugin = function(name) {
             <span class="text-[11px] font-bold text-amber-100 whitespace-nowrap">שקיפות הרקע: <strong id="bp-opacity-val">38%</strong></span>
             <input type="range" id="bp-opacity-slider" min="5" max="100" value="38" class="flex-1 accent-amber-400" />
           </div>
-          <!-- v2.2.140: Smart Photo Focus/Fit by Image Dimensions -->
+          <!-- v2.2.144: Smart Photo Focus/Fit by Image Dimensions -->
           <div class="space-y-1 pt-1 border-t border-white/10">
             <div class="text-[11px] font-bold text-amber-100">מיקוד והתאמת תמונה:</div>
             <div id="bp-fit-modes" class="grid grid-cols-3 gap-1.5">
@@ -12906,7 +12912,7 @@ window.getCapPlugin = function(name) {
               <button type="button" data-bp-fit="center" class="px-2 py-1.5 rounded-xl text-[10.5px] font-extrabold border border-white/15 bg-white/10 text-slate-200 transition">מרכז מלא</button>
             </div>
           </div>
-          <!-- v2.2.140: 8 Cinematic Photo Transition Effects + Random Cycle -->
+          <!-- v2.2.144: 8 Cinematic Photo Transition Effects + Random Cycle -->
           <div class="space-y-1.5 pt-2 border-t border-white/10">
             <div class="text-[11px] font-bold text-amber-100">✨ אפקט מעבר בין תמונות:</div>
             <div id="bp-fx-modes" class="grid grid-cols-3 gap-1.5">
@@ -13629,7 +13635,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.140: Customizable Progress Tags Settings Modal (פרק, סימן, סעיף...) -->
+  <!-- v2.2.144: Customizable Progress Tags Settings Modal (פרק, סימן, סעיף...) -->
   <div id="modal-progress-tags-settings" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-[60] hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
       <div class="px-4 py-3 bg-[#064e3b] text-white flex items-center justify-between">
@@ -13980,7 +13986,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.140: Multi-Step Questionnaire Editor Modal -->
+  <!-- v2.2.144: Multi-Step Questionnaire Editor Modal -->
   <div id="modal-questionnaire-editor" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-[65] hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
       <div class="px-4 py-3.5 bg-[#0f172a] text-white flex items-center justify-between shrink-0">
@@ -14006,7 +14012,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.140: Dynamic Multi-Step Questionnaire Runner Modal -->
+  <!-- v2.2.144: Dynamic Multi-Step Questionnaire Runner Modal -->
   <div id="modal-dynamic-questionnaire" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-[65] hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
       <div class="px-4 py-3.5 bg-[#064e3b] text-white flex items-center justify-between shrink-0">
@@ -14221,7 +14227,7 @@ window.getCapPlugin = function(name) {
         });
         body.appendChild(grid);
 
-        // v2.2.140: One-tap negative / missed button (marks item NOT done + negative status + closes modal)
+        // v2.2.144: One-tap negative / missed button (marks item NOT done + negative status + closes modal)
         const itemsNow = getListItems(dqState.listKey);
         const curItem = itemsNow.find(i => String(i.id) === dqState.itemId);
         const isMikveh = curItem && (curItem.smartType === 'mikveh' || (curItem.title || '').includes('מקווה'));
@@ -14450,7 +14456,7 @@ window.getCapPlugin = function(name) {
         const today = getLocalDayKey();
         if (!forceToday && state.lastDailySederResetDate === today) return false;
 
-        // One-time fix for v2.2.140: clear accidental Monday->Tuesday (2026-12-22) carryover
+        // One-time fix for v2.2.144: clear accidental Monday->Tuesday (2026-12-22) carryover
         const fixKey = 'for_me_v2240_tue_reset_fixed';
         if (!localStorage.getItem(fixKey) && today === '2026-12-22') {
           try { localStorage.setItem(fixKey, '1'); } catch (e) {}
@@ -14537,7 +14543,7 @@ window.getCapPlugin = function(name) {
           if (window.__fmV2240BackAttached) return true;
           window.__fmV2240BackAttached = true;
 
-          // v2.2.140: Also return to Home main window when reopening app from background
+          // v2.2.144: Also return to Home main window when reopening app from background
           appPlugin.addListener('appStateChange', (st) => {
             if (st && st.isActive && typeof window.forMeReturnToHomeOnResume === 'function') {
               window.forMeReturnToHomeOnResume();
@@ -14630,7 +14636,7 @@ window.getCapPlugin = function(name) {
       }
     })();
   
-      // v2.2.140: Keep Dark Glass bio row status synced with hidden #settings-bio-status
+      // v2.2.144: Keep Dark Glass bio row status synced with hidden #settings-bio-status
       (function syncDgBioStatus() {
         const srcEl = document.getElementById('settings-bio-status');
         const dstEl = document.getElementById('dg-bio-status-text');
@@ -14653,7 +14659,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Sync Dark Glass Selector Hero 3 live counters (בוקר / לימוד / ערב) */
+  /* v2.2.144: Sync Dark Glass Selector Hero 3 live counters (בוקר / לימוד / ערב) */
   (function initSelectorDgStats() {
     function updateSelectorDgStats() {
       const mEl = document.getElementById('sel-dg-morning');
@@ -14688,7 +14694,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: One-time clean data wipe (money, coupons, prayers history, books, lists) while keeping settings & auth */
+  /* v2.2.144: One-time clean data wipe (money, coupons, prayers history, books, lists) while keeping settings & auth */
   window.forMeCleanDataReset = function(skipConfirm) {
     if (!skipConfirm) {
       if (!confirm('למחוק את כל הנתונים (כסף, מעשר, קופונים, ספרים, היסטוריית תפילות, רשימות ותיקונים) ולהשאיר את כל ההגדרות, טביעת האצבע והעיצוב?')) return;
@@ -14757,7 +14763,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Category Study Share Report (counts by category only across 6 timeframes) */
+  /* v2.2.144: Category Study Share Report (counts by category only across 6 timeframes) */
   (function initBooksCategoryReport() {
     let activeDays = 30;
     const COLORS = ['#fbbf24', '#34d399', '#60a5fa', '#c084fc', '#fb7185', '#2dd4bf', '#f97316'];
@@ -14852,7 +14858,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Toggle between Books Hub (Graph + entry bar) and Clean Compact Books List */
+  /* v2.2.144: Toggle between Books Hub (Graph + entry bar) and Clean Compact Books List */
   window.forMeOpenBooksList = function(showList) {
     const hub = document.getElementById('books-hub-screen');
     const list = document.getElementById('books-list-screen');
@@ -14882,7 +14888,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: iPhone-style swipe-up/down gestures for Books Hub <-> Books List */
+  /* v2.2.144: iPhone-style swipe-up/down gestures for Books Hub <-> Books List */
   document.addEventListener('DOMContentLoaded', function() {
     const f = document.getElementById('books-swipe-footer');
     if (f) {
@@ -14906,7 +14912,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Keep white #torah-sub-nav hidden while #torah-panel-books is active so dark graph fills the screen */
+  /* v2.2.144: Keep white #torah-sub-nav hidden while #torah-panel-books is active so dark graph fills the screen */
   document.addEventListener('DOMContentLoaded', function() {
     const booksPanel = document.getElementById('torah-panel-books');
     const subNav = document.getElementById('torah-sub-nav');
@@ -14921,7 +14927,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Force window scroll to 0 and reset inner scroll when switching tabs */
+  /* v2.2.144: Force window scroll to 0 and reset inner scroll when switching tabs */
   (function lockOuterScroll() {
     window.addEventListener('scroll', () => { if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0); }, { passive: true });
     document.addEventListener('DOMContentLoaded', () => { window.scrollTo(0, 0); });
@@ -14929,7 +14935,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Smart aspect-ratio photo focus/fit for Home banner & preview slider */
+  /* v2.2.144: Smart aspect-ratio photo focus/fit for Home banner & preview slider */
   (function initBannerSmartFocus() {
     const FIT_KEY = 'for_me_banner_photo_fit_v1';
     let fitMode = localStorage.getItem(FIT_KEY) || 'smart'; // 'smart' | 'top' | 'center'
@@ -14998,7 +15004,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Global Search + Daily Goal Strip + Weekly Motzaei Shabbat WhatsApp Summary */
+  /* v2.2.144: Global Search + Daily Goal Strip + Weekly Motzaei Shabbat WhatsApp Summary */
   window.forMeSendWeeklySummaryWA = function() {
     try {
       const s = (typeof state === 'object' && state) ? state : {};
@@ -15130,7 +15136,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-  <!-- v2.2.140: #6 Quick Capture ("רשום בשנייה") -->
+  <!-- v2.2.144: #6 Quick Capture ("רשום בשנייה") -->
   <div id="fm-qc-overlay"></div>
   <div id="fm-qc-menu">
     <button type="button" class="fm-qc-opt" data-qc-type="expense"><span>💰</span><span>הוצאה / מעשר</span></button>
@@ -15266,7 +15272,7 @@ window.getCapPlugin = function(name) {
     })();
   </script>
 
-  <!-- v2.2.140: Live Notifications & Connection Status Diagnostics Modal -->
+  <!-- v2.2.144: Live Notifications & Connection Status Diagnostics Modal -->
   <div id="modal-push-diag" dir="rtl" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl p-4 sm:p-5 text-white border border-amber-400/40 shadow-2xl space-y-3" style="background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="flex items-center justify-between gap-2">
@@ -15400,12 +15406,14 @@ window.getCapPlugin = function(name) {
   <canvas id="fm-celebration-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
   <div id="fm-celebration-badge" dir="rtl" style="position:fixed;top:17%;left:50%;transform:translateX(-50%) scale(0.72);z-index:10000;pointer-events:none;opacity:0;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1),opacity 0.32s ease;background:linear-gradient(145deg,rgba(15,23,42,0.94),rgba(30,27,75,0.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(251,191,36,0.58);box-shadow:0 20px 50px rgba(2,6,23,0.52),0 0 0 1px rgba(255,255,255,0.08) inset,0 0 28px rgba(251,191,36,0.16);color:#fffbeb;padding:14px 26px 13px;border-radius:22px;overflow:hidden;max-width:86vw;min-width:225px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;"></div>
   <script>
-    /* v2.2.140: Full 22-Effect Celebration Engine (no repeats until cycle ends!) */
-    (function initV2263StudyCelebration() {
-      const COLORS = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#c084fc', '#fb7185', '#fde68a', '#2dd4bf', '#f97316', '#ffffff'];
-      const GOLD = ['#fde68a', '#fbbf24', '#f59e0b', '#d97706', '#fffbeb'];
-      const EMERALD = ['#6ee7b7', '#34d399', '#10b981', '#059669', '#a7f3d0'];
-      const ROYAL = ['#818cf8', '#a78bfa', '#c084fc', '#60a5fa', '#fde68a'];
+    /* v2.2.144: Rich 20-Effect Celebration Engine (ported from Kfir visual styles, persistent queue, ~8.5s w/ 2nd wave) */
+    (function initV22143RichStudyCelebration() {
+      const QUEUE_KEY = 'for_me_celebration_queue_v1';
+      const TOTAL_EFFECTS = 20;
+      const RIB_C = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#c084fc', '#fb7185', '#fde68a', '#2dd4bf', '#f97316', '#ffffff'];
+      const GOLD_C = ['#fef9c3', '#fde047', '#fbbf24', '#f59e0b', '#ffffff'];
+      const STAR_C = ['#ffffff', '#fef08a', '#7dd3fc', '#fde047', '#99f6e4'];
+      const KFIR_C = ['#fde047', '#38bdf8', '#5eead4', '#fbbf24', '#f472b6', '#c084fc', '#ffffff'];
       const MESSAGES = [
         '🎉 כל הכבוד! הלימוד עודכן!',
         '✨ יישר כוח! ממשיכים לעלות!',
@@ -15415,103 +15423,494 @@ window.getCapPlugin = function(name) {
         '🌟 אור גדול! שיהיה בהצלחה!',
         '🚀 ממשיכים בכל הכוח!'
       ];
-      const EFFECT_NAMES = [
-        'זיקוקים משולשים', 'גשם קונפטי צבעוני', 'תותחי צד', 'פיצוץ אמוג׳י תורני', 'מזרקת ניצוצות זהב',
-        'שביל כוכבים עולה', 'ספירלת זהב', 'גשם לבבות וכתרים', 'גלי הדף אור', 'מטח חמישה זיקוקים',
-        'גשם אמרלד מלכותי', 'בועות אור זוהרות', 'שער ניצחון צדדי', 'פיצוץ סגול-זהב', 'שלג כוכבים לבנים',
-        'זרקור מרכזי + טבעות', 'עמודי סרטים עולים', 'קשת בענן נופלת', 'כוכבי לכת מסתובבים', 'ברק חגיגי למעלה',
-        'גשם להבות הצלחה', 'חגיגת כתר מלכותי'
-      ];
-      let rafId = null;
-      let queue = [];
 
-      function nextMode() {
-        if (!queue.length) {
-          queue = Array.from({ length: EFFECT_NAMES.length }, (_, i) => i);
-          for (let i = queue.length - 1; i > 0; i--) {
+      let _canvas = null, _ctx = null, _W = 0, _H = 0;
+      let _rafId = null, _lastTime = 0, _timers = [], _badgeTimer = null, _safetyTimer = null;
+      let bursts = [], sparkles = [], ribbons = [], goldDrops = [], cannonPieces = [], rings = [], orbitStars = [], particles = [];
+
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+      function _nextEffectId() {
+        let q = [];
+        try {
+          const raw = localStorage.getItem(QUEUE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(parsed)) q = parsed.filter(n => typeof n === 'number' && n >= 0 && n < TOTAL_EFFECTS);
+        } catch (e) { q = []; }
+        if (!q.length) {
+          q = Array.from({ length: TOTAL_EFFECTS }, (_, i) => i);
+          for (let i = q.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [queue[i], queue[j]] = [queue[j], queue[i]];
+            [q[i], q[j]] = [q[j], q[i]];
           }
         }
-        return queue.pop();
+        const id = q.pop();
+        try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {}
+        return id;
+      }
+
+      function _ensureCanvas() {
+        _canvas = document.getElementById('fm-celebration-canvas');
+        if (!_canvas) return false;
+        _ctx = _canvas.getContext('2d');
+        _W = _canvas.width = window.innerWidth;
+        _H = _canvas.height = window.innerHeight;
+        _canvas.style.display = 'block';
+        return true;
+      }
+
+      function _cleanup() {
+        if (_rafId) { cancelAnimationFrame(_rafId); _rafId = null; }
+        _timers.forEach(tid => clearTimeout(tid));
+        _timers = [];
+        if (_safetyTimer) { clearTimeout(_safetyTimer); _safetyTimer = null; }
+        bursts = []; sparkles = []; ribbons = []; goldDrops = [];
+        cannonPieces = []; rings = []; orbitStars = []; particles = [];
+        _lastTime = 0;
+        if (_ctx && _canvas) {
+          _ctx.clearRect(0, 0, _W, _H);
+          _canvas.style.display = 'none';
+        }
+      }
+
+      function _startLoop() {
+        if (!_rafId && _ctx) {
+          _lastTime = 0;
+          _rafId = requestAnimationFrame(_loop);
+        }
+      }
+
+      function _drawStar(x, y, r, a, col) {
+        _ctx.save();
+        _ctx.globalAlpha = a * 0.28;
+        _ctx.translate(x, y);
+        _ctx.fillStyle = col;
+        _ctx.beginPath();
+        _ctx.arc(0, 0, r * 1.15, 0, Math.PI * 2);
+        _ctx.fill();
+        _ctx.globalAlpha = a;
+        _ctx.beginPath();
+        const inner = r * 0.23;
+        _ctx.moveTo(0, -r); _ctx.quadraticCurveTo(inner, -inner, r, 0);
+        _ctx.quadraticCurveTo(inner, inner, 0, r); _ctx.quadraticCurveTo(-inner, inner, -r, 0);
+        _ctx.quadraticCurveTo(-inner, -inner, 0, -r);
+        _ctx.closePath(); _ctx.fill();
+        _ctx.restore();
+      }
+
+      function _addStarburst(x, y, maxR, rays, c1, c2) {
+        const list = [];
+        for (let i = 0; i < rays; i++) {
+          list.push({ a: (Math.PI * 2 * i) / rays + (Math.random() - 0.5) * 0.1, l: 0.75 + Math.random() * 0.4, d: Math.random() < 0.78, w: 1.1 + Math.random() });
+        }
+        bursts.push({ x, y, age: 0, life: 1.55 + Math.random() * 0.45, maxR, c1, c2, rays: list, ring: Math.random() < 0.65 });
+      }
+
+      function _addSparkle(x, y, sz, color, delay) {
+        sparkles.push({ x, y, age: -delay, life: 1.1 + Math.random() * 0.55, sz, color });
+      }
+
+      function _burstWillow(x, y, col, count) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+          const sp = 85 + Math.random() * 135;
+          particles.push({ kind: 'willow', x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, age: 0, life: 2.1 + Math.random() * 0.8, color: col, trail: [] });
+        }
+      }
+
+      function _spawnFireworks() {
+        const pts = [
+          [0,0.22,0.16,46,14,'#fde047','#fef3c7'], [260,0.78,0.18,44,12,'#5eead4','#fde047'],
+          [620,0.50,0.11,52,16,'#fef3c7','#7dd3fc'], [1040,0.18,0.30,40,12,'#fbbf24','#99f6e4'],
+          [1440,0.82,0.27,45,14,'#fde047','#5eead4'], [1880,0.34,0.14,48,14,'#99f6e4','#fde047'],
+          [2380,0.68,0.16,46,14,'#fde047','#ffffff'], [2880,0.50,0.22,54,16,'#5eead4','#fde047']
+        ];
+        pts.forEach(p => {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            _addStarburst(_W * p[1], _H * p[2], p[3], p[4], p[5], p[6]);
+            for (let k = 0; k < 3; k++) _addSparkle(_W * p[1] + (Math.random() - 0.5) * 105, _H * p[2] + (Math.random() - 0.5) * 75, 5 + Math.random() * 6, pick(STAR_C), Math.random() * 0.35);
+            _startLoop();
+          }, p[0]));
+        });
+      }
+
+      function _spawnRibbons(count) {
+        for (let i = 0; i < count; i++) {
+          const isRib = (i % 3 === 0);
+          ribbons.push({
+            delay: i < count / 2 ? Math.random() * 0.35 : 0.35 + Math.random() * 1.9,
+            x: Math.random() * _W, y: -24 - Math.random() * (_H * 0.16),
+            w: isRib ? 5 + Math.random() * 4 : 6 + Math.random() * 7,
+            h: isRib ? 17 + Math.random() * 13 : 4 + Math.random() * 5,
+            vx: (Math.random() - 0.5) * 1.4, vy: isRib ? 1.65 + Math.random() * 1.8 : 1.9 + Math.random() * 2.2,
+            swayAmp: 0.7 + Math.random() * 1.2, swayFreq: 3.0 + Math.random() * 2.8, phase: Math.random() * Math.PI * 2,
+            tilt: Math.random() * Math.PI * 2, tiltSp: (Math.random() - 0.5) * 6.5,
+            rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 4.2,
+            color: pick(RIB_C),
+            type: isRib ? 'ribbon' : (Math.random() < 0.25 ? 'circle' : 'foil'),
+            age: 0, maxLife: 5.4
+          });
+        }
+      }
+
+      function _spawnGoldCurtain() {
+        for (let i = 0; i < 110; i++) {
+          goldDrops.push({ delay: Math.random() * 2.2, x: Math.random() * _W, y: -15 - Math.random() * 60, vy: 120 + Math.random() * 150, len: 16 + Math.random() * 28, r: 1.5 + Math.random() * 2.2, color: i % 3 === 0 ? '#fef9c3' : (i % 3 === 1 ? '#fbbf24' : '#f59e0b'), twinkle: Math.random() * Math.PI * 2, age: 0, maxLife: 4.1 + Math.random() });
+        }
+        for (let s = 0; s < 22; s++) _addSparkle(Math.random() * _W, _H * (0.1 + Math.random() * 0.72), 5 + Math.random() * 7, '#fef08a', Math.random() * 3.0);
+      }
+
+      function _spawnSideCannons() {
+        [0, 620].forEach(delayMs => {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            for (let side = 0; side < 2; side++) {
+              const ox = side === 0 ? 14 : _W - 14, oy = _H * 0.78;
+              for (let i = 0; i < 42; i++) {
+                const angle = side === 0 ? (-Math.PI / 2 + 0.18 + Math.random() * 0.62) : (-Math.PI / 2 - 0.18 - Math.random() * 0.62);
+                const speed = 390 + Math.random() * 410;
+                cannonPieces.push({ x: ox, y: oy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, w: 6 + Math.random() * 7, h: 4 + Math.random() * 6, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 10, tilt: Math.random() * Math.PI * 2, tiltSp: (Math.random() - 0.5) * 8, color: pick(RIB_C), isRib: i % 4 === 0, age: 0, life: 4.3 + Math.random() * 1.1 });
+              }
+            }
+            _startLoop();
+          }, delayMs));
+        });
+      }
+
+      function _spawnGoldPulse() {
+        [0, 420, 880].forEach((d, idx) => {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            rings.push({ x: _W / 2, y: _H * 0.44, age: 0, life: 2.5, maxR: Math.max(_W, _H) * (0.48 + idx * 0.14), color: idx === 1 ? '#38bdf8' : '#fbbf24' });
+            _startLoop();
+          }, d));
+        });
+        for (let i = 0; i < 65; i++) {
+          orbitStars.push({ ang: Math.random() * Math.PI * 2, rStart: 12 + Math.random() * 28, rSpeed: 105 + Math.random() * 185, spin: (Math.random() - 0.5) * 1.4, sz: 2 + Math.random() * 3.8, color: i % 3 === 0 ? '#fef3c7' : (i % 3 === 1 ? '#fbbf24' : '#7dd3fc'), delay: Math.random() * 0.65, age: 0, life: 3.9 + Math.random() * 1.1 });
+        }
+      }
+
+      function _spawnRisingComets() {
+        [0, 620, 1280, 1940].forEach((d, idx) => {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            const tx = _W * [0.28, 0.72, 0.5, 0.38][idx];
+            const ty = _H * [0.24, 0.22, 0.16, 0.28][idx];
+            particles.push({ kind: 'comet', x: tx, y: _H + 10, vy: -(_H - ty) * 1.75, age: 0, life: 0.58, trail: [], color: idx % 2 === 0 ? '#fde047' : '#7dd3fc' });
+            _startLoop();
+          }, d));
+        });
+      }
+
+      function _spawnFountain() {
+        for (let k = 0; k < 44; k++) {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            for (let i = 0; i < 4; i++) {
+              const ang = -Math.PI / 2 + (Math.random() - 0.5) * 0.58;
+              const sp = 340 + Math.random() * 270;
+              particles.push({ kind: 'spark', x: _W / 2, y: _H - 18, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 460, age: 0, life: 1.9 + Math.random() * 0.6, r: 1.8 + Math.random() * 1.9, color: GOLD_C[i % GOLD_C.length] });
+            }
+            _startLoop();
+          }, k * 75));
+        }
+      }
+
+      function _spawnShootingStars() {
+        for (let i = 0; i < 20; i++) {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            particles.push({ kind: 'meteor', x: _W * (0.3 + Math.random() * 0.85), y: -20 + Math.random() * (_H * 0.25), vx: -(340 + Math.random() * 240), vy: 220 + Math.random() * 170, len: 68 + Math.random() * 80, age: 0, life: 1.05 + Math.random() * 0.45, color: KFIR_C[i % KFIR_C.length] });
+            _startLoop();
+          }, i * 195));
+        }
+      }
+
+      function _spawnGoldPetals() {
+        for (let i = 0; i < 95; i++) particles.push({ kind: 'petal', delay: Math.random() * 1.8, x: Math.random() * _W, y: -20 - Math.random() * 100, vy: 58 + Math.random() * 64, sway: 20 + Math.random() * 35, freq: 1.7 + Math.random() * 1.5, phase: Math.random() * Math.PI * 2, sz: 5 + Math.random() * 7, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 2.4, age: 0, life: 4.9 + Math.random() * 1.1, color: GOLD_C[i % GOLD_C.length] });
+      }
+
+      function _spawnPrismRays() {
+        for (let i = 0; i < 24; i++) particles.push({ kind: 'prism', ang: (Math.PI * 2 * i) / 24, speed: 0.3, len: Math.max(_W, _H) * 0.65, width: 3 + ((i % 3) * 2), age: 0, life: 4.2, color: KFIR_C[i % KFIR_C.length] });
+      }
+
+      function _spawnConfettiRing() {
+        [0, 620].forEach((d, wIdx) => {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            for (let i = 0; i < 44; i++) {
+              const ang = (Math.PI * 2 * i) / 44, sp = 195 + wIdx * 90;
+              particles.push({ kind: 'ringc', x: _W / 2, y: _H * 0.44, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, age: 0, life: 3.1, rot: ang, color: RIB_C[i % RIB_C.length] });
+            }
+            _startLoop();
+          }, d));
+        });
+      }
+
+      function _spawnBubbles() {
+        for (let i = 0; i < 54; i++) particles.push({ kind: 'bubble', delay: Math.random() * 2.2, x: Math.random() * _W, y: _H + 30 + Math.random() * 60, vy: -(82 + Math.random() * 102), r: 7 + Math.random() * 18, sway: 12 + Math.random() * 22, phase: Math.random() * Math.PI * 2, age: 0, life: 3.6 + Math.random() * 1.6, color: KFIR_C[i % KFIR_C.length] });
+      }
+
+      function _spawnDiamonds() {
+        for (let i = 0; i < 85; i++) particles.push({ kind: 'diamond', delay: Math.random() * 1.8, x: Math.random() * _W, y: -25 - Math.random() * 120, vy: 125 + Math.random() * 135, sz: 5 + Math.random() * 8, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 4.2, age: 0, life: 4.5, color: ['#e0f2fe', '#7dd3fc', '#fef08a', '#ffffff', '#38bdf8'][i % 5] });
+      }
+
+      function _spawnHaloWillows() {
+        [[0,0.30,0.22,'#fde047'], [480,0.70,0.20,'#5eead4'], [1020,0.50,0.16,'#ffffff'], [1580,0.26,0.32,'#fbbf24'], [2120,0.74,0.30,'#7dd3fc']].forEach(p => {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            _burstWillow(_W * p[1], _H * p[2], p[3], 34);
+            _burstWillow(_W * p[1], _H * p[2], '#ffffff', 16);
+            _startLoop();
+          }, p[0]));
+        });
+      }
+
+      function _spawnDoubleHelix() {
+        for (let s = 0; s < 56; s++) {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            const prog = s / 56, y = _H * (0.92 - prog * 0.84), ang = prog * Math.PI * 6, amp = Math.min(_W * 0.36, 130);
+            for (let arm = 0; arm < 2; arm++) {
+              const a = ang + arm * Math.PI;
+              particles.push({ kind: 'spark', x: _W / 2 + Math.cos(a) * amp, y, vx: (Math.random() - 0.5) * 26, vy: 22 + Math.random() * 30, g: 26, age: 0, life: 1.55, r: 2.9, color: arm === 0 ? '#fde047' : '#38bdf8' });
+            }
+            _startLoop();
+          }, s * 56));
+        }
+      }
+
+      function _spawnDiagonalSweep() {
+        for (let i = 0; i < 110; i++) particles.push({ kind: 'sweep', delay: (i / 110) * 1.9, x: _W + 30 - Math.random() * 80, y: Math.random() * _H * 0.85 - 40, vx: -(255 + Math.random() * 170), vy: 120 + Math.random() * 105, w: 8 + Math.random() * 10, h: 6 + Math.random() * 7, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 7.5, age: 0, life: 2.9, color: KFIR_C[i % KFIR_C.length] });
+      }
+
+      function _spawnDiscoGlimmer() {
+        for (let i = 0; i < 48; i++) {
+          _timers.push(setTimeout(() => {
+            if (!_canvas) return;
+            const ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * Math.max(_W, _H) * 0.48;
+            particles.push({ kind: 'glint', x: _W / 2 + Math.cos(ang) * dist, y: _H * 0.42 + Math.sin(ang) * dist * 0.85, age: 0, life: 0.95 + Math.random() * 0.5, sz: 6 + Math.random() * 13, color: i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#fde047' : '#7dd3fc') });
+            _startLoop();
+          }, i * 68));
+        }
+        particles.push({ kind: 'orb', x: _W / 2, y: _H * 0.42, age: 0, life: 4.1, r: 34 });
+      }
+
+      function _spawnVortex() {
+        for (let i = 0; i < 95; i++) particles.push({ kind: 'vortex', delay: Math.random() * 1.2, ang: Math.random() * Math.PI * 2, r: 10 + Math.random() * 25, vr: 145 + Math.random() * 115, vy: -(110 + Math.random() * 95), y: _H * 0.88, sz: 2 + Math.random() * 3.5, age: 0, life: 3.9, color: i % 3 === 0 ? '#fde047' : (i % 3 === 1 ? '#38bdf8' : '#ffffff') });
+      }
+
+      function _spawnGrandFinale() {
+        _spawnRisingComets();
+        _timers.push(setTimeout(() => { if (_canvas) { _spawnDiamonds(); _startLoop(); } }, 420));
+        _timers.push(setTimeout(() => { if (_canvas) { _spawnShootingStars(); _startLoop(); } }, 1050));
+        _timers.push(setTimeout(() => { if (_canvas) { _burstWillow(_W * 0.5, _H * 0.20, '#fde047', 40); _burstWillow(_W * 0.24, _H * 0.28, '#5eead4', 28); _burstWillow(_W * 0.76, _H * 0.28, '#7dd3fc', 28); _startLoop(); } }, 2200));
+      }
+
+      function _runEffectById(id) {
+        if (id === 0) { _spawnFireworks(); _spawnRibbons(120); }
+        else if (id === 1) _spawnFireworks();
+        else if (id === 2) _spawnRibbons(155);
+        else if (id === 3) _spawnGoldCurtain();
+        else if (id === 4) _spawnSideCannons();
+        else if (id === 5) _spawnGoldPulse();
+        else if (id === 6) _spawnRisingComets();
+        else if (id === 7) _spawnFountain();
+        else if (id === 8) _spawnShootingStars();
+        else if (id === 9) _spawnGoldPetals();
+        else if (id === 10) _spawnPrismRays();
+        else if (id === 11) _spawnConfettiRing();
+        else if (id === 12) _spawnBubbles();
+        else if (id === 13) _spawnDiamonds();
+        else if (id === 14) _spawnHaloWillows();
+        else if (id === 15) _spawnDoubleHelix();
+        else if (id === 16) _spawnDiagonalSweep();
+        else if (id === 17) _spawnDiscoGlimmer();
+        else if (id === 18) _spawnVortex();
+        else _spawnGrandFinale();
+      }
+
+      function _loop(now) {
+        if (!_ctx) { _cleanup(); return; }
+        if (!_lastTime) _lastTime = now;
+        const dt = Math.min(0.05, (now - _lastTime) / 1000);
+        _lastTime = now;
+        _ctx.clearRect(0, 0, _W, _H);
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i]; b.age += dt;
+          if (b.age >= b.life) { bursts.splice(i, 1); continue; }
+          const p = b.age / b.life, ease = 1 - Math.pow(1 - p, 3), a = p < 0.2 ? p / 0.2 : Math.max(0, 1 - (p - 0.2) / 0.8);
+          _ctx.save(); _ctx.translate(b.x, b.y); _ctx.globalAlpha = a;
+          if (b.ring) { _ctx.beginPath(); _ctx.setLineDash([2.5, 5.5]); _ctx.arc(0, 0, b.maxR * ease * 0.85, 0, Math.PI * 2); _ctx.strokeStyle = b.c2; _ctx.lineWidth = 1.4; _ctx.stroke(); _ctx.setLineDash([]); }
+          b.rays.forEach((ray, j) => {
+            const outer = b.maxR * ray.l * ease, inner = Math.max(0, outer * (0.28 + p * 0.55)), cos = Math.cos(ray.a), sin = Math.sin(ray.a);
+            _ctx.beginPath(); _ctx.moveTo(cos * inner, sin * inner); _ctx.lineTo(cos * outer, sin * outer);
+            _ctx.strokeStyle = j % 2 === 0 ? b.c1 : b.c2; _ctx.lineWidth = ray.w * (1 - p * 0.45); _ctx.lineCap = 'round'; _ctx.stroke();
+            if (ray.d) { _ctx.beginPath(); _ctx.arc(cos * (outer + 2.5), sin * (outer + 2.5), Math.max(0.8, 2.2 * (1 - p * 0.6)), 0, Math.PI * 2); _ctx.fillStyle = '#fff'; _ctx.fill(); }
+          });
+          _ctx.restore();
+        }
+
+        for (let s = sparkles.length - 1; s >= 0; s--) {
+          const sp = sparkles[s]; sp.age += dt;
+          if (sp.age < 0) continue;
+          if (sp.age >= sp.life) { sparkles.splice(s, 1); continue; }
+          const sa = Math.sin((sp.age / sp.life) * Math.PI);
+          _drawStar(sp.x, sp.y, sp.sz * (0.55 + sa * 0.65), sa, sp.color);
+        }
+
+        for (let r = ribbons.length - 1; r >= 0; r--) {
+          const rb = ribbons[r]; rb.age += dt;
+          if (rb.age < rb.delay) continue;
+          const act = rb.age - rb.delay;
+          if (act > rb.maxLife || rb.y > _H + 40) { ribbons.splice(r, 1); continue; }
+          const ra = act > rb.maxLife - 0.9 ? Math.max(0, (rb.maxLife - act) / 0.9) : 1;
+          rb.x += rb.vx + Math.sin(act * rb.swayFreq + rb.phase) * rb.swayAmp;
+          rb.y += rb.vy; rb.vy = Math.min(rb.vy + 0.02, rb.type === 'ribbon' ? 3.8 : 4.5);
+          rb.tilt += rb.tiltSp * dt; rb.rot += rb.vr * dt;
+          _ctx.save(); _ctx.globalAlpha = ra * 0.95; _ctx.translate(rb.x, rb.y); _ctx.rotate(rb.rot); _ctx.fillStyle = rb.color;
+          if (rb.type === 'ribbon') {
+            const wv = Math.sin(rb.tilt) * 4.5;
+            _ctx.beginPath(); _ctx.moveTo(-rb.w / 2, -rb.h / 2); _ctx.quadraticCurveTo(wv, 0, -rb.w / 2 + 1.5, rb.h / 2);
+            _ctx.lineTo(rb.w / 2 + 1.5, rb.h / 2); _ctx.quadraticCurveTo(wv + rb.w, 0, rb.w / 2, -rb.h / 2); _ctx.closePath(); _ctx.fill();
+          } else if (rb.type === 'circle') { _ctx.beginPath(); _ctx.arc(0, 0, rb.w * 0.42, 0, Math.PI * 2); _ctx.fill(); }
+          else { _ctx.scale(1, Math.max(0.18, Math.abs(Math.cos(rb.tilt)))); _ctx.fillRect(-rb.w / 2, -rb.h / 2, rb.w, rb.h); }
+          _ctx.restore();
+        }
+
+        for (let g = goldDrops.length - 1; g >= 0; g--) {
+          const gd = goldDrops[g]; gd.age += dt;
+          if (gd.age < gd.delay) continue;
+          const ga = gd.age - gd.delay;
+          if (ga > gd.maxLife || gd.y > _H + 50) { goldDrops.splice(g, 1); continue; }
+          gd.y += gd.vy * dt;
+          const al = (ga > gd.maxLife - 0.8 ? (gd.maxLife - ga) / 0.8 : 1) * (0.65 + 0.35 * Math.sin(ga * 9 + gd.twinkle));
+          const grd = _ctx.createLinearGradient(gd.x, gd.y - gd.len, gd.x, gd.y);
+          grd.addColorStop(0, 'rgba(254,243,199,0)'); grd.addColorStop(1, gd.color);
+          _ctx.save(); _ctx.globalAlpha = Math.max(0, al); _ctx.strokeStyle = grd; _ctx.lineWidth = gd.r * 0.9; _ctx.lineCap = 'round';
+          _ctx.beginPath(); _ctx.moveTo(gd.x, gd.y - gd.len); _ctx.lineTo(gd.x, gd.y); _ctx.stroke();
+          _ctx.fillStyle = '#fff'; _ctx.beginPath(); _ctx.arc(gd.x, gd.y, gd.r * 0.85, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+        }
+
+        for (let c = cannonPieces.length - 1; c >= 0; c--) {
+          const cp = cannonPieces[c]; cp.age += dt;
+          if (cp.age >= cp.life || cp.y > _H + 50) { cannonPieces.splice(c, 1); continue; }
+          cp.vx *= 0.985; cp.vy += 450 * dt; cp.x += cp.vx * dt; cp.y += cp.vy * dt; cp.rot += cp.vr * dt; cp.tilt += cp.tiltSp * dt;
+          _ctx.save(); _ctx.globalAlpha = cp.age > cp.life - 0.8 ? Math.max(0, (cp.life - cp.age) / 0.8) : 1;
+          _ctx.translate(cp.x, cp.y); _ctx.rotate(cp.rot); _ctx.fillStyle = cp.color;
+          if (cp.isRib) _ctx.fillRect(-2.5, -10, 5, 20);
+          else { _ctx.scale(1, Math.max(0.2, Math.abs(Math.cos(cp.tilt)))); _ctx.fillRect(-cp.w / 2, -cp.h / 2, cp.w, cp.h); }
+          _ctx.restore();
+        }
+
+        for (let rg = rings.length - 1; rg >= 0; rg--) {
+          const rn = rings[rg]; rn.age += dt;
+          if (rn.age >= rn.life) { rings.splice(rg, 1); continue; }
+          const rp = rn.age / rn.life, rease = 1 - Math.pow(1 - rp, 3);
+          _ctx.save(); _ctx.globalAlpha = Math.max(0, (1 - rp) * 0.9); _ctx.strokeStyle = rn.color;
+          _ctx.lineWidth = Math.max(1, 5 * (1 - rp)); _ctx.beginPath(); _ctx.arc(rn.x, rn.y, rn.maxR * rease, 0, Math.PI * 2); _ctx.stroke(); _ctx.restore();
+        }
+
+        for (let o = orbitStars.length - 1; o >= 0; o--) {
+          const os = orbitStars[o]; os.age += dt;
+          if (os.age < os.delay) continue;
+          const oa = os.age - os.delay;
+          if (oa >= os.life) { orbitStars.splice(o, 1); continue; }
+          const op = oa / os.life, dist = os.rStart + os.rSpeed * oa * (1 - op * 0.35), ang = os.ang + os.spin * oa;
+          _drawStar(_W / 2 + Math.cos(ang) * dist, _H * 0.44 + Math.sin(ang) * dist, os.sz * 1.8 * (1 - op * 0.4), Math.sin(op * Math.PI), os.color);
+        }
+
+        for (let q = particles.length - 1; q >= 0; q--) {
+          const pt = particles[q];
+          if (pt.delay && pt.delay > 0) { pt.delay -= dt; continue; }
+          pt.age += dt;
+          if (pt.age >= pt.life) { if (pt.kind === 'comet') _burstWillow(pt.x, pt.y, pt.color, 34); particles.splice(q, 1); continue; }
+          const pr = pt.age / pt.life, fd = pr > 0.72 ? Math.max(0, (1 - pr) / 0.28) : 1;
+          if (pt.kind === 'comet') {
+            pt.y += pt.vy * dt; pt.trail.push([pt.x, pt.y]); if (pt.trail.length > 14) pt.trail.shift();
+            _ctx.save();
+            for (let t = 1; t < pt.trail.length; t++) { _ctx.strokeStyle = pt.color; _ctx.globalAlpha = (t / pt.trail.length) * 0.9; _ctx.lineWidth = (t / pt.trail.length) * 4; _ctx.beginPath(); _ctx.moveTo(pt.trail[t - 1][0], pt.trail[t - 1][1]); _ctx.lineTo(pt.trail[t][0], pt.trail[t][1]); _ctx.stroke(); }
+            _ctx.fillStyle = '#fff'; _ctx.beginPath(); _ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+          } else if (pt.kind === 'willow') {
+            pt.vx *= 0.972; pt.vy = pt.vy * 0.972 + 108 * dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.trail.push([pt.x, pt.y]); if (pt.trail.length > 10) pt.trail.shift();
+            _ctx.save(); _ctx.globalAlpha = fd * 0.92;
+            for (let wt = 1; wt < pt.trail.length; wt++) { _ctx.strokeStyle = pt.color; _ctx.lineWidth = 1.6 * (wt / pt.trail.length); _ctx.beginPath(); _ctx.moveTo(pt.trail[wt - 1][0], pt.trail[wt - 1][1]); _ctx.lineTo(pt.trail[wt][0], pt.trail[wt][1]); _ctx.stroke(); }
+            _ctx.fillStyle = '#fff'; _ctx.beginPath(); _ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+          } else if (pt.kind === 'spark') {
+            pt.vy += (pt.g || 380) * dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+            _ctx.save(); _ctx.globalAlpha = fd; _ctx.fillStyle = pt.color; _ctx.beginPath(); _ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+          } else if (pt.kind === 'meteor') {
+            pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+            const ma = Math.atan2(pt.vy, pt.vx), tx = pt.x - Math.cos(ma) * pt.len, ty = pt.y - Math.sin(ma) * pt.len;
+            const mg = _ctx.createLinearGradient(tx, ty, pt.x, pt.y); mg.addColorStop(0, 'rgba(255,255,255,0)'); mg.addColorStop(1, pt.color);
+            _ctx.save(); _ctx.globalAlpha = fd; _ctx.strokeStyle = mg; _ctx.lineWidth = 2.8; _ctx.lineCap = 'round';
+            _ctx.beginPath(); _ctx.moveTo(tx, ty); _ctx.lineTo(pt.x, pt.y); _ctx.stroke(); _ctx.fillStyle = '#fff'; _ctx.beginPath(); _ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+          } else if (pt.kind === 'petal') {
+            pt.y += pt.vy * dt; pt.x += Math.sin(pt.age * pt.freq + pt.phase) * pt.sway * dt; pt.rot += pt.vr * dt;
+            _ctx.save(); _ctx.globalAlpha = fd * 0.9; _ctx.translate(pt.x, pt.y); _ctx.rotate(pt.rot); _ctx.fillStyle = pt.color;
+            _ctx.beginPath(); _ctx.ellipse(0, 0, pt.sz, pt.sz * 0.48, 0, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+          } else if (pt.kind === 'prism') {
+            const pa = pt.ang + pt.age * pt.speed, pgr = _ctx.createLinearGradient(_W / 2, _H * 0.44, _W / 2 + Math.cos(pa) * pt.len, _H * 0.44 + Math.sin(pa) * pt.len);
+            pgr.addColorStop(0, pt.color); pgr.addColorStop(1, 'rgba(0,0,0,0)');
+            _ctx.save(); _ctx.globalAlpha = Math.sin(pr * Math.PI) * 0.65; _ctx.strokeStyle = pgr; _ctx.lineWidth = pt.width * (1 + pr * 1.8); _ctx.lineCap = 'round';
+            _ctx.beginPath(); _ctx.moveTo(_W / 2, _H * 0.44); _ctx.lineTo(_W / 2 + Math.cos(pa) * pt.len, _H * 0.44 + Math.sin(pa) * pt.len); _ctx.stroke(); _ctx.restore();
+          } else if (pt.kind === 'ringc') {
+            pt.vx *= 0.96; pt.vy *= 0.96; pt.x += pt.vx * dt; pt.y += pt.vy * dt + 42 * dt;
+            _ctx.save(); _ctx.globalAlpha = fd; _ctx.translate(pt.x, pt.y); _ctx.rotate(pt.rot + pt.age * 3); _ctx.fillStyle = pt.color; _ctx.fillRect(-5, -3, 10, 6); _ctx.restore();
+          } else if (pt.kind === 'bubble') {
+            pt.y += pt.vy * dt; pt.x += Math.sin(pt.age * 2.6 + pt.phase) * pt.sway * dt;
+            _ctx.save(); _ctx.globalAlpha = Math.sin(pr * Math.PI) * 0.72; _ctx.strokeStyle = pt.color; _ctx.lineWidth = 1.6;
+            _ctx.beginPath(); _ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); _ctx.stroke(); _ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            _ctx.beginPath(); _ctx.arc(pt.x - pt.r * 0.32, pt.y - pt.r * 0.32, pt.r * 0.22, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+          } else if (pt.kind === 'diamond') {
+            pt.y += pt.vy * dt; pt.rot += pt.vr * dt;
+            _ctx.save(); _ctx.globalAlpha = fd * 0.95; _ctx.translate(pt.x, pt.y); _ctx.rotate(pt.rot); _ctx.fillStyle = pt.color;
+            _ctx.beginPath(); _ctx.moveTo(0, -pt.sz); _ctx.lineTo(pt.sz * 0.65, 0); _ctx.lineTo(0, pt.sz); _ctx.lineTo(-pt.sz * 0.65, 0); _ctx.closePath(); _ctx.fill(); _ctx.restore();
+          } else if (pt.kind === 'sweep') {
+            pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.rot += pt.vr * dt;
+            _ctx.save(); _ctx.globalAlpha = fd; _ctx.translate(pt.x, pt.y); _ctx.rotate(pt.rot); _ctx.fillStyle = pt.color; _ctx.fillRect(-pt.w / 2, -pt.h / 2, pt.w, pt.h); _ctx.restore();
+          } else if (pt.kind === 'glint') {
+            _drawStar(pt.x, pt.y, pt.sz * Math.sin(pr * Math.PI), Math.sin(pr * Math.PI), pt.color);
+          } else if (pt.kind === 'orb') {
+            _ctx.save(); _ctx.globalAlpha = Math.sin(pr * Math.PI) * 0.85;
+            const og = _ctx.createRadialGradient(pt.x, pt.y, 4, pt.x, pt.y, pt.r * (1 + Math.sin(pt.age * 6) * 0.12));
+            og.addColorStop(0, '#ffffff'); og.addColorStop(0.5, '#fde047'); og.addColorStop(1, 'rgba(56,189,248,0)');
+            _ctx.fillStyle = og; _ctx.beginPath(); _ctx.arc(pt.x, pt.y, pt.r * 1.8, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+          } else if (pt.kind === 'vortex') {
+            pt.y += pt.vy * dt; pt.ang += 3.6 * dt; pt.r += pt.vr * 0.35 * dt;
+            _ctx.save(); _ctx.globalAlpha = fd; _ctx.fillStyle = pt.color; _ctx.beginPath(); _ctx.arc(_W / 2 + Math.cos(pt.ang) * pt.r, pt.y, pt.sz, 0, Math.PI * 2); _ctx.fill(); _ctx.restore();
+          }
+        }
+
+        if (bursts.length || sparkles.length || ribbons.length || goldDrops.length || cannonPieces.length || rings.length || orbitStars.length || particles.length) {
+          _rafId = requestAnimationFrame(_loop);
+        } else {
+          _rafId = null;
+        }
       }
 
       window.forMeCelebrateStudy = function(customTitle, forcedMode) {
-        const canvas = document.getElementById('fm-celebration-canvas');
+        if (!_ensureCanvas()) return;
         const badge = document.getElementById('fm-celebration-badge');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const W = canvas.width = window.innerWidth;
-        const H = canvas.height = window.innerHeight;
-        canvas.style.display = 'block';
+        _cleanup();
+        _ensureCanvas();
 
-        const mode = (typeof forcedMode === 'number' && forcedMode >= 0 && forcedMode < EFFECT_NAMES.length)
+        const mode = (typeof forcedMode === 'number' && forcedMode >= 0 && forcedMode < TOTAL_EFFECTS)
           ? forcedMode
-          : nextMode();
-        const particles = [];
-        const rings = [];
+          : _nextEffectId();
 
-        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-        function burst(cx, cy, count, sMin, sMax, palette, shape, emojiList, grav) {
-          for (let i = 0; i < count; i++) {
-            const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-            const spd = sMin + Math.random() * (sMax - sMin);
-            particles.push({
-              x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
-              size: emojiList ? (18 + Math.random() * 10) : (4 + Math.random() * 5),
-              color: pick(palette || COLORS), alpha: 1,
-              rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 16,
-              grav: grav != null ? grav : 0.16,
-              shape: emojiList ? 'emoji' : (shape || (Math.random() > 0.45 ? 'rect' : 'circle')),
-              emoji: emojiList ? pick(emojiList) : ''
-            });
-          }
-        }
-        function rain(count, palette, shape, emojiList, grav) {
-          for (let i = 0; i < count; i++) {
-            particles.push({
-              x: Math.random() * W, y: -20 - Math.random() * 180,
-              vx: (Math.random() - 0.5) * 3.5, vy: 2.2 + Math.random() * 4.6,
-              size: emojiList ? (18 + Math.random() * 10) : (6 + Math.random() * 6),
-              color: pick(palette || COLORS), alpha: 1,
-              rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 15,
-              grav: grav != null ? grav : 0.06,
-              shape: emojiList ? 'emoji' : (shape || 'rect'),
-              emoji: emojiList ? pick(emojiList) : ''
-            });
-          }
-        }
-        function cannons(count, palette) {
-          for (let i = 0; i < count; i++) {
-            particles.push({ x: 0, y: H * 0.78, vx: 4 + Math.random() * 9.5, vy: -8 - Math.random() * 9.5, size: 5 + Math.random() * 5, color: pick(palette || COLORS), alpha: 1, rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 18, grav: 0.21, shape: 'rect' });
-            particles.push({ x: W, y: H * 0.78, vx: -4 - Math.random() * 9.5, vy: -8 - Math.random() * 9.5, size: 5 + Math.random() * 5, color: pick(palette || COLORS), alpha: 1, rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 18, grav: 0.21, shape: 'rect' });
-          }
-        }
+        _runEffectById(mode);
+        _startLoop();
+        // Second rich wave at +3.2s so the full celebration feels grand (~8.5s total)
+        _timers.push(setTimeout(() => {
+          if (!_canvas) return;
+          _runEffectById(mode);
+          _startLoop();
+        }, 3200));
 
-        switch (mode) {
-          case 0: burst(W*0.24,H*0.28,38,2.5,7.5); burst(W*0.76,H*0.26,38,2.5,7.5); burst(W*0.5,H*0.2,48,3,8.5); break;
-          case 1: rain(100, COLORS, 'rect'); break;
-          case 2: cannons(56, COLORS); break;
-          case 3: burst(W*0.5,H*0.38,28,2.5,7,COLORS,'emoji',['📚','✨','🎉','👑','⭐','🔥'],0.13); burst(W*0.5,H*0.35,34,2,6.5,GOLD); break;
-          case 4: burst(W*0.5,H*0.5,78,3,9.5,GOLD,'star'); break;
-          case 5: for (let i=0;i<60;i++) particles.push({x:Math.random()*W,y:H+10,vx:(Math.random()-0.5)*2,vy:-5-Math.random()*7,size:10+Math.random()*6,color:pick(GOLD),alpha:1,rot:0,vrot:8,grav:0.05,shape:'star'}); break;
-          case 6: for (let i=0;i<84;i++){const a=i*0.35;const sp=1.2+i*0.11;particles.push({x:W*0.5,y:H*0.42,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,size:5+Math.random()*4,color:pick(GOLD),alpha:1,rot:a*57,vrot:10,grav:0.04,shape:'circle'});} break;
-          case 7: rain(34, GOLD, 'emoji', ['👑','💛','✨','🌟','💎'], 0.08); break;
-          case 8: rings.push({x:W*0.5,y:H*0.42,r:10,max:Math.max(W,H)*0.7,col:'#fbbf24'},{x:W*0.5,y:H*0.42,r:0,max:Math.max(W,H)*0.55,col:'#34d399'},{x:W*0.5,y:H*0.42,r:0,max:Math.max(W,H)*0.4,col:'#60a5fa'}); burst(W*0.5,H*0.42,40,3,8,GOLD,'circle',null,0.06); break;
-          case 9: [0.15,0.33,0.5,0.67,0.85].forEach((px,k)=>burst(W*px,H*(0.18+(k%2)*0.14),28,2.2,6.5,COLORS)); break;
-          case 10: rain(90, EMERALD, 'rect'); break;
-          case 11: for(let i=0;i<45;i++) particles.push({x:Math.random()*W,y:H*0.95,vx:(Math.random()-0.5)*2.5,vy:-2-Math.random()*5,size:10+Math.random()*14,color:pick(ROYAL),alpha:0.85,rot:0,vrot:0,grav:-0.02,shape:'circle'}); break;
-          case 12: cannons(48, GOLD); burst(W*0.5,H*0.25,35,2,6,GOLD,'star'); break;
-          case 13: burst(W*0.35,H*0.32,48,2.5,7.5,ROYAL); burst(W*0.65,H*0.32,48,2.5,7.5,ROYAL); break;
-          case 14: rain(75, ['#ffffff','#e0f2fe','#fde68a'], 'star', null, 0.04); break;
-          case 15: rings.push({x:W*0.5,y:H*0.45,r:10,max:W*0.8,col:'#fde68a'}); burst(W*0.5,H*0.45,65,2.5,8.5,ROYAL,'star'); break;
-          case 16: for(let i=0;i<60;i++){const x=(i%2===0?W*0.18:W*0.82)+(Math.random()-0.5)*60;particles.push({x,y:H+10,vx:(Math.random()-0.5)*3,vy:-6-Math.random()*8,size:7+Math.random()*5,color:pick(COLORS),alpha:1,rot:Math.random()*360,vrot:12,grav:0.12,shape:'rect'});} break;
-          case 17: for(let i=0;i<90;i++){const frac=i/90;particles.push({x:frac*W,y:-30-Math.random()*120,vx:(Math.random()-0.5)*2,vy:3+Math.random()*4,size:7,color:COLORS[i%COLORS.length],alpha:1,rot:0,vrot:8,grav:0.05,shape:'circle'});} break;
-          case 18: for(let i=0;i<36;i++){const a=Math.random()*Math.PI*2;particles.push({x:W*0.5,y:H*0.38,vx:Math.cos(a)*5,vy:Math.sin(a)*5,size:16,color:pick(GOLD),alpha:1,rot:0,vrot:6,grav:0.07,shape:'emoji',emoji:pick(['⭐','🌟','✨','💫'])});} break;
-          case 19: burst(W*0.5,H*0.12,90,3,10,['#fde68a','#ffffff','#60a5fa'],'star',null,0.18); break;
-          case 20: rain(40, ['#f97316','#fbbf24'], 'emoji', ['🔥','⚡','✨','💪','🎯'], 0.09); break;
-          default: burst(W*0.5,H*0.32,30,2.5,7.5,GOLD,'emoji',['👑','🏆','🎉','✨','📚'],0.11); rings.push({x:W*0.5,y:H*0.32,r:10,max:W*0.75,col:'#fbbf24'}); break;
-        }
+        _safetyTimer = setTimeout(() => _cleanup(), 9800);
 
         if (badge) {
           const rawMsg = (customTitle || pick(MESSAGES)).replace(/^[\s⭐✨🎉🏆👑🌟🔥💫]+/, '').trim();
@@ -15530,74 +15929,9 @@ window.getCapPlugin = function(name) {
             '</div>';
           badge.style.opacity = '1';
           badge.style.transform = 'translateX(-50%) scale(1)';
-          setTimeout(() => { badge.style.opacity = '0'; badge.style.transform = 'translateX(-50%) scale(0.85)'; }, 3400);
+          if (_badgeTimer) clearTimeout(_badgeTimer);
+          _badgeTimer = setTimeout(() => { badge.style.opacity = '0'; badge.style.transform = 'translateX(-50%) scale(0.85)'; }, 6800);
         }
-
-        if (rafId) cancelAnimationFrame(rafId);
-        const start = performance.now();
-        function drawStar(c, r) {
-          c.beginPath();
-          for (let i = 0; i < 5; i++) {
-            c.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * r, -Math.sin((18 + i * 72) * Math.PI / 180) * r);
-            c.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * (r * 0.45), -Math.sin((54 + i * 72) * Math.PI / 180) * (r * 0.45));
-          }
-          c.closePath();
-          c.fill();
-        }
-        function frame(now) {
-          const elapsed = now - start;
-          const fade = Math.max(0, 1 - Math.pow(elapsed / 4500, 1.35));
-          ctx.clearRect(0, 0, W, H);
-          let alive = 0;
-          for (const rg of rings) {
-            rg.r += (rg.max - rg.r) * 0.08 + 3;
-            ctx.save();
-            ctx.globalAlpha = fade * 0.7;
-            ctx.strokeStyle = rg.col;
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-            alive++;
-          }
-          for (const p of particles) {
-            p.x += p.vx; p.y += p.vy; p.vy += p.grav; p.vx *= 0.99; p.rot += p.vrot;
-            p.alpha = fade;
-            if (p.alpha <= 0.02 || p.y > H + 50 || p.y < -220) continue;
-            alive++;
-            ctx.save();
-            ctx.globalAlpha = p.alpha;
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rot * Math.PI) / 180);
-            if (p.shape === 'emoji') {
-              ctx.font = p.size + 'px sans-serif';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.fillText(p.emoji, 0, 0);
-            } else if (p.shape === 'circle') {
-              ctx.fillStyle = p.color;
-              ctx.beginPath();
-              ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
-              ctx.fill();
-            } else if (p.shape === 'star') {
-              ctx.fillStyle = p.color;
-              drawStar(ctx, p.size);
-            } else {
-              ctx.fillStyle = p.color;
-              ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-            }
-            ctx.restore();
-          }
-          if (alive > 0 && elapsed < 4600) {
-            rafId = requestAnimationFrame(frame);
-          } else {
-            ctx.clearRect(0, 0, W, H);
-            canvas.style.display = 'none';
-            rafId = null;
-          }
-        }
-        rafId = requestAnimationFrame(frame);
       };
 
       document.addEventListener('DOMContentLoaded', () => {
@@ -15608,7 +15942,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 <script>
-  /* v2.2.140: Exact edge-to-edge sizing for full-screen Books Hub between header & bottom ticker */
+  /* v2.2.144: Exact edge-to-edge sizing for full-screen Books Hub between header & bottom ticker */
   (function syncHubEdgeToEdge() {
     function measure() {
       const hdr = document.getElementById('main-app-header');
@@ -15626,7 +15960,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: In-App Live Update Checker (GitHub Pages version.json + cache refresh) */
+  /* v2.2.144: In-App Live Update Checker (GitHub Pages version.json + cache refresh) */
   (function initFmOtaUpdater() {
     const CURRENT_VER = '2.2.86';
     const REMOTE_VER_URL = 'https://eliyahu-elkaslassi.github.io/For-me/version.json';
@@ -15721,7 +16055,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Live Reminders Split Bar (Countdown | Elapsed count-up) */
+  /* v2.2.144: Live Reminders Split Bar (Countdown | Elapsed count-up) */
   (function initFmReminderTimers() {
     function pad2(n) { return String(Math.floor(Math.max(0, n))).padStart(2, '0'); }
 
@@ -15789,7 +16123,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Ensure 'קראתי יום התהילים' item exists in Morning Seder */
+  /* v2.2.144: Ensure 'קראתי יום התהילים' item exists in Morning Seder */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       if (typeof state === 'object' && state && Array.isArray(state.morningItems)) {
@@ -15813,7 +16147,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Ensure Mincha & Arvit exist in Evening Seder and shorten Tehillim note */
+  /* v2.2.144: Ensure Mincha & Arvit exist in Evening Seder and shorten Tehillim note */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       let changed = false;
@@ -15861,7 +16195,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Ensure 'אמירת קורבנות' exists in Morning Seder */
+  /* v2.2.144: Ensure 'אמירת קורבנות' exists in Morning Seder */
   document.addEventListener('DOMContentLoaded', () => {
     try {
       if (typeof state === 'object' && state && Array.isArray(state.morningItems)) {
@@ -15884,7 +16218,7 @@ window.getCapPlugin = function(name) {
   });
 </script>
 
-  <!-- v2.2.140: Driving Detection & Tefilat Haderech Settings Modal -->
+  <!-- v2.2.144: Driving Detection & Tefilat Haderech Settings Modal -->
   <div id="modal-driving-tefila" dir="rtl" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl p-4 sm:p-5 text-white border border-amber-400/40 shadow-2xl space-y-3.5" style="background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="flex items-center justify-between gap-2">
@@ -15918,7 +16252,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.140: Tefilat Haderech Popup (Said / Snooze 15 / Snooze 20) -->
+  <!-- v2.2.144: Tefilat Haderech Popup (Said / Snooze 15 / Snooze 20) -->
   <div id="modal-tefilat-haderech-popup" dir="rtl" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-xs items-center justify-center p-4">
     <div class="w-full max-w-xs rounded-3xl p-5 text-white border border-amber-400/60 shadow-2xl space-y-4 text-center" style="background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 100%);">
       <div class="text-4xl">🚗</div>
@@ -15938,7 +16272,7 @@ window.getCapPlugin = function(name) {
   </div>
 
 <script>
-  /* v2.2.140: Driving Detection & Tefilat Haderech Reminder Engine */
+  /* v2.2.144: Driving Detection & Tefilat Haderech Reminder Engine */
   (function initDrivingTefila() {
     const PREF_KEY = 'for_me_driving_tefila_v1';
     let timerId = null;
@@ -16065,7 +16399,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: Korbanot live counter report & clear-all checks */
+  /* v2.2.144: Korbanot live counter report & clear-all checks */
   window.forMeUpdateKorbanotReport = function() {
     const ids = ['all','noam','patach','hineni','zohar','chana','ribon','adon'];
     let c = 0;
@@ -16089,7 +16423,7 @@ window.getCapPlugin = function(name) {
 </script>
 
 <script>
-  /* v2.2.140: After-Shacharit Prayers report counter, clear-all, and auto-ensure item */
+  /* v2.2.144: After-Shacharit Prayers report counter, clear-all, and auto-ensure item */
   (function() {
     const KEYS = ['vayomer','ledavid','ikarim','zechirot','lashon','avot','bereshit','ramban','haman','yirah','tshuva','bakashot','banim','batzug','parnasa','shira','nesiim','ishmael'];
     window.forMeUpdateAfterShacharitReport = function() {
@@ -16134,7 +16468,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-  <!-- v2.2.140: תפלה קודם הלימוד (shown before Books Graph until confirmed today) -->
+  <!-- v2.2.144: תפלה קודם הלימוד (shown before Books Graph until confirmed today) -->
   <div id="modal-tefila-before-study" dir="rtl" class="hidden fixed inset-0 z-[72] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-amber-400/55 shadow-2xl" style="background:linear-gradient(165deg,#0f172a 0%,#1e1b4b 60%,#090d16 100%);">
       <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#fbbf24,#fef08a,#f59e0b,transparent);"></div>
@@ -16154,7 +16488,7 @@ window.getCapPlugin = function(name) {
     </div>
   </div>
 
-  <!-- v2.2.140: תפלה לאחר הלימוד (shown when leaving Evening Seder until confirmed today) -->
+  <!-- v2.2.144: תפלה לאחר הלימוד (shown when leaving Evening Seder until confirmed today) -->
   <div id="modal-tefila-after-study" dir="rtl" class="hidden fixed inset-0 z-[72] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-emerald-400/55 shadow-2xl" style="background:linear-gradient(165deg,#052e16 0%,#0f172a 60%,#090d16 100%);">
       <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#34d399,#fde68a,#10b981,transparent);"></div>
@@ -16175,7 +16509,7 @@ window.getCapPlugin = function(name) {
   </div>
 
 <script>
-  /* v2.2.140: Tefila Before Study (on entering Books) & After Study (on leaving Evening Seder) */
+  /* v2.2.144: Tefila Before Study (on entering Books) & After Study (on leaving Evening Seder) */
   (function initStudyTefilot() {
     function todayKey() {
       return new Date().toISOString().slice(0, 10);
@@ -16268,7 +16602,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-  <!-- v2.2.140: Alimony & Children Age-18 Countdown + Extra Payments to Wallet -->
+  <!-- v2.2.144: Alimony & Children Age-18 Countdown + Extra Payments to Wallet -->
   <script>
     (function initAlimonyModule() {
       const AL_STORAGE_KEY = 'for_me_alimony_v1';
@@ -16893,7 +17227,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.140: Local Accounts & Passwords Vault -->
+  <!-- v2.2.144: Local Accounts & Passwords Vault -->
   <script>
     (function initAccountsVault() {
       const VAULT_KEY = 'for_me_accounts_vault_v1';
@@ -17264,7 +17598,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.140: Weekend Catch-Up (Friday & Saturday completion until Sunday 00:00 / end of Sunday) -->
+  <!-- v2.2.144: Weekend Catch-Up (Friday & Saturday completion until Sunday 00:00 / end of Sunday) -->
   <script>
     (function initWeekendCatchup() {
       let curDayKey = null;     // 'YYYY-MM-DD'
@@ -17600,7 +17934,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-  <!-- v2.2.140: Evening "One Good Thing That Happened Today" Journal Row -->
+  <!-- v2.2.144: Evening "One Good Thing That Happened Today" Journal Row -->
   <script>
     (function initGoodThingToday() {
       let showHistory = false;
@@ -17701,7 +18035,7 @@ window.getCapPlugin = function(name) {
   </script>
 
 
-<!-- v2.2.140: High-Capacity IndexedDB State Mirror + Live Storage Meter Modal -->
+<!-- v2.2.144: High-Capacity IndexedDB State Mirror + Live Storage Meter Modal -->
 <div id="modal-storage-info" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4" style="z-index:94;">
   <div class="w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl border border-indigo-400/35 text-white" style="background:linear-gradient(155deg,#0f172a 0%,#1e1b4b 100%);">
     <div class="flex items-center justify-between gap-2">
@@ -17995,6 +18329,538 @@ window.getCapPlugin = function(name) {
 })();
 </script>
 
+
+<script>
+  /* v2.2.144: Keep #modal-book-update-sheet lifted above Android keyboard + auto-scroll focused input into view */
+  (function initBookUpdateKeyboardFix() {
+    function syncSheetForKeyboard(forceScrollEl) {
+      const modal = document.getElementById('modal-book-update-sheet');
+      const panel = document.getElementById('book-update-sheet-panel');
+      const scrollBox = document.getElementById('book-update-sheet-scroll');
+      if (!modal || !panel) return;
+      if (modal.classList.contains('hidden')) {
+        modal.style.paddingBottom = '';
+        panel.style.maxHeight = '';
+        return;
+      }
+      const vv = window.visualViewport;
+      const winH = window.innerHeight || document.documentElement.clientHeight || 0;
+      const vvH = vv ? vv.height : winH;
+      const vvTop = vv ? vv.offsetTop : 0;
+      const kbH = Math.max(0, Math.round(winH - (vvH + vvTop)));
+
+      if (kbH > 90) {
+        modal.style.paddingBottom = kbH + 'px';
+        panel.style.maxHeight = Math.max(210, Math.round(vvH - 12)) + 'px';
+        if (scrollBox) scrollBox.style.paddingBottom = '24px';
+      } else {
+        modal.style.paddingBottom = '';
+        panel.style.maxHeight = '';
+        if (scrollBox) scrollBox.style.paddingBottom = '';
+      }
+
+      const active = forceScrollEl || document.activeElement;
+      if (active && scrollBox && scrollBox.contains(active) && /INPUT|TEXTAREA|SELECT/.test(active.tagName)) {
+        try {
+          active.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        } catch (e) {
+          try { active.scrollIntoView(true); } catch (e2) {}
+        }
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => syncSheetForKeyboard());
+      window.visualViewport.addEventListener('scroll', () => syncSheetForKeyboard());
+    }
+    window.addEventListener('resize', () => syncSheetForKeyboard());
+
+    document.addEventListener('focusin', (e) => {
+      const modal = document.getElementById('modal-book-update-sheet');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (!modal.contains(e.target)) return;
+      const target = e.target;
+      if (!/INPUT|TEXTAREA|SELECT/.test(target.tagName)) return;
+      syncSheetForKeyboard(target);
+      setTimeout(() => syncSheetForKeyboard(target), 120);
+      setTimeout(() => syncSheetForKeyboard(target), 320);
+    }, true);
+
+    document.addEventListener('focusout', () => {
+      setTimeout(() => syncSheetForKeyboard(), 180);
+    }, true);
+  })();
+</script>
+
+<!-- v2.2.144: Leaflet for Telegram-style Interactive Location Picker -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<!-- v2.2.144: Telegram-style Kever Journal Chat View -->
+<div id="modal-kever-journal" dir="rtl" class="fixed inset-0 hidden flex-col" style="z-index:95;background:linear-gradient(160deg,#dceccb 0%,#cce3ba 48%,#d9e9c8 100%);">
+  <!-- Floating Header Bar -->
+  <div class="shrink-0 px-2.5 pt-2.5 pb-1.5 flex items-center gap-2" style="background:transparent;">
+    <button type="button" id="btn-kj-close" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-md active:scale-95 transition" style="background:rgba(255,255,255,0.94);color:#1e293b;border:1px solid rgba(15,23,42,0.08);" title="חזור לרשימת הקברים">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+    <div class="flex-1 min-w-0 flex items-center gap-2.5 px-3 py-1.5 rounded-full shadow-md" style="background:rgba(255,255,255,0.95);border:1px solid rgba(15,23,42,0.08);">
+      <div id="kj-avatar" class="w-9 h-9 rounded-full flex items-center justify-center font-extrabold text-sm text-white shrink-0" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);">קצ</div>
+      <div class="min-w-0 flex-1 leading-tight">
+        <div id="kj-title" class="font-extrabold text-[14.5px] text-slate-900 truncate">קבר צדיק</div>
+        <div id="kj-subtitle" class="text-[11px] text-slate-500 truncate">יומן אישי</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1 shrink-0">
+      <a id="kj-waze-link" href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full flex items-center justify-center shadow-md active:scale-95 transition text-xs font-extrabold" style="background:rgba(255,255,255,0.94);color:#3730a3;border:1px solid rgba(15,23,42,0.08);" title="נווט ב-Waze">🧭</a>
+      <a id="kj-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full flex items-center justify-center shadow-md active:scale-95 transition text-xs font-extrabold" style="background:rgba(255,255,255,0.94);color:#0369a1;border:1px solid rgba(15,23,42,0.08);" title="פתח במפות Google">🗺️</a>
+    </div>
+  </div>
+
+  <!-- Messages Scroll Area -->
+  <div id="kj-messages" class="flex-1 overflow-y-auto px-3 py-2 space-y-2.5" style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background-image:radial-gradient(rgba(82,121,62,0.09) 1px,transparent 1px);background-size:20px 20px;"></div>
+
+  <!-- Bottom Composer Pill -->
+  <div id="kj-composer-wrap" class="shrink-0 px-2.5 pt-1.5 pb-2.5 flex items-end gap-2" style="background:transparent;">
+    <form id="kj-composer-form" class="flex-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded-3xl shadow-md" style="background:rgba(255,255,255,0.97);border:1px solid rgba(15,23,42,0.08);">
+      <button type="button" id="btn-kj-location" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 hover:bg-emerald-50 active:scale-95 transition" style="color:#059669;font-size:18px;" title="שלח מיקום GPS נוכחי">📍</button>
+      <button type="button" id="btn-kj-photo" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 hover:bg-slate-100 active:scale-95 transition" style="color:#475569;" title="צרף תמונה">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+      </button>
+      <input type="file" id="kj-photo-input" accept="image/*" class="hidden" />
+      <textarea id="kj-text-input" rows="1" placeholder="הודעה או הערה על הקבר..." class="flex-1 bg-transparent outline-none text-[14.5px] text-slate-900 placeholder:text-slate-400 resize-none max-h-28 py-1.5" style="line-height:1.35;"></textarea>
+    </form>
+    <button type="button" id="btn-kj-send" class="w-11 h-11 rounded-full flex items-center justify-center shadow-lg shrink-0 active:scale-95 transition" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#ffffff;" title="שלח">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;transform:rotate(180deg);"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    </button>
+  </div>
+</div>
+
+
+<!-- v2.2.144: Telegram-style Interactive Location Picker Sheet -->
+<div id="modal-kj-loc-picker" dir="rtl" class="fixed inset-0 hidden items-end justify-center" style="z-index:110;background:rgba(15,23,42,0.45);backdrop-filter:blur(2px);">
+  <div class="w-full max-w-md bg-white rounded-t-3xl shadow-2xl overflow-hidden flex flex-col" style="height:78dvh;max-height:640px;">
+    <div class="pt-2 pb-1.5 flex items-center justify-between px-4 shrink-0 border-b border-slate-100">
+      <div class="w-8"></div>
+      <div class="w-10 h-1 rounded-full bg-slate-300"></div>
+      <button type="button" id="btn-kjlp-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center">×</button>
+    </div>
+    <!-- Quick Search / Place Input -->
+    <div class="px-3 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5 shrink-0">
+      <input type="text" id="kjlp-search-input" placeholder="חפש עיר / קבר / כתובת (או הזז את המפה)..." class="flex-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs text-slate-900 outline-none focus:border-sky-400" />
+      <button type="button" id="btn-kjlp-search" class="px-3 py-1.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0">חפש</button>
+    </div>
+    <!-- Interactive Map Container -->
+    <div class="relative flex-1 bg-[#eef2e6] overflow-hidden">
+      <div id="kjlp-map" style="width:100%;height:100%;"></div>
+      <!-- Center Fixed Red Pin -->
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);pointer-events:none;z-index:500;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.28));">
+        <svg viewBox="0 0 24 24" style="width:38px;height:38px;" fill="#ef4444" stroke="#ffffff" stroke-width="1.5">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.7" fill="#ffffff" stroke="none"/>
+        </svg>
+      </div>
+      <!-- GPS Recenter Button -->
+      <button type="button" id="btn-kjlp-gps" class="w-11 h-11 rounded-full bg-white shadow-lg border border-slate-200 flex items-center justify-center active:scale-95 transition" style="position:absolute;bottom:14px;left:14px;z-index:500;color:#0284c7;" title="המיקום שלי עכשיו">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:21px;height:21px;"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </button>
+      <!-- Offline fallback banner -->
+      <div id="kjlp-offline-note" class="hidden px-3 py-1.5 rounded-full bg-amber-100/95 text-amber-900 text-[11px] font-bold shadow" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:500;white-space:nowrap;">אין מפה חיה — הזן כתובת או לחץ המיקום שלי</div>
+    </div>
+    <!-- Telegram-style Send Selected Location Card -->
+    <div class="p-3 bg-white border-t border-slate-100 shrink-0">
+      <button type="button" id="btn-kjlp-send" class="w-full flex items-center gap-3 p-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 active:scale-[0.99] transition text-right">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-sm" style="background:#0ea5e9;color:#ffffff;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div class="min-w-0 flex-1 leading-snug">
+          <div class="text-[14.5px] font-extrabold text-sky-600">שלח את המיקום שנבחר</div>
+          <div id="kjlp-addr-preview" class="text-xs text-slate-500 truncate mt-0.5">מאתר מיקום...</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+  /* v2.2.144: Telegram-style Kever Journal Controller */
+  (function initKeverJournal() {
+    let activeKeverId = null;
+
+    function getKever() {
+      if (!activeKeverId || !Array.isArray(state.kivreiTzadikim)) return null;
+      return state.kivreiTzadikim.find(x => String(x.id) === String(activeKeverId)) || null;
+    }
+
+    function fmtTime(ts) {
+      try {
+        const d = ts ? new Date(ts) : new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      } catch (e) { return ''; }
+    }
+
+    function fmtDatePill(ts) {
+      try {
+        const d = ts ? new Date(ts) : new Date();
+        const months = ['בינואר','בפברואר','במרץ','באפריל','במאי','ביוני','ביולי','באוגוסט','בספטמבר','באוקטובר','בנובמבר','בדצמבר'];
+        return d.getDate() + ' ' + months[d.getMonth()];
+      } catch (e) { return 'היום'; }
+    }
+
+    function ensureSeededJournal(k) {
+      if (!Array.isArray(k.journal)) {
+        k.journal = [];
+        const baseTs = Number(k.id) > 100000000000 ? Number(k.id) : Date.now();
+        if (k.gps && k.gps.trim()) {
+          k.journal.push({ id: baseTs + 1, type: 'location', coords: k.gps.trim(), label: k.location || k.name || '', ts: baseTs });
+        }
+        if (k.photo) {
+          k.journal.push({ id: baseTs + 2, type: 'photo', src: k.photo, caption: '', ts: baseTs + 1000 });
+        }
+        if (k.note && k.note.trim()) {
+          k.journal.push({ id: baseTs + 3, type: 'text', text: k.note.trim(), ts: baseTs + 2000 });
+        }
+        if (typeof saveState === 'function') saveState();
+      }
+    }
+
+    function buildMapCardHtml(msg) {
+      const clean = String(msg.coords || '').trim();
+      const m = clean.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+      let lat = null, lng = null;
+      if (m) { lat = parseFloat(m[1]); lng = parseFloat(m[2]); }
+      const qEnc = encodeURIComponent(m ? `${lat},${lng}` : clean);
+      const mapUrl = `https://www.google.com/maps?q=${qEnc}`;
+      const wazeUrl = m ? `https://waze.com/ul?ll=${lat},${lng}&navigate=yes` : `https://waze.com/ul?q=${qEnc}&navigate=yes`;
+      let visualHtml = '';
+      if (m) {
+        const d = 0.0045;
+        const bbox = `${lng - d},${lat - d},${lng + d},${lat + d}`;
+        visualHtml = `<div style="position:relative;width:100%;height:175px;border-radius:14px;overflow:hidden;background:#eef2e6;border:1px solid rgba(15,23,42,0.08);">
+          <iframe loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;border:0;pointer-events:none;" src="https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${lat},${lng}"></iframe>
+          <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" style="position:absolute;inset:0;display:block;" aria-label="פתח מפה"></a>
+        </div>`;
+      } else {
+        visualHtml = `<a href="${mapUrl}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:110px;border-radius:14px;background:linear-gradient(135deg,#ecfccb,#d9f99d);border:1px solid #bef264;color:#365314;font-weight:800;font-size:14px;">
+          <span style="font-size:28px;">📍</span><span>${escapeHtml(clean || 'מיקום שמור')}</span>
+        </a>`;
+      }
+      return `${visualHtml}
+        <div class="flex items-center justify-between gap-2 mt-1.5 px-1">
+          <div class="flex items-center gap-1.5">
+            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:#e0f2fe;color:#0369a1;">מפות</a>
+            <a href="${wazeUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:#e0e7ff;color:#3730a3;">Waze</a>
+          </div>
+          <span class="text-[10.5px] font-mono text-emerald-800/80 truncate">${escapeHtml(msg.label && msg.label !== clean ? msg.label : clean)}</span>
+        </div>`;
+    }
+
+    function renderJournal() {
+      const k = getKever();
+      if (!k) return;
+      ensureSeededJournal(k);
+      const titleEl = document.getElementById('kj-title');
+      const subEl = document.getElementById('kj-subtitle');
+      const avEl = document.getElementById('kj-avatar');
+      const listEl = document.getElementById('kj-messages');
+      const mapsEl = document.getElementById('kj-maps-link');
+      const wazeEl = document.getElementById('kj-waze-link');
+
+      const name = k.name || 'קבר צדיק';
+      if (titleEl) titleEl.textContent = name;
+      if (avEl) avEl.textContent = name.replace(/קבר\s*/,'').trim().slice(0, 2) || 'קצ';
+      const place = [k.location, k.country].filter(Boolean).join(', ');
+      const cnt = k.journal.length;
+      if (subEl) subEl.textContent = (place ? place + ' • ' : '') + `${cnt} רשומות`;
+
+      const gpsClean = (k.gps || '').trim();
+      const hasCoords = /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(gpsClean);
+      const qParam = encodeURIComponent(hasCoords ? gpsClean.replace(/\s+/g, '') : `${k.name} ${k.location || ''} ${k.country || ''}`.trim());
+      if (mapsEl) mapsEl.href = `https://www.google.com/maps?q=${qParam}`;
+      if (wazeEl) wazeEl.href = hasCoords ? `https://waze.com/ul?ll=${encodeURIComponent(gpsClean.replace(/\s+/g, ''))}&navigate=yes` : `https://waze.com/ul?q=${qParam}&navigate=yes`;
+
+      if (!listEl) return;
+      if (!k.journal.length) {
+        listEl.innerHTML = `<div class="flex justify-center pt-10"><div class="px-4 py-2 rounded-2xl text-xs font-semibold text-emerald-950 shadow-sm" style="background:rgba(255,255,255,0.85);">התחל לתעד את הקבר — שלח הערה, שמות צדיקים נוספים, מיקום GPS 📍 או תמונה 📎</div></div>`;
+        return;
+      }
+
+      const sorted = k.journal.slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      let lastDateKey = '';
+      let out = '';
+      sorted.forEach(msg => {
+        const d = msg.ts ? new Date(msg.ts) : new Date();
+        const dk = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        if (dk !== lastDateKey) {
+          lastDateKey = dk;
+          out += `<div class="flex justify-center my-2"><span class="px-3 py-0.5 rounded-full text-[11.5px] font-bold text-white shadow-xs" style="background:rgba(76,133,82,0.72);backdrop-filter:blur(6px);">${escapeHtml(fmtDatePill(msg.ts))}</span></div>`;
+        }
+        const timeStr = fmtTime(msg.ts);
+        let body = '';
+        let bubbleStyle = 'background:#e7ffdb;border:1px solid rgba(22,101,52,0.12);';
+        if (msg.type === 'location') {
+          bubbleStyle = 'background:#ffffff;border:1px solid rgba(15,23,42,0.08);width:min(88%,310px);';
+          body = buildMapCardHtml(msg);
+        } else if (msg.type === 'photo') {
+          bubbleStyle = 'background:#e7ffdb;border:1px solid rgba(22,101,52,0.12);max-width:85%;';
+          body = `<img src="${msg.src}" data-kj-zoom="1" class="rounded-xl max-h-64 w-auto object-cover cursor-pointer border border-white/60" />${msg.caption ? `<div class="text-[14px] text-slate-900 mt-1.5 whitespace-pre-wrap">${escapeHtml(msg.caption)}</div>` : ''}`;
+        } else {
+          body = `<div class="text-[14.5px] text-slate-900 whitespace-pre-wrap leading-relaxed" style="word-break:break-word;">${escapeHtml(msg.text || '')}</div>`;
+        }
+        out += `<div class="flex justify-start">
+          <div class="relative rounded-2xl rounded-tr-md px-3 py-2 shadow-sm max-w-[88%]" style="${bubbleStyle}">
+            ${body}
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <button type="button" data-kj-del="${msg.id}" class="text-[10px] text-rose-500/80 hover:text-rose-700 font-bold" title="מחק הודעה">מחק</button>
+              <span class="text-[10.5px] text-emerald-800/75 font-medium whitespace-nowrap">${timeStr} <span style="color:#16a34a;">✓✓</span></span>
+            </div>
+          </div>
+        </div>`;
+      });
+      listEl.innerHTML = out;
+      setTimeout(() => { listEl.scrollTop = listEl.scrollHeight; }, 30);
+    }
+
+    function sendText() {
+      const k = getKever();
+      const inp = document.getElementById('kj-text-input');
+      if (!k || !inp) return;
+      const txt = inp.value.trim();
+      if (!txt) return;
+      ensureSeededJournal(k);
+      k.journal.push({ id: Date.now(), type: 'text', text: txt, ts: Date.now() });
+      k.updatedAt = typeof formatNowStamp === 'function' ? formatNowStamp() : '';
+      inp.value = '';
+      inp.style.height = 'auto';
+      if (typeof saveState === 'function') saveState();
+      renderJournal();
+      if (typeof renderKivrei === 'function') renderKivrei();
+    }
+
+    let lpMap = null;
+    let lpLat = 31.7780, lpLng = 35.2354;
+    let lpAddr = '';
+    let lpGeoTimer = null;
+
+    function updateLpAddress(lat, lng) {
+      lpLat = lat; lpLng = lng;
+      const prev = document.getElementById('kjlp-addr-preview');
+      const coordsTxt = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+      lpAddr = coordsTxt;
+      if (prev) prev.textContent = coordsTxt;
+      if (lpGeoTimer) clearTimeout(lpGeoTimer);
+      lpGeoTimer = setTimeout(() => {
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=he`)
+          .then(r => r.json())
+          .then(data => {
+            if (data && data.display_name) {
+              const short = data.display_name.split(',').slice(0, 3).join(',').trim();
+              lpAddr = short || coordsTxt;
+              if (prev) prev.textContent = lpAddr;
+            }
+          })
+          .catch(() => {});
+      }, 380);
+    }
+
+    function commitLocation(coords, label) {
+      const k = getKever();
+      if (!k || !coords) return;
+      ensureSeededJournal(k);
+      k.journal.push({ id: Date.now(), type: 'location', coords: coords.trim(), label: (label || k.name || '').trim(), ts: Date.now() });
+      if (!k.gps) k.gps = coords.trim();
+      k.updatedAt = typeof formatNowStamp === 'function' ? formatNowStamp() : '';
+      if (typeof saveState === 'function') saveState();
+      closeLocationPicker();
+      renderJournal();
+      if (typeof renderKivrei === 'function') renderKivrei();
+      if (typeof showToast === 'function') showToast('מיקום נשלח ✓', label || coords.trim(), 'success');
+    }
+
+    function closeLocationPicker() {
+      const sh = document.getElementById('modal-kj-loc-picker');
+      if (sh) { sh.classList.add('hidden'); sh.classList.remove('flex'); }
+    }
+
+    function recenterLpToGps(silent) {
+      if (!navigator.geolocation) {
+        if (!silent && typeof showToast === 'function') showToast('GPS לא זמין במכשיר', '', 'info');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const la = pos.coords.latitude, ln = pos.coords.longitude;
+          if (lpMap) lpMap.setView([la, ln], 16, { animate: true });
+          updateLpAddress(la, ln);
+        },
+        () => { if (!silent && typeof showToast === 'function') showToast('לא ניתן לאתר GPS', 'גרור את המפה או חפש מקום', 'info'); },
+        { enableHighAccuracy: true, timeout: 9000 }
+      );
+    }
+
+    function sendLocation() {
+      const k = getKever();
+      if (!k) return;
+      const sh = document.getElementById('modal-kj-loc-picker');
+      if (!sh) return;
+      sh.classList.remove('hidden');
+      sh.classList.add('flex');
+
+      const gpsClean = (k.gps || '').trim();
+      const m = gpsClean.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+      if (m) { lpLat = parseFloat(m[1]); lpLng = parseFloat(m[2]); }
+      updateLpAddress(lpLat, lpLng);
+
+      const offNote = document.getElementById('kjlp-offline-note');
+      if (typeof L !== 'undefined') {
+        if (offNote) offNote.classList.add('hidden');
+        setTimeout(() => {
+          const mapEl = document.getElementById('kjlp-map');
+          if (!mapEl) return;
+          if (!lpMap) {
+            lpMap = L.map(mapEl, { zoomControl: false, attributionControl: false }).setView([lpLat, lpLng], m ? 15 : 13);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(lpMap);
+            lpMap.on('moveend', () => {
+              const c = lpMap.getCenter();
+              updateLpAddress(c.lat, c.lng);
+            });
+          } else {
+            lpMap.invalidateSize();
+            lpMap.setView([lpLat, lpLng], m ? 15 : 13);
+          }
+          if (!m) recenterLpToGps(true);
+        }, 80);
+      } else {
+        if (offNote) offNote.classList.remove('hidden');
+        if (!m) recenterLpToGps(true);
+      }
+    }
+
+    document.getElementById('btn-kjlp-close')?.addEventListener('click', closeLocationPicker);
+    document.getElementById('btn-kjlp-gps')?.addEventListener('click', () => recenterLpToGps(false));
+    document.getElementById('btn-kjlp-send')?.addEventListener('click', () => {
+      commitLocation(`${lpLat.toFixed(6)}, ${lpLng.toFixed(6)}`, lpAddr);
+    });
+    document.getElementById('btn-kjlp-search')?.addEventListener('click', () => {
+      const q = (document.getElementById('kjlp-search-input')?.value || '').trim();
+      if (!q) return;
+      const cm = q.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+      if (cm) {
+        const la = parseFloat(cm[1]), ln = parseFloat(cm[2]);
+        if (lpMap) lpMap.setView([la, ln], 16);
+        updateLpAddress(la, ln);
+        return;
+      }
+      fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&limit=1&accept-language=he`)
+        .then(r => r.json())
+        .then(arr => {
+          if (arr && arr[0]) {
+            const la = parseFloat(arr[0].lat), ln = parseFloat(arr[0].lon);
+            if (lpMap) lpMap.setView([la, ln], 15, { animate: true });
+            updateLpAddress(la, ln);
+          } else if (typeof showToast === 'function') {
+            showToast('לא נמצא מקום', 'נסה ניסוח אחר או הזז את המפה', 'info');
+          }
+        })
+        .catch(() => {
+          if (typeof showToast === 'function') showToast('אין חיבור לחיפוש', 'אפשר לשלוח את שם המקום ידנית', 'info');
+        });
+    });
+
+    window.openKeverJournal = function(id) {
+      activeKeverId = id;
+      const modal = document.getElementById('modal-kever-journal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderJournal();
+    };
+
+    window.closeKeverJournal = function() {
+      const modal = document.getElementById('modal-kever-journal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.style.paddingBottom = '';
+      activeKeverId = null;
+      if (typeof renderKivrei === 'function') renderKivrei();
+    };
+
+    document.getElementById('btn-kj-close')?.addEventListener('click', window.closeKeverJournal);
+    document.getElementById('btn-kj-send')?.addEventListener('click', sendText);
+    document.getElementById('btn-kj-location')?.addEventListener('click', sendLocation);
+    document.getElementById('btn-kj-photo')?.addEventListener('click', () => document.getElementById('kj-photo-input')?.click());
+
+    document.getElementById('kj-photo-input')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      const k = getKever();
+      if (!file || !k) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 960;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * scale);
+          cv.height = Math.round(img.height * scale);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          const dataUrl = cv.toDataURL('image/jpeg', 0.68);
+          ensureSeededJournal(k);
+          k.journal.push({ id: Date.now(), type: 'photo', src: dataUrl, caption: '', ts: Date.now() });
+          if (!k.photo) k.photo = dataUrl;
+          k.updatedAt = typeof formatNowStamp === 'function' ? formatNowStamp() : '';
+          if (typeof saveState === 'function') saveState();
+          renderJournal();
+          if (typeof renderKivrei === 'function') renderKivrei();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    const inp = document.getElementById('kj-text-input');
+    inp?.addEventListener('input', () => {
+      inp.style.height = 'auto';
+      inp.style.height = Math.min(112, inp.scrollHeight) + 'px';
+    });
+
+    document.getElementById('kj-messages')?.addEventListener('click', (e) => {
+      const del = e.target.closest('[data-kj-del]');
+      if (del) {
+        const k = getKever();
+        if (!k || !Array.isArray(k.journal)) return;
+        k.journal = k.journal.filter(m => String(m.id) !== del.dataset.kjDel);
+        if (typeof saveState === 'function') saveState();
+        renderJournal();
+        if (typeof renderKivrei === 'function') renderKivrei();
+        return;
+      }
+      const zoom = e.target.closest('[data-kj-zoom]');
+      if (zoom) {
+        document.getElementById('btn-zoom-edit-cover')?.classList.add('hidden');
+        document.getElementById('zoomed-photo-img').src = zoom.src;
+        openModal('modal-photo-zoom');
+      }
+    });
+
+    // Keep composer lifted above Android soft keyboard
+    function syncKjKeyboard() {
+      const modal = document.getElementById('modal-kever-journal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      const vv = window.visualViewport;
+      const winH = window.innerHeight || document.documentElement.clientHeight || 0;
+      const vvH = vv ? vv.height : winH;
+      const vvTop = vv ? vv.offsetTop : 0;
+      const kbH = Math.max(0, Math.round(winH - (vvH + vvTop)));
+      modal.style.paddingBottom = kbH > 80 ? kbH + 'px' : '';
+      const listEl = document.getElementById('kj-messages');
+      if (listEl && kbH > 80) setTimeout(() => { listEl.scrollTop = listEl.scrollHeight; }, 60);
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncKjKeyboard);
+      window.visualViewport.addEventListener('scroll', syncKjKeyboard);
+    }
+  })();
+</script>
 </body>
 
   <script>
@@ -18236,7 +19102,7 @@ window.getCapPlugin = function(name) {
     });
   </script>
 
-<!-- v2.2.140: אמירת תיקון הכללי בסדר בוקר עם מעבר אוטומטי לסדר ערב ב-13:00 אם לא סומן -->
+<!-- v2.2.144: אמירת תיקון הכללי בסדר בוקר עם מעבר אוטומטי לסדר ערב ב-13:00 אם לא סומן -->
 <script>
   (function initTikkunHaklaliRollover() {
     const TIKKUN_ID = 'm_smart_tikkun_haklali';
@@ -18374,7 +19240,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.140: תכנון תקציבי לעתיד — הכנסות, הוצאות, חישוב חי בזמן הקלדה וניהול כיסוי חוב חודש-אחרי-חודש -->
+<!-- v2.2.144: תכנון תקציבי לעתיד — הכנסות, הוצאות, חישוב חי בזמן הקלדה וניהול כיסוי חוב חודש-אחרי-חודש -->
 <script>
   (function initFutureBudgetPlanner() {
     const HE_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -19007,7 +19873,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.140: קריאת שמע על המיטה (כולל מילוי על אתמול) -->
+<!-- v2.2.144: קריאת שמע על המיטה (כולל מילוי על אתמול) -->
 <div id="modal-shema-bedtime" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-indigo-400/50 shadow-2xl" style="background:linear-gradient(165deg,#1e1b4b 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#818cf8,#fde68a,#34d399,transparent);"></div>
@@ -19065,7 +19931,7 @@ window.getCapPlugin = function(name) {
   </div>
 </div>
 
-<!-- v2.2.140: אמירת תיקון חצות לאחר חצות (רשות — לא נכלל בגרף) -->
+<!-- v2.2.144: אמירת תיקון חצות לאחר חצות (רשות — לא נכלל בגרף) -->
 <div id="modal-tikkun-chatzot" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-purple-400/50 shadow-2xl" style="background:linear-gradient(165deg,#2e1065 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#c084fc,#fde68a,#818cf8,transparent);"></div>
@@ -19106,7 +19972,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.140: קריאת שמע על המיטה (היום/אתמול) ותיקון חצות (רשות, לא בגרף) */
+  /* v2.2.144: קריאת שמע על המיטה (היום/אתמול) ותיקון חצות (רשות, לא בגרף) */
   (function initEveningBedtimeItems() {
     const SB_ID = 'e_smart_shema_bedtime';
     const TC_ID = 'e_smart_tikkun_chatzot';
@@ -19398,7 +20264,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.140: הדלקת נרות לצדיקים (יום ההילולה) — עם מעבר אוטומטי לערב ב-13:00 -->
+<!-- v2.2.144: הדלקת נרות לצדיקים (יום ההילולה) — עם מעבר אוטומטי לערב ב-13:00 -->
 <div id="modal-tzaddik-candles" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-amber-400/55 shadow-2xl" style="background:linear-gradient(165deg,#451a03 0%,#0f172a 60%,#090d16 100%);">
     <div class="h-1 w-full" style="background:linear-gradient(90deg,transparent,#fbbf24,#fde68a,#f59e0b,transparent);"></div>
@@ -19446,7 +20312,7 @@ window.getCapPlugin = function(name) {
   </div>
 </div>
 
-<!-- v2.2.140: היסטוריה ומעקב רצף לתפילות ולסדר היום (שבועי / חודשי) -->
+<!-- v2.2.144: היסטוריה ומעקב רצף לתפילות ולסדר היום (שבועי / חודשי) -->
 <div id="modal-prayer-history" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-lg rounded-3xl overflow-hidden text-white border border-sky-400/45 shadow-2xl max-h-[88vh] flex flex-col" style="background:linear-gradient(165deg,#0c4a6e 0%,#0f172a 55%,#090d16 100%);">
     <div class="h-1 w-full shrink-0" style="background:linear-gradient(90deg,transparent,#38bdf8,#fde68a,#34d399,transparent);"></div>
@@ -19477,7 +20343,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.140: נרות לצדיקים (עם מעבר אוטומטי ב-13:00 לערב) + היסטוריית תפילות שבועית/חודשית */
+  /* v2.2.144: נרות לצדיקים (עם מעבר אוטומטי ב-13:00 לערב) + היסטוריית תפילות שבועית/חודשית */
   (function initV2298Features() {
     const TZC_ID = 'm_smart_tzaddik_candles';
     const TZC_TITLE = 'הדלקת נרות לצדיקים (יום ההילולה)';
@@ -19813,7 +20679,7 @@ window.getCapPlugin = function(name) {
   })();
 </script>
 
-<!-- v2.2.140: רשימת ספרים ללימוד בהמשך (בלי התקדמות — עם העברה בלחיצה לספרי הלימוד) -->
+<!-- v2.2.144: רשימת ספרים ללימוד בהמשך (בלי התקדמות — עם העברה בלחיצה לספרי הלימוד) -->
 <div id="modal-books-wishlist" dir="rtl" class="hidden fixed inset-0 z-[74] bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl overflow-hidden text-white border border-sky-400/50 shadow-2xl max-h-[88vh] flex flex-col" style="background:linear-gradient(165deg,#082f49 0%,#0f172a 55%,#090d16 100%);">
     <div class="h-1 w-full shrink-0" style="background:linear-gradient(90deg,transparent,#38bdf8,#fde68a,#34d399,transparent);"></div>
@@ -19851,7 +20717,7 @@ window.getCapPlugin = function(name) {
 </div>
 
 <script>
-  /* v2.2.140: ספרים ללימוד בהמשך + העברה בלחיצה ישירה לספרי הלימוד */
+  /* v2.2.144: ספרים ללימוד בהמשך + העברה בלחיצה ישירה לספרי הלימוד */
   (function initBooksWishlist() {
     function ensureWL() {
       if (typeof state !== 'object' || !state) return [];
@@ -19993,7 +20859,7 @@ window.getCapPlugin = function(name) {
   }
 </style>
 <script>
-  /* v2.2.140: Main Screens Visual Polish (Home Focus Strip, Weekly Digest, Next-Item Glow, Book Spine Colors, Debt Payoff Timeline) */
+  /* v2.2.144: Main Screens Visual Polish (Home Focus Strip, Weekly Digest, Next-Item Glow, Book Spine Colors, Debt Payoff Timeline) */
   (function initV22101Polish() {
     const HE_M = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 
@@ -20152,7 +21018,7 @@ window.getCapPlugin = function(name) {
   .fm-pfx-spin { animation: fmFxSpin 0.75s cubic-bezier(.2,.8,.3,1) both !important; }
 </style>
 <script>
-  /* v2.2.140: 8 Cinematic Photo Transitions + Random Non-Repeating Cycle */
+  /* v2.2.144: 8 Cinematic Photo Transitions + Random Non-Repeating Cycle */
   (function initV22103PhotoFx() {
     const FX_KEY = 'fm_photo_fx_mode';
     const ALL_FX = ['fade', 'slide', 'zoom', 'flip', 'blur', 'wipe', 'glow', 'spin'];
